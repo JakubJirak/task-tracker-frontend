@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import type { SidebarProps } from '@/components/ui/sidebar'
 
-import { Bell, Calendar, Folder, GraduationCap, Home, Settings2 } from 'lucide-vue-next'
+import {
+  Bell,
+  Calendar,
+  ChartColumn,
+  Folder,
+  GraduationCap,
+  Home,
+  Settings2,
+  Tag,
+} from 'lucide-vue-next'
 import NavMain from '@/components/NavMain.vue'
 import NavProjects from '@/components/NavProjects.vue'
 import NavUser from '@/components/NavUser.vue'
@@ -14,6 +23,7 @@ import {
   SidebarHeader,
   SidebarRail,
 } from '@/components/ui/sidebar'
+import NavOther from './NavOther.vue'
 
 const props = withDefaults(defineProps<SidebarProps>(), {
   collapsible: 'icon',
@@ -22,7 +32,7 @@ const props = withDefaults(defineProps<SidebarProps>(), {
 // This is sample data.
 const data = {
   user: {
-    name: 'shadcn',
+    name: 'test',
     email: 'm@example.com',
     avatar: '/avatars/shadcn.jpg',
   },
@@ -63,19 +73,31 @@ const data = {
       icon: Folder,
     },
     {
-      name: 'Kalendar',
+      name: 'Kalendář',
       url: '/dashboard/calendar',
       icon: Calendar,
     },
     {
-      name: 'Reminders',
+      name: 'Připomínky',
       url: '/dashboard/reminders',
       icon: Bell,
     },
     {
-      name: 'Skola',
+      name: 'Škola',
       url: '/dashboard/school',
       icon: GraduationCap,
+    },
+  ],
+  others: [
+    {
+      name: 'Statistiky',
+      url: '/dashboard/statistics',
+      icon: ChartColumn,
+    },
+    {
+      name: 'Tagy',
+      url: '/dashboard/tags',
+      icon: Tag,
     },
   ],
 }
@@ -88,6 +110,7 @@ const data = {
     </SidebarHeader>
     <SidebarContent>
       <NavProjects :projects="data.projects" />
+      <NavOther :projects="data.others" />
       <NavMain :items="data.navMain" />
     </SidebarContent>
     <SidebarFooter>

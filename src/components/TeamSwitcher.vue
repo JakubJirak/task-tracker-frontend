@@ -15,9 +15,8 @@ import { GalleryVerticalEnd } from 'lucide-vue-next'
         >
           <GalleryVerticalEnd class="size-5" />
         </div>
-        <div class="grid flex-1 text-left text-sm leading-tight">
-          <span class="truncate font-medium"> jemno </span>
-          <span class="truncate text-xs">plan</span>
+        <div class="grid flex-1 ml-1 text-left text-sm leading-tight">
+          <span class="truncate text-base font-semibold"> TASK TRACKER </span>
         </div>
       </SidebarMenuButton>
     </SidebarMenuItem>

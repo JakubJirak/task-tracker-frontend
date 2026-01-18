@@ -34,7 +34,7 @@ const route = useRoute()
 
 <template>
   <SidebarGroup>
-    <SidebarGroupLabel>Home</SidebarGroupLabel>
+    <SidebarGroupLabel>Domů</SidebarGroupLabel>
     <SidebarMenu>
       <SidebarMenuItem v-for="item in projects" :key="item.name">
         <SidebarMenuButton as-child :is-active="route.path === item.url">

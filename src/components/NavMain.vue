@@ -30,7 +30,7 @@ defineProps<{
 
 <template>
   <SidebarGroup>
-    <SidebarGroupLabel>User</SidebarGroupLabel>
+    <SidebarGroupLabel>Nastavení</SidebarGroupLabel>
     <SidebarMenu>
       <Collapsible
         v-for="item in items"
