@@ -6,10 +6,13 @@ import Button from '@/components/ui/button/Button.vue'
   <div class="p-4">
     <div class="flex gap-2">
       <Button asChild>
-        <RouterLink to="/register">Register</RouterLink>
+        <RouterLink :to="{ name: 'register' }">Register</RouterLink>
       </Button>
       <Button asChild>
-        <RouterLink to="/login">Login</RouterLink>
+        <RouterLink :to="{ name: 'login' }">Login</RouterLink>
+      </Button>
+      <Button asChild>
+        <RouterLink :to="{ name: 'dashboard' }">Dashboard</RouterLink>
       </Button>
     </div>
   </div>

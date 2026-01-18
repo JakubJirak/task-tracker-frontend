@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import NotFound from '../components/NotFound.vue'
+import DashboardLayout from '@/views/Dashboard/DashboardLayout.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,8 +23,39 @@ const router = createRouter({
     },
     {
       path: '/dashboard',
-      name: 'dashboard',
-      component: () => import('../views/DashboardView.vue'),
+      component: DashboardLayout,
+      children: [
+        {
+          path: '',
+          name: 'dashboard',
+          component: () => import('../views/Dashboard/DashboardView.vue'),
+        },
+        {
+          path: 'projects',
+          name: 'projects',
+          component: () => import('../views/Dashboard/ProjectsView.vue'),
+        },
+        {
+          path: 'calendar',
+          name: 'calendar',
+          component: () => import('../views/Dashboard/CalendarView.vue'),
+        },
+        {
+          path: 'reminders',
+          name: 'reminders',
+          component: () => import('../views/Dashboard/RemindersView.vue'),
+        },
+        {
+          path: 'school',
+          name: 'school',
+          component: () => import('../views/Dashboard/SchoolView.vue'),
+        },
+      ],
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'NotFound',
+      component: NotFound,
     },
   ],
 })
