@@ -1,0 +1,15 @@
+import { defineConfig } from '@hey-api/openapi-ts'
+
+export default defineConfig({
+  input: './api.json',
+  output: {
+    path: './src/client',
+    format: 'prettier',
+  },
+  plugins: [
+    { name: '@tanstack/vue-query', queryOptions: true },
+    '@hey-api/sdk',
+    '@hey-api/schemas',
+    '@hey-api/client-axios',
+  ],
+})

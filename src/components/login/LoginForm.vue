@@ -1,0 +1,137 @@
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import z from 'zod'
+import { useForm } from '@tanstack/vue-form'
+import axiosClient from '@/axios'
+import { useRouter } from 'vue-router'
+
+const props = defineProps<{
+  class?: HTMLAttributes['class']
+}>()
+
+const router = useRouter()
+
+// Individual field schemas
+const emailSchema = z
+  .email('Neplatná emailová adresa')
+  .max(255, 'Email musí být maximálně 255 znaků dlouhý')
+const passwordSchema = z
+  .string()
+  .min(8, 'Heslo musí být alespoň 8 znaků dlouhé')
+  .max(128, 'Heslo musí být maximálně 128 znaků dlouhé')
+
+// Form-level schema
+const formSchema = z.object({
+  email: emailSchema,
+  password: passwordSchema,
+})
+
+const form = useForm({
+  defaultValues: {
+    email: '',
+    password: '',
+  },
+  validators: {
+    onSubmit: formSchema,
+  },
+  onSubmit: async (values) => {
+    await axiosClient.get('http://localhost:8000/sanctum/csrf-cookie')
+    await axiosClient.post('http://localhost:8000/api/login', {
+      email: values.value.email,
+      password: values.value.password,
+    })
+    router.push({ name: 'dashboard' })
+    form.reset()
+  },
+})
+
+function handleForm() {
+  console.log('Submitting form...')
+  form.handleSubmit()
+}
+</script>
+
+<template>
+  <div :class="cn('flex flex-col gap-6', props.class)">
+    <Card>
+      <CardHeader>
+        <CardTitle>Přihlásit se</CardTitle>
+        <CardDescription> Zadejte email a heslo pro přihlášení k účtu. </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form @submit.prevent="handleForm">
+          <FieldGroup>
+            <form.Field name="email">
+              <template #default="{ field }">
+                <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+                  <FieldLabel :for="field.name"> Email </FieldLabel>
+                  <Input
+                    :id="field.name"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="!field.state.meta.isValid"
+                    placeholder="honza@example.com"
+                    required
+                    autocomplete="email"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldError
+                    v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                    :errors="field.state.meta.errors"
+                  />
+                </Field>
+              </template>
+            </form.Field>
+
+            <form.Field name="password">
+              <template #default="{ field }">
+                <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+                  <div class="flex items-center">
+                    <FieldLabel :for="field.name"> Heslo </FieldLabel>
+                  </div>
+                  <Input
+                    :id="field.name"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="!field.state.meta.isValid"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldError
+                    v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                    :errors="field.state.meta.errors"
+                  />
+                </Field>
+              </template>
+            </form.Field>
+
+            <form.Subscribe>
+              <template v-slot="{ canSubmit, isSubmitting, isPristine }">
+                <Field>
+                  <Button type="submit" :disabled="!canSubmit || isPristine">
+                    {{ isSubmitting ? '...' : 'Přihlásit se' }}
+                  </Button>
+                  <FieldDescription class="text-center">
+                    Namáte účet?
+                    <RouterLink :to="{ name: 'register' }" class="underline">
+                      Zaregistrujte se!
+                    </RouterLink>
+                  </FieldDescription>
+                </Field>
+              </template>
+            </form.Subscribe>
+          </FieldGroup>
+        </form>
+      </CardContent>
+    </Card>
+  </div>
+</template>
