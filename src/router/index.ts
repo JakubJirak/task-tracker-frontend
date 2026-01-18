@@ -50,6 +50,16 @@ const router = createRouter({
           name: 'school',
           component: () => import('../views/Dashboard/SchoolView.vue'),
         },
+        {
+          path: 'others/stats',
+          name: 'stats',
+          component: () => import('../views/Dashboard/StatsView.vue'),
+        },
+        {
+          path: 'others/tags',
+          name: 'tags',
+          component: () => import('../views/Dashboard/TagsView.vue'),
+        },
       ],
     },
     {

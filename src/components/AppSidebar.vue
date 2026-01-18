@@ -91,12 +91,12 @@ const data = {
   others: [
     {
       name: 'Statistiky',
-      url: '/dashboard/statistics',
+      url: '/dashboard/others/stats',
       icon: ChartColumn,
     },
     {
       name: 'Tagy',
-      url: '/dashboard/tags',
+      url: '/dashboard/others/tags',
       icon: Tag,
     },
   ],

@@ -16,6 +16,47 @@ import {
 } from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { RouterLink, useRoute } from 'vue-router'
+import { computed } from 'vue'
+
+const route = useRoute()
+
+const routeNames: Record<string, string> = {
+  dashboard: 'Domů',
+  projects: 'Projekty',
+  calendar: 'Kalendář',
+  reminders: 'Připomínky',
+  school: 'Škola',
+  stats: 'Statistiky',
+  tags: 'Štítky',
+}
+
+const breadcrumbs = computed(() => {
+  const path = route.path
+
+  // For /dashboard route (home)
+  if (path === '/dashboard') {
+    return [{ name: 'Domů', link: '/dashboard', isLast: true }]
+  }
+
+  // For /dashboard/others/... routes
+  if (path.startsWith('/dashboard/others/')) {
+    const pageName = path.split('/').pop() || ''
+    const displayName = routeNames[pageName] || pageName.charAt(0).toUpperCase() + pageName.slice(1)
+    return [
+      { name: 'Ostatní', link: null, isLast: false },
+      { name: displayName, link: null, isLast: true },
+    ]
+  }
+
+  // For /dashboard/... routes (projects, calendar, reminders, school)
+  const pageName = path.split('/').pop() || ''
+  const displayName = routeNames[pageName] || pageName.charAt(0).toUpperCase() + pageName.slice(1)
+  return [
+    { name: 'Domů', link: '/dashboard', isLast: false },
+    { name: displayName, link: null, isLast: true },
+  ]
+})
 </script>
 
 <template>
@@ -30,13 +71,19 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/s
           <Separator orientation="vertical" class="mr-2 data-[orientation=vertical]:h-4" />
           <Breadcrumb>
             <BreadcrumbList>
-              <BreadcrumbItem class="hidden md:block">
-                <BreadcrumbLink href="#"> Building Your Application </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator class="hidden md:block" />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-              </BreadcrumbItem>
+              <template v-for="(crumb, index) in breadcrumbs" :key="index">
+                <BreadcrumbItem v-if="!crumb.isLast" class="hidden md:block">
+                  <RouterLink :to="crumb.link || '#'">
+                    <BreadcrumbLink>
+                      {{ crumb.name }}
+                    </BreadcrumbLink>
+                  </RouterLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator v-if="!crumb.isLast" class="hidden md:block" />
+                <BreadcrumbItem v-if="crumb.isLast">
+                  <BreadcrumbPage>{{ crumb.name }}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </template>
             </BreadcrumbList>
           </Breadcrumb>
         </div>
