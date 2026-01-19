@@ -1,0 +1,153 @@
+<script setup lang="ts">
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { useForm } from '@tanstack/vue-form'
+import z from 'zod'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { ref } from 'vue'
+
+const addTagSchema = z.object({
+  name: z.string().min(1, 'Jmeno je povinné').max(32, 'Jmeno může mít maximálně 32 znaků'),
+  color: z.string().min(1, 'Barva je povinná').max(16, 'Barva může mít maximálně 16 znaků'),
+  type: z.literal(['school', 'reminder', 'project', 'task'], 'Typ je povinný'),
+})
+
+const isOpen = ref(false)
+
+const form = useForm({
+  defaultValues: {
+    name: '',
+    color: '',
+    type: '',
+  },
+  validators: {
+    onSubmit: addTagSchema,
+  },
+  onSubmit: async (values) => {
+    console.log(values.value)
+    isOpen.value = false
+    form.reset()
+  },
+})
+</script>
+
+<template>
+  <Dialog v-model:open="isOpen">
+    <form @submit.prevent="form.handleSubmit">
+      <DialogTrigger as-child>
+        <Button> Přidat tag </Button>
+      </DialogTrigger>
+      <DialogContent class="sm:max-w-120">
+        <DialogHeader>
+          <DialogTitle>Přidat tag</DialogTitle>
+          <DialogDescription>
+            Zde si můžete přidat tagy pro různé události a projekty.
+          </DialogDescription>
+        </DialogHeader>
+        <FieldGroup>
+          <form.Field name="name">
+            <template #default="{ field }">
+              <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+                <FieldLabel :for="field.name">Název</FieldLabel>
+                <Input
+                  :id="field.name"
+                  :name="field.name"
+                  :model-value="field.state.value"
+                  :aria-invalid="!field.state.meta.isValid"
+                  required
+                  @blur="field.handleBlur"
+                  @input="field.handleChange($event.target.value)"
+                />
+                <FieldError
+                  v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                  :errors="field.state.meta.errors"
+                />
+              </Field>
+            </template>
+          </form.Field>
+          <form.Field name="color">
+            <template #default="{ field }">
+              <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+                <FieldLabel :for="field.name"> Barva </FieldLabel>
+                <Input
+                  :id="field.name"
+                  :name="field.name"
+                  :model-value="field.state.value"
+                  :aria-invalid="!field.state.meta.isValid"
+                  required
+                  @blur="field.handleBlur"
+                  @input="field.handleChange($event.target.value)"
+                />
+                <FieldError
+                  v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                  :errors="field.state.meta.errors"
+                />
+              </Field>
+            </template>
+          </form.Field>
+          <form.Field v-slot="{ field }" name="type">
+            <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+              <FieldLabel :for="field.name"> Typ tagu </FieldLabel>
+              <Select
+                :name="field.name"
+                v-model="field.state.value"
+                :aria-invalid="!field.state.meta.isValid"
+                @update:model-value="(value) => field.handleChange(value as string)"
+                @blur="field.handleBlur"
+              >
+                <SelectTrigger :id="field.name">
+                  <SelectValue placeholder="Vyberte typ" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="school"> Škola </SelectItem>
+                  <SelectItem value="reminder"> Připomínka </SelectItem>
+                  <SelectItem value="project"> Projekt </SelectItem>
+                  <SelectItem value="task"> Úkol </SelectItem>
+                </SelectContent>
+              </Select>
+              <FieldError
+                v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                :errors="field.state.meta.errors"
+              />
+            </Field>
+          </form.Field>
+          <DialogFooter>
+            <form.Subscribe>
+              <template v-slot="{ canSubmit, isSubmitting, isPristine }">
+                <div class="flex flex-row gap-4">
+                  <DialogClose as-child>
+                    <Button variant="outline"> Cancel </Button>
+                  </DialogClose>
+                  <Button
+                    type="submit"
+                    @click="form.handleSubmit"
+                    :disabled="!canSubmit || isPristine"
+                  >
+                    {{ isSubmitting ? '...' : 'Přidat tag' }}
+                  </Button>
+                </div>
+              </template>
+            </form.Subscribe>
+          </DialogFooter>
+        </FieldGroup>
+      </DialogContent>
+    </form>
+  </Dialog>
+</template>
