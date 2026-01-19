@@ -28,7 +28,8 @@ const routeNames: Record<string, string> = {
   reminders: 'Připomínky',
   school: 'Škola',
   stats: 'Statistiky',
-  tags: 'Štítky',
+  tags: 'Tagy',
+  profile: 'Profil',
 }
 
 const breadcrumbs = computed(() => {

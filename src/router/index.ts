@@ -60,6 +60,11 @@ const router = createRouter({
           name: 'tags',
           component: () => import('../views/Dashboard/TagsView.vue'),
         },
+        {
+          path: 'others/profile',
+          name: 'profil',
+          component: () => import('../views/Dashboard/ProfilView.vue'),
+        },
       ],
     },
     {

@@ -10,6 +10,7 @@ import {
   Home,
   Settings2,
   Tag,
+  User,
 } from 'lucide-vue-next'
 import NavMain from '@/components/NavMain.vue'
 import NavProjects from '@/components/NavProjects.vue'
@@ -98,6 +99,11 @@ const data = {
       name: 'Tagy',
       url: '/dashboard/others/tags',
       icon: Tag,
+    },
+    {
+      name: 'Profil',
+      url: '/dashboard/others/profile',
+      icon: User,
     },
   ],
 }

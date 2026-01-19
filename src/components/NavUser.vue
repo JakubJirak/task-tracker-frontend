@@ -69,10 +69,12 @@ const { isMobile } = useSidebar()
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem>
-              <User />
-              Profil
-            </DropdownMenuItem>
+            <RouterLink :to="'/dashboard/others/profile'">
+              <DropdownMenuItem>
+                <User />
+                Profil
+              </DropdownMenuItem>
+            </RouterLink>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
