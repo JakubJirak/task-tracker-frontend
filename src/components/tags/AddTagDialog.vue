@@ -13,7 +13,7 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useForm } from '@tanstack/vue-form'
-import z from 'zod'
+import { z } from 'zod'
 import {
   Select,
   SelectContent,
@@ -22,11 +22,13 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { ref } from 'vue'
+import ColorPicker from './ColorPicker.vue'
+import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/ColorPickerRoot.vue'
 
 const addTagSchema = z.object({
   name: z.string().min(1, 'Jmeno je povinné').max(32, 'Jmeno může mít maximálně 32 znaků'),
   color: z.string().min(1, 'Barva je povinná').max(16, 'Barva může mít maximálně 16 znaků'),
-  type: z.literal(['school', 'reminder', 'project', 'task'], 'Typ je povinný'),
+  type: z.literal(['school', 'reminder', 'project', 'task'], 'Typ tagu je povinný'),
 })
 
 const isOpen = ref(false)
@@ -34,14 +36,14 @@ const isOpen = ref(false)
 const form = useForm({
   defaultValues: {
     name: '',
-    color: '',
-    type: '',
+    color: '#000000FF',
+    type: ''
   },
   validators: {
     onSubmit: addTagSchema,
   },
-  onSubmit: async (values) => {
-    console.log(values.value)
+  onSubmit: async ({ value }) => {
+    console.log(value)
     isOpen.value = false
     form.reset()
   },
@@ -86,15 +88,12 @@ const form = useForm({
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
                 <FieldLabel :for="field.name"> Barva </FieldLabel>
-                <Input
-                  :id="field.name"
-                  :name="field.name"
+                <ColorPicker
                   :model-value="field.state.value"
-                  :aria-invalid="!field.state.meta.isValid"
-                  required
+                  @update:model-value="(val: ModelValue) => field.handleChange(val as string)"
                   @blur="field.handleBlur"
-                  @input="field.handleChange($event.target.value)"
                 />
+                <div class="w-full h-8 rounded-lg" :style="{ backgroundColor: field.state.value }"></div>
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
@@ -133,7 +132,7 @@ const form = useForm({
               <template v-slot="{ canSubmit, isSubmitting, isPristine }">
                 <div class="flex flex-row gap-4">
                   <DialogClose as-child>
-                    <Button variant="outline"> Cancel </Button>
+                    <Button variant="outline"> Zrušit </Button>
                   </DialogClose>
                   <Button
                     type="submit"
