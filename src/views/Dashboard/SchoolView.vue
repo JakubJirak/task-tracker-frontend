@@ -1,5 +1,35 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { GraduationCap } from 'lucide-vue-next'
+import { Separator } from '@/components/ui/separator'
+import AddSchoolDialog from '@/components/school/addSchoolDialog.vue'
+import { useQuery } from '@tanstack/vue-query'
+import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
+
+const { data: school } = useQuery({
+  ...eventsIndexOptions(),
+})
+</script>
 
 <template>
-  <div class="px-4">skola</div>
+  <div class="px-8 py-2">
+    <div class="flex">
+      <div class="flex-1">
+        <div class="flex gap-3 items-center mb-3">
+          <GraduationCap class="size-8" />
+          <h3 class="text-[26px] font-semibold">Škola</h3>
+        </div>
+        <p class="text-muted-foreground text-[15px]">
+          Klikněte na tag pro možnosti úpravy nebo smazání.
+        </p>
+      </div>
+
+      <AddSchoolDialog />
+    </div>
+
+    <Separator class="my-6" />
+
+    <div class="space-y-8 lg:space-y-10">
+      <pre v-if="school">{{ school }}</pre>
+    </div>
+  </div>
 </template>

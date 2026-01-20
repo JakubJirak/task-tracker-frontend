@@ -31,7 +31,9 @@ const hasCategorizedTags = (
           <Tag class="size-6.5" />
           <h3 class="text-[26px] font-semibold">Tagy</h3>
         </div>
-        <p class="text-muted-foreground">Klikněte na tag pro možnosti úpravy nebo smazání.</p>
+        <p class="text-muted-foreground text-[15px]">
+          Klikněte na tag pro možnosti úpravy nebo smazání.
+        </p>
       </div>
 
       <AddTagDialog />
