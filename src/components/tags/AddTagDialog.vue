@@ -24,11 +24,23 @@ import {
 import { ref } from 'vue'
 import ColorPicker from './ColorPicker.vue'
 import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/ColorPickerRoot.vue'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
+import { tagsIndexQueryKey, tagsStoreMutation } from '@/client/@tanstack/vue-query.gen'
+import { Plus } from 'lucide-vue-next'
 
 const addTagSchema = z.object({
   name: z.string().min(1, 'Jmeno je povinné').max(32, 'Jmeno může mít maximálně 32 znaků'),
   color: z.string().min(1, 'Barva je povinná').max(16, 'Barva může mít maximálně 16 znaků'),
   type: z.literal(['school', 'reminder', 'project', 'task'], 'Typ tagu je povinný'),
+})
+
+const queryClient = useQueryClient()
+
+const addTagMut = useMutation({
+  ...tagsStoreMutation(),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: tagsIndexQueryKey() })
+  },
 })
 
 const isOpen = ref(false)
@@ -44,6 +56,13 @@ const form = useForm({
   },
   onSubmit: async ({ value }) => {
     console.log(value)
+    await addTagMut.mutateAsync({
+      body: {
+        name: value.name,
+        color: value.color,
+        tags_type: value.type as 'school' | 'reminder' | 'project' | 'task',
+      },
+    })
     isOpen.value = false
     form.reset()
   },
@@ -54,7 +73,9 @@ const form = useForm({
   <Dialog v-model:open="isOpen">
     <form @submit.prevent="form.handleSubmit">
       <DialogTrigger as-child>
-        <Button> Přidat tag </Button>
+        <Button size="xl" class="flex items-center">
+          <Plus class="size-5 mr-0.5" /> Přidat tag
+        </Button>
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>

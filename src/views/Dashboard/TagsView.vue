@@ -1,9 +1,51 @@
 <script setup lang="ts">
+import type { TagResource } from '@/client'
+import { tagsIndexOptions } from '@/client/@tanstack/vue-query.gen'
 import AddTagDialog from '@/components/tags/AddTagDialog.vue'
+import TagCategory from '@/components/tags/TagCategory.vue'
+import Separator from '@/components/ui/separator/Separator.vue'
+import { useQuery } from '@tanstack/vue-query'
+import { Tag } from 'lucide-vue-next'
+
+const { data: tags } = useQuery({
+  ...tagsIndexOptions(),
+})
+
+const hasCategorizedTags = (
+  data: typeof tags.value,
+): data is {
+  project: Array<TagResource>
+  reminder: Array<TagResource>
+  school: Array<TagResource>
+  task: Array<TagResource>
+} => {
+  return data !== undefined && 'project' in data
+}
 </script>
 
 <template>
-  <div class="px-4">
-    <AddTagDialog />
+  <div class="px-8 py-2">
+    <div class="flex">
+      <div class="flex-1">
+        <div class="flex gap-2 items-center mb-3">
+          <Tag class="size-6.5" />
+          <h3 class="text-[26px] font-semibold">Tagy</h3>
+        </div>
+        <p class="text-muted-foreground">
+          Tagy slouží k organizaci vašich úkolů, projektů a událostí.
+        </p>
+      </div>
+
+      <AddTagDialog />
+    </div>
+
+    <Separator class="my-6" />
+
+    <div v-if="tags && hasCategorizedTags(tags)" class="space-y-6">
+      <TagCategory title="Projekty" :tags="tags.project" />
+      <TagCategory title="Úkoly" :tags="tags.task" />
+      <TagCategory title="Události" :tags="tags.reminder" />
+      <TagCategory title="Škola" :tags="tags.school" />
+    </div>
   </div>
 </template>
