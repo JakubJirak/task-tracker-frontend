@@ -8,6 +8,7 @@ import {
   Folder,
   GraduationCap,
   Home,
+  ListCheck,
   Settings2,
   Tag,
   User,
@@ -69,17 +70,23 @@ const data = {
       icon: Home,
     },
     {
-      name: 'Projekty',
-      url: '/dashboard/projects',
-      icon: Folder,
-    },
-    {
       name: 'Kalendář',
       url: '/dashboard/calendar',
       icon: Calendar,
     },
     {
-      name: 'Připomínky',
+      name: 'Projekty',
+      url: '/dashboard/projects',
+      icon: Folder,
+    },
+
+    {
+      name: 'Úkoly',
+      url: '/dashboard/tasks',
+      icon: ListCheck,
+    },
+    {
+      name: 'Události',
       url: '/dashboard/reminders',
       icon: Bell,
     },

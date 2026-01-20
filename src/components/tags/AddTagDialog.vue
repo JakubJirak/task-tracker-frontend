@@ -37,7 +37,7 @@ const form = useForm({
   defaultValues: {
     name: '',
     color: '#000000FF',
-    type: ''
+    type: '',
   },
   validators: {
     onSubmit: addTagSchema,
@@ -93,7 +93,10 @@ const form = useForm({
                   @update:model-value="(val: ModelValue) => field.handleChange(val as string)"
                   @blur="field.handleBlur"
                 />
-                <div class="w-full h-8 rounded-lg" :style="{ backgroundColor: field.state.value }"></div>
+                <div
+                  class="w-full h-8 rounded-lg"
+                  :style="{ backgroundColor: field.state.value }"
+                ></div>
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
@@ -115,10 +118,10 @@ const form = useForm({
                   <SelectValue placeholder="Vyberte typ" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="school"> Škola </SelectItem>
-                  <SelectItem value="reminder"> Připomínka </SelectItem>
                   <SelectItem value="project"> Projekt </SelectItem>
                   <SelectItem value="task"> Úkol </SelectItem>
+                  <SelectItem value="reminder"> Událost </SelectItem>
+                  <SelectItem value="school"> Škola </SelectItem>
                 </SelectContent>
               </Select>
               <FieldError

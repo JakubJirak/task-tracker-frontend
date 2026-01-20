@@ -41,6 +41,11 @@ const router = createRouter({
           component: () => import('../views/Dashboard/CalendarView.vue'),
         },
         {
+          path: 'tasks',
+          name: 'tasks',
+          component: () => import('../views/Dashboard/TasksView.vue'),
+        },
+        {
           path: 'reminders',
           name: 'reminders',
           component: () => import('../views/Dashboard/RemindersView.vue'),

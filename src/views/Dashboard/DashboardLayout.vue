@@ -25,6 +25,7 @@ const routeNames: Record<string, string> = {
   dashboard: 'Domů',
   projects: 'Projekty',
   calendar: 'Kalendář',
+  tasks: 'Úkoly',
   reminders: 'Připomínky',
   school: 'Škola',
   stats: 'Statistiky',
