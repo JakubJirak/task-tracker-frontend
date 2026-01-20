@@ -17,7 +17,7 @@ const forwarded = useForwardPropsEmits(props, emits)
 </script>
 
 <template>
-  <div class="max-w-52">
+  <div class="max-w-max">
     <ColorPickerRoot class="bg-transparent p-0 shadow-none! gap-3 w-auto" v-bind="forwarded">
       <ColorPickerCanvas
         :ui="{

@@ -31,9 +31,7 @@ const hasCategorizedTags = (
           <Tag class="size-6.5" />
           <h3 class="text-[26px] font-semibold">Tagy</h3>
         </div>
-        <p class="text-muted-foreground">
-          Tagy slouží k organizaci vašich úkolů, projektů a událostí.
-        </p>
+        <p class="text-muted-foreground">Klikněte na tag pro možnosti úpravy nebo smazání.</p>
       </div>
 
       <AddTagDialog />
@@ -41,7 +39,7 @@ const hasCategorizedTags = (
 
     <Separator class="my-6" />
 
-    <div v-if="tags && hasCategorizedTags(tags)" class="space-y-6">
+    <div v-if="tags && hasCategorizedTags(tags)" class="space-y-8 lg:space-y-10">
       <TagCategory title="Projekty" :tags="tags.project" />
       <TagCategory title="Úkoly" :tags="tags.task" />
       <TagCategory title="Události" :tags="tags.reminder" />
