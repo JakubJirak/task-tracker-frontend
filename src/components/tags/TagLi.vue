@@ -12,12 +12,28 @@ import {
 import { Trash, Edit } from 'lucide-vue-next'
 import EditTagDialog from './EditTagDialog.vue'
 import { ref } from 'vue'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
+import { tagsDestroyMutation, tagsIndexQueryKey } from '@/client/@tanstack/vue-query.gen'
 
 const { tag } = defineProps<{
   tag: TagResource
 }>()
 
 const isOpen = ref(false)
+const queryClient = useQueryClient()
+
+const deleteMut = useMutation({
+  ...tagsDestroyMutation(),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: tagsIndexQueryKey() })
+  },
+})
+
+const deleteTag = () => {
+  deleteMut.mutate({
+    path: { tag: tag.id },
+  })
+}
 </script>
 
 <template>
@@ -37,7 +53,7 @@ const isOpen = ref(false)
         <DropdownMenuItem @click="isOpen = true">
           <div class="flex items-center gap-2"><Edit /> Upravit</div>
         </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive" class="">
+        <DropdownMenuItem variant="destructive" class="" @click="deleteTag">
           <div class="flex items-center gap-2">
             <Trash class="mb-0.5 text-destructive" /> Odstranit
           </div>

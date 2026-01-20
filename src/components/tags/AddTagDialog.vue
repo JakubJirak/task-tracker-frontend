@@ -55,7 +55,6 @@ const form = useForm({
     onSubmit: addTagSchema,
   },
   onSubmit: async ({ value }) => {
-    console.log(value)
     await addTagMut.mutateAsync({
       body: {
         name: value.name,
