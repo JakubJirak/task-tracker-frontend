@@ -130,7 +130,7 @@ const form = useForm({
                 <FieldLabel :for="field.name">Datum</FieldLabel>
                 <DatePicker
                   :model-value="field.state.value"
-                  placeholder="Vyberte datum události"
+                  placeholder="Vyberte datum odevzdání"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
                 />
