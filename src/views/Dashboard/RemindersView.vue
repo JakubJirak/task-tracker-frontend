@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import AddReminderDialog from '@/components/reminder/AddReminderDialog.vue';
-import { Bell } from 'lucide-vue-next';
-import { Separator } from '@/components/ui/separator';
-
+import AddReminderDialog from '@/components/reminder/AddReminderDialog.vue'
+import { Bell } from 'lucide-vue-next'
+import { Separator } from '@/components/ui/separator'
 </script>
 
 <template>
