@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { GraduationCap } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
-import AddSchoolDialog from '@/components/school/addSchoolDialog.vue'
+import AddSchoolDialog from '@/components/school/AddSchoolDialog.vue'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
 

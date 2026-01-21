@@ -130,7 +130,7 @@ const form = useForm({
                 <FieldLabel :for="field.name">Datum</FieldLabel>
                 <DatePicker
                   :model-value="field.state.value"
-                  placeholder="Vyberte datum odevzdání"
+                  placeholder="Vyberte datum události"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
                 />
@@ -173,7 +173,7 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat tag' }}
+                    {{ isSubmitting ? '...' : 'Přidat událost' }}
                   </Button>
                 </div>
               </template>
