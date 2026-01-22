@@ -5,6 +5,7 @@ import Card from '../ui/card/Card.vue'
 import CardContent from '../ui/card/CardContent.vue'
 import CardTitle from '../ui/card/CardTitle.vue'
 import { Calendar } from 'lucide-vue-next'
+import SchoolLiDropdown from './SchoolLiDropdown.vue'
 
 const { school } = defineProps<{
   school: EventResource
@@ -18,7 +19,7 @@ const df = new DateFormatter('cs-CZ', {
 <template>
   <Card class="mb-0 relative">
     <CardContent>
-      <div class="flex gap-4 mb-4 max-w-[80%]">
+      <div class="flex gap-4 mb-3 max-w-[80%]">
         <CardTitle class="flex-1">{{ school.title }}</CardTitle>
       </div>
       <div v-if="school.tag">
@@ -33,10 +34,12 @@ const df = new DateFormatter('cs-CZ', {
       </div>
       <div class="flex items-center gap-2">
         <Calendar class="size-4.5 text-muted-foreground" />
-        <p>{{ df.format(new Date(school.due_date)) }}</p>
+        <p class="text-[15px] text-muted-foreground">{{ df.format(new Date(school.due_date)) }}</p>
       </div>
-
-      <p>{{ school.description }}</p>
+      <div class="flex gap-1 mt-5">
+        <p class="flex-1">{{ school.description }}</p>
+        <SchoolLiDropdown :school="school" />
+      </div>
     </CardContent>
   </Card>
 </template>
