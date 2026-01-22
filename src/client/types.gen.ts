@@ -23,13 +23,9 @@ export type EventResource = {
   title: string
   description: string | null
   event_type: string
-  due_date: number
-  created_at: string | null
-  updated_at: string | null
-  /**
-   * 'user_id' => $this->user_id,
-   * 'tag_id' => $this->tag_id,
-   */
+  due_date: string
+  created_at: string
+  updated_at: string
   tag?: TagResource
 }
 
@@ -63,8 +59,8 @@ export type ProjectResource = {
   is_completed: boolean
   completed_at: number | null
   parent_id: number | null
-  created_at: string | null
-  updated_at: string | null
+  created_at: string
+  updated_at: string
   /**
    * 'user_id' => $this->user_id,
    * 'tag_id' => $this->tag_id,
@@ -93,8 +89,8 @@ export type ProjectTaskResource = {
   description: string | null
   is_completed: boolean
   completed_at: number | null
-  created_at: string | null
-  updated_at: string | null
+  created_at: string
+  updated_at: string
   project_id: number
   project?: ProjectResource
 }
@@ -116,8 +112,8 @@ export type TagResource = {
   name: string
   color: string
   tags_type: string
-  created_at: string | null
-  updated_at: string | null
+  created_at: string
+  updated_at: string
 }
 
 /**
@@ -142,8 +138,8 @@ export type TaskResource = {
   is_completed: boolean
   due_date: number | null
   completed_at: number | null
-  created_at: string | null
-  updated_at: string | null
+  created_at: string
+  updated_at: string
   /**
    * 'user_id' => $this->user_id,
    * 'tag_id' => $this->tag_id,
@@ -291,7 +287,9 @@ export type VerificationSendResponse = VerificationSendResponses[keyof Verificat
 export type EventsIndexData = {
   body?: never
   path?: never
-  query?: never
+  query?: {
+    event_type?: 'school' | 'reminder'
+  }
   url: '/v1/events'
 }
 
@@ -304,6 +302,30 @@ export type EventsIndexErrors = {
      * Error overview.
      */
     message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Validation error
+   */
+  422: {
+    /**
+     * Errors overview.
+     */
+    message: string
+    /**
+     * A detailed description of each field that failed validation.
+     */
+    errors: {
+      [key: string]: Array<string>
+    }
   }
 }
 
@@ -1168,7 +1190,9 @@ export type RegisterResponse = RegisterResponses[keyof RegisterResponses]
 export type TagsIndexData = {
   body?: never
   path?: never
-  query?: never
+  query?: {
+    tags_type?: 'school' | 'reminder' | 'project' | 'task'
+  }
   url: '/v1/tags'
 }
 
@@ -1191,6 +1215,21 @@ export type TagsIndexErrors = {
      */
     message: string
   }
+  /**
+   * Validation error
+   */
+  422: {
+    /**
+     * Errors overview.
+     */
+    message: string
+    /**
+     * A detailed description of each field that failed validation.
+     */
+    errors: {
+      [key: string]: Array<string>
+    }
+  }
 }
 
 export type TagsIndexError = TagsIndexErrors[keyof TagsIndexErrors]
@@ -1201,10 +1240,10 @@ export type TagsIndexResponses = {
    */
   200:
     | {
-        project: Array<TagResource>
-        reminder: Array<TagResource>
-        school: Array<TagResource>
-        task: Array<TagResource>
+        project: Array<unknown>
+        reminder: Array<unknown>
+        school: Array<unknown>
+        task: Array<unknown>
       }
     | {
         data: Array<TagResource>

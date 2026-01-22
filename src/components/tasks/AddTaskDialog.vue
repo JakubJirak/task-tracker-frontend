@@ -19,11 +19,15 @@ import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Plus } from 'lucide-vue-next'
 import { tasksIndexQueryKey, tasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
+import DatePicker from '@/components/DatePicker.vue'
+import TagSelector from '@/components/tasks/TagSelector.vue'
+import type { DateValue } from '@internationalized/date'
 
 const addSchoolSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
   description: z.string().min(1, 'Popis je povinný').max(255, 'Popis může mít maximálně 256 znaků'),
-  tagId: z.string(),
+  dueDate: z.any().nullable(),
+  tagId: z.number().nullable(),
 })
 
 const queryClient = useQueryClient()
@@ -41,7 +45,8 @@ const form = useForm({
   defaultValues: {
     title: '',
     description: '',
-    tagId: '' as string,
+    dueDate: null as DateValue | null,
+    tagId: null as number | null,
   },
   validators: {
     onSubmit: addSchoolSchema,
@@ -51,7 +56,8 @@ const form = useForm({
       body: {
         title: value.title,
         description: value.description,
-        tag_id: value.tagId !== '' ? Number(value.tagId) : null,
+        due_date: value.dueDate ? value.dueDate.toString() : null,
+        tag_id: value.tagId,
       },
     })
     isOpen.value = false
@@ -118,18 +124,31 @@ const form = useForm({
               </Field>
             </template>
           </form.Field>
+          <form.Field name="dueDate">
+            <template #default="{ field }">
+              <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
+                <FieldLabel :for="field.name">Datum</FieldLabel>
+                <DatePicker
+                  :model-value="field.state.value ?? undefined"
+                  placeholder="Vyberte datum splnění"
+                  @update:model-value="field.handleChange($event ?? null)"
+                  @blur="field.handleBlur"
+                />
+                <FieldError
+                  v-if="!field.state.meta.isValid && field.state.meta.isTouched"
+                  :errors="field.state.meta.errors"
+                />
+              </Field>
+            </template>
+          </form.Field>
           <form.Field name="tagId">
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
-                <FieldLabel :for="field.name">Název</FieldLabel>
-                <Input
-                  :id="field.name"
-                  :name="field.name"
+                <FieldLabel :for="field.name">Štítek</FieldLabel>
+                <TagSelector
                   :model-value="field.state.value"
-                  :aria-invalid="!field.state.meta.isValid"
-                  required
+                  @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
-                  @input="field.handleChange($event.target.value)"
                 />
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"

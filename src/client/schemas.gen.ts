@@ -42,18 +42,16 @@ export const EventResourceSchema = {
       type: 'string',
     },
     due_date: {
-      type: 'integer',
+      type: 'string',
+      format: 'date-time',
     },
     created_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     updated_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     tag: {
-      description: "'user_id' => $this->user_id,\n'tag_id' => $this->tag_id,",
       $ref: '#/components/schemas/TagResource',
     },
   },
@@ -127,12 +125,10 @@ export const ProjectResourceSchema = {
       type: ['integer', 'null'],
     },
     created_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     updated_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     tasks: {
       type: 'array',
@@ -201,12 +197,10 @@ export const ProjectTaskResourceSchema = {
       type: ['integer', 'null'],
     },
     created_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     updated_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     project_id: {
       type: 'integer',
@@ -262,12 +256,10 @@ export const TagResourceSchema = {
       type: 'string',
     },
     created_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     updated_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
   },
   required: ['id', 'name', 'color', 'tags_type', 'created_at', 'updated_at'],
@@ -324,12 +316,10 @@ export const TaskResourceSchema = {
       type: ['integer', 'null'],
     },
     created_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     updated_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
+      type: 'string',
     },
     tag: {
       description: "'user_id' => $this->user_id,\n'tag_id' => $this->tag_id,",

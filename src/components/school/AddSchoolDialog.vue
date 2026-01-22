@@ -20,13 +20,14 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Plus } from 'lucide-vue-next'
 import { eventsIndexQueryKey, eventsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import DatePicker from '@/components/DatePicker.vue'
+import SchoolTagSelector from '@/components/school/SchoolTagSelector.vue'
 import type { DateValue } from '@internationalized/date'
 
 const addSchoolSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
   description: z.string().min(1, 'Popis je povinný').max(255, 'Popis může mít maximálně 256 znaků'),
   dueDate: z.any().refine((val) => val !== null && val !== undefined, 'Datum je povinné'),
-  tagId: z.string(),
+  tagId: z.number().nullable(),
 })
 
 const queryClient = useQueryClient()
@@ -45,7 +46,7 @@ const form = useForm({
     title: '',
     description: '',
     dueDate: undefined as DateValue | undefined,
-    tagId: '' as string,
+    tagId: null as number | null,
   },
   validators: {
     onSubmit: addSchoolSchema,
@@ -57,7 +58,7 @@ const form = useForm({
         description: value.description,
         due_date: value.dueDate!.toString(),
         event_type: 'school',
-        tag_id: value.tagId !== '' ? Number(value.tagId) : null,
+        tag_id: value.tagId,
       },
     })
     isOpen.value = false
@@ -144,15 +145,11 @@ const form = useForm({
           <form.Field name="tagId">
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
-                <FieldLabel :for="field.name">Název</FieldLabel>
-                <Input
-                  :id="field.name"
-                  :name="field.name"
+                <FieldLabel :for="field.name">Štítek</FieldLabel>
+                <SchoolTagSelector
                   :model-value="field.state.value"
-                  :aria-invalid="!field.state.meta.isValid"
-                  required
+                  @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
-                  @input="field.handleChange($event.target.value)"
                 />
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
