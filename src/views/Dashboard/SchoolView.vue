@@ -4,8 +4,9 @@ import { Separator } from '@/components/ui/separator'
 import AddSchoolDialog from '@/components/school/AddSchoolDialog.vue'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
+import SchoolLi from '@/components/school/SchoolLi.vue'
 
-const { data: school } = useQuery({
+const { data: schools } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'school' } }),
 })
 </script>
@@ -28,8 +29,8 @@ const { data: school } = useQuery({
 
     <Separator class="my-6" />
 
-    <div class="space-y-8 lg:space-y-10">
-      <pre v-if="school">{{ school }}</pre>
+    <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+      <SchoolLi v-for="school in schools.data" :key="school.id" :school="school" />
     </div>
   </div>
 </template>

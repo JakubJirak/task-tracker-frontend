@@ -1,12 +1,12 @@
 <script setup lang="ts">
-  import { tasksIndexOptions } from '@/client/@tanstack/vue-query.gen';
-import AddTaskDialog from '@/components/tasks/AddTaskDialog.vue';
-import { Separator } from '@/components/ui/separator';
-import { useQuery } from '@tanstack/vue-query';
-import { ListCheck } from 'lucide-vue-next';
+import { tasksIndexOptions } from '@/client/@tanstack/vue-query.gen'
+import AddTaskDialog from '@/components/tasks/AddTaskDialog.vue'
+import { Separator } from '@/components/ui/separator'
+import { useQuery } from '@tanstack/vue-query'
+import { ListCheck } from 'lucide-vue-next'
 
-const {data: tasks} = useQuery({
-  ...tasksIndexOptions()
+const { data: tasks } = useQuery({
+  ...tasksIndexOptions(),
 })
 </script>
 

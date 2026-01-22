@@ -97,18 +97,12 @@ const clearTag = () => {
               )
             "
           >
-
             <div class="flex items-center gap-2 flex-1">
               <div class="size-3 rounded-full" :style="{ backgroundColor: tag.color }" />
               <span>{{ tag.name }}</span>
             </div>
             <Check
-              :class="
-                cn(
-                  'mr-2 h-4 w-4',
-                  selectedTag?.id === tag.id ? 'opacity-100' : 'opacity-0',
-                )
-              "
+              :class="cn('mr-2 h-4 w-4', selectedTag?.id === tag.id ? 'opacity-100' : 'opacity-0')"
             />
           </button>
         </template>

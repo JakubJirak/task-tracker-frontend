@@ -2,10 +2,10 @@
 import AddReminderDialog from '@/components/reminder/AddReminderDialog.vue'
 import { Bell } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
-import { useQuery } from '@tanstack/vue-query';
-import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen';
+import { useQuery } from '@tanstack/vue-query'
+import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
 
-const {data: reminders} = useQuery({
+const { data: reminders } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'reminder' } }),
 })
 </script>
