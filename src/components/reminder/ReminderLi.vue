@@ -17,14 +17,15 @@ const df = new DateFormatter('cs-CZ', {
 </script>
 
 <template>
-  <Card class="mb-0 relative">
-    <CardContent>
-      <div class="flex gap-4 mb-3 max-w-[80%]">
-        <CardTitle class="flex-1">{{ reminder.title }}</CardTitle>
-      </div>
-      <div v-if="reminder.tag">
+  <Card class="mb-0">
+    <CardContent class="flex flex-col gap-3">
+      <div class="flex gap-3 items-center flex-wrap">
+        <CardTitle class="flex-1 min-w-0">
+          {{ reminder.title }}
+        </CardTitle>
         <div
-          class="rounded-full px-3 py-1.5 text-sm font-medium border absolute top-4 right-4"
+          v-if="reminder.tag"
+          class="rounded-full px-3 py-1.5 text-sm font-medium border"
           :style="{
             borderColor: reminder.tag.color,
           }"
@@ -38,7 +39,7 @@ const df = new DateFormatter('cs-CZ', {
           {{ df.format(new Date(reminder.due_date)) }}
         </p>
       </div>
-      <div class="flex gap-1 mt-5">
+      <div class="flex items-end gap-2">
         <p class="flex-1">{{ reminder.description }}</p>
         <ReminderLiDropdown :reminder />
       </div>

@@ -17,14 +17,15 @@ const df = new DateFormatter('cs-CZ', {
 </script>
 
 <template>
-  <Card class="mb-0 relative">
-    <CardContent>
-      <div class="flex gap-4 mb-3 max-w-[80%]">
-        <CardTitle class="flex-1">{{ school.title }}</CardTitle>
-      </div>
-      <div v-if="school.tag">
+  <Card class="mb-0">
+    <CardContent class="flex flex-col gap-3">
+      <div class="flex gap-3 items-center flex-wrap">
+        <CardTitle class="flex-1 min-w-0">
+          {{ school.title }}
+        </CardTitle>
         <div
-          class="rounded-full px-3 py-1.5 text-sm font-medium border absolute top-4 right-4"
+          v-if="school.tag"
+          class="rounded-full px-3 py-1.5 text-sm font-medium border"
           :style="{
             borderColor: school.tag.color,
           }"
@@ -36,7 +37,7 @@ const df = new DateFormatter('cs-CZ', {
         <Calendar class="size-4.5 text-muted-foreground" />
         <p class="text-[15px] text-muted-foreground">{{ df.format(new Date(school.due_date)) }}</p>
       </div>
-      <div class="flex gap-1 mt-5">
+      <div class="flex items-end gap-2">
         <p class="flex-1">{{ school.description }}</p>
         <SchoolLiDropdown :school />
       </div>
