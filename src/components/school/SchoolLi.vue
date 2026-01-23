@@ -38,7 +38,7 @@ const df = new DateFormatter('cs-CZ', {
       </div>
       <div class="flex gap-1 mt-5">
         <p class="flex-1">{{ school.description }}</p>
-        <SchoolLiDropdown :school="school" />
+        <SchoolLiDropdown :school />
       </div>
     </CardContent>
   </Card>

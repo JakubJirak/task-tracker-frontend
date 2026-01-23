@@ -4,6 +4,7 @@ import { Bell } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
+import ReminderLi from '@/components/reminder/ReminderLi.vue'
 
 const { data: reminders } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'reminder' } }),
@@ -28,8 +29,8 @@ const { data: reminders } = useQuery({
 
     <Separator class="my-6" />
 
-    <div class="space-y-8 lg:space-y-10">
-      <pre v-if="reminders">{{ reminders }}</pre>
+    <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+      <ReminderLi v-for="reminder in reminders.data" :key="reminder.id" :reminder />
     </div>
   </div>
 </template>
