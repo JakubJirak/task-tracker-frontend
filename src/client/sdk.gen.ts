@@ -81,12 +81,18 @@ import type {
   TagsUpdateData,
   TagsUpdateErrors,
   TagsUpdateResponses,
+  TasksCompleteData,
+  TasksCompleteErrors,
+  TasksCompleteResponses,
   TasksDestroyData,
   TasksDestroyErrors,
   TasksDestroyResponses,
   TasksIndexData,
   TasksIndexErrors,
   TasksIndexResponses,
+  TasksReopenData,
+  TasksReopenErrors,
+  TasksReopenResponses,
   TasksShowData,
   TasksShowErrors,
   TasksShowResponses,
@@ -496,6 +502,24 @@ export const tasksUpdate = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  })
+
+export const tasksComplete = <ThrowOnError extends boolean = false>(
+  options: Options<TasksCompleteData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<TasksCompleteResponses, TasksCompleteErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/tasks/{task}/complete',
+    ...options,
+  })
+
+export const tasksReopen = <ThrowOnError extends boolean = false>(
+  options: Options<TasksReopenData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<TasksReopenResponses, TasksReopenErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/tasks/{task}/reopen',
+    ...options,
   })
 
 /**

@@ -310,10 +310,12 @@ export const TaskResourceSchema = {
       type: 'boolean',
     },
     due_date: {
-      type: ['integer', 'null'],
+      type: ['string', 'null'],
+      format: 'date-time',
     },
     completed_at: {
-      type: ['integer', 'null'],
+      type: ['string', 'null'],
+      format: 'date-time',
     },
     created_at: {
       type: 'string',

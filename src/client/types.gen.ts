@@ -136,8 +136,8 @@ export type TaskResource = {
   title: string
   description: string | null
   is_completed: boolean
-  due_date: number | null
-  completed_at: number | null
+  due_date: string | null
+  completed_at: string | null
   created_at: string
   updated_at: string
   /**
@@ -1505,11 +1505,10 @@ export type TasksIndexErrors = {
 export type TasksIndexError = TasksIndexErrors[keyof TasksIndexErrors]
 
 export type TasksIndexResponses = {
-  /**
-   * Array of `TaskResource`
-   */
   200: {
-    data: Array<TaskResource>
+    completed: Array<unknown>
+    nonCompletedNoDate: Array<unknown>
+    nonCompletedWithDate: Array<unknown>
   }
 }
 
@@ -1736,6 +1735,106 @@ export type TasksUpdateResponses = {
 }
 
 export type TasksUpdateResponse = TasksUpdateResponses[keyof TasksUpdateResponses]
+
+export type TasksCompleteData = {
+  body?: never
+  path: {
+    /**
+     * The task ID
+     */
+    task: number
+  }
+  query?: never
+  url: '/v1/tasks/{task}/complete'
+}
+
+export type TasksCompleteErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type TasksCompleteError = TasksCompleteErrors[keyof TasksCompleteErrors]
+
+export type TasksCompleteResponses = {
+  200: Array<unknown>
+}
+
+export type TasksCompleteResponse = TasksCompleteResponses[keyof TasksCompleteResponses]
+
+export type TasksReopenData = {
+  body?: never
+  path: {
+    /**
+     * The task ID
+     */
+    task: number
+  }
+  query?: never
+  url: '/v1/tasks/{task}/reopen'
+}
+
+export type TasksReopenErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type TasksReopenError = TasksReopenErrors[keyof TasksReopenErrors]
+
+export type TasksReopenResponses = {
+  200: Array<unknown>
+}
+
+export type TasksReopenResponse = TasksReopenResponses[keyof TasksReopenResponses]
 
 export type VerificationVerifyData = {
   body?: never

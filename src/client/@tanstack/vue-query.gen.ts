@@ -32,8 +32,10 @@ import {
   tagsShow,
   tagsStore,
   tagsUpdate,
+  tasksComplete,
   tasksDestroy,
   tasksIndex,
+  tasksReopen,
   tasksShow,
   tasksStore,
   tasksUpdate,
@@ -119,12 +121,18 @@ import type {
   TagsUpdateData,
   TagsUpdateError,
   TagsUpdateResponse,
+  TasksCompleteData,
+  TasksCompleteError,
+  TasksCompleteResponse,
   TasksDestroyData,
   TasksDestroyError,
   TasksDestroyResponse,
   TasksIndexData,
   TasksIndexError,
   TasksIndexResponse,
+  TasksReopenData,
+  TasksReopenError,
+  TasksReopenResponse,
   TasksShowData,
   TasksShowError,
   TasksShowResponse,
@@ -913,6 +921,54 @@ export const tasksUpdateMutation = (
   > = {
     mutationFn: async (fnOptions) => {
       const { data } = await tasksUpdate({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const tasksCompleteMutation = (
+  options?: Partial<Options<TasksCompleteData>>,
+): UseMutationOptions<
+  TasksCompleteResponse,
+  AxiosError<TasksCompleteError>,
+  Options<TasksCompleteData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    TasksCompleteResponse,
+    AxiosError<TasksCompleteError>,
+    Options<TasksCompleteData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await tasksComplete({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const tasksReopenMutation = (
+  options?: Partial<Options<TasksReopenData>>,
+): UseMutationOptions<
+  TasksReopenResponse,
+  AxiosError<TasksReopenError>,
+  Options<TasksReopenData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    TasksReopenResponse,
+    AxiosError<TasksReopenError>,
+    Options<TasksReopenData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await tasksReopen({
         ...options,
         ...fnOptions,
         throwOnError: true,
