@@ -5,13 +5,10 @@ import { ChartColumn } from 'lucide-vue-next'
 
 <template>
   <div class="px-8 py-2">
-    <div class="flex gap-3 items-center mb-3">
+    <div class="flex gap-3 items-center mb-2">
       <ChartColumn class="size-8" />
       <h3 class="text-[26px] font-semibold">Statistiky</h3>
     </div>
-    <p class="text-muted-foreground text-[15px]">
-      Klikněte na tag pro možnosti úpravy nebo smazání.
-    </p>
 
     <Separator class="my-6" />
 

@@ -5,7 +5,7 @@ import { Separator } from '@/components/ui/separator'
 
 <template>
   <div class="px-8 py-2">
-    <div class="flex gap-3 items-center mb-3">
+    <div class="flex gap-3 items-center mb-2">
       <User class="size-8" />
       <h3 class="text-[26px] font-semibold">Profil</h3>
     </div>

@@ -15,12 +15,12 @@ const { data: schools } = useQuery({
   <div class="px-8 py-2">
     <div class="flex">
       <div class="flex-1">
-        <div class="flex gap-3 items-center mb-3">
+        <div class="flex gap-3 items-center mb-2">
           <GraduationCap class="size-8" />
           <h3 class="text-[26px] font-semibold">Škola</h3>
         </div>
         <p class="text-muted-foreground text-[15px]">
-          Klikněte na tag pro možnosti úpravy nebo smazání.
+          Filtrujte události podle tagů, pomocí ... událost upravte nebo odstraňte.
         </p>
       </div>
 

@@ -73,10 +73,6 @@ const form = useForm({
     form.reset()
   },
 })
-
-//TODO: tag selection
-//TODO: date picker default today
-//TODO: only dates after today
 </script>
 
 <template>

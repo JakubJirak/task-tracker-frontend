@@ -14,7 +14,7 @@ const { data: tasks } = useQuery({
   <div class="px-8 py-2">
     <div class="flex">
       <div class="flex-1">
-        <div class="flex gap-3 items-center mb-3">
+        <div class="flex gap-3 items-center mb-2">
           <ListCheck class="size-6.5" />
           <h3 class="text-[26px] font-semibold">Úkoly</h3>
         </div>
