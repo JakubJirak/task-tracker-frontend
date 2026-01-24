@@ -45,7 +45,9 @@ const tasks = tasksData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <Book class="size-5" />
-            <h3 class="text-lg font-semibold">Nesplněné</h3>
+            <h3 class="text-lg font-semibold">
+              Nesplněné <span v-if="tasks">({{ tasks.nonCompletedNoDate.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
@@ -55,7 +57,7 @@ const tasks = tasksData as unknown as {
           >
             Žádné nesplněné úkoly bez data.
           </div>
-          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <TaskLi v-for="task in tasks.nonCompletedNoDate" :key="task.id" :task />
           </div>
         </AccordionContent>
@@ -65,7 +67,9 @@ const tasks = tasksData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarX2 class="size-5" />
-            <h3 class="text-lg font-semibold">Nesplněné s datem</h3>
+            <h3 class="text-lg font-semibold">
+              Nesplněné s datem <span v-if="tasks">({{ tasks.nonCompletedWithDate.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
@@ -75,7 +79,7 @@ const tasks = tasksData as unknown as {
           >
             Žádné nesplněné úkoly s datem.
           </div>
-          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <TaskLi v-for="task in tasks.nonCompletedWithDate" :key="task.id" :task />
           </div>
         </AccordionContent>
@@ -85,14 +89,16 @@ const tasks = tasksData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <BookCheck class="size-5" />
-            <h3 class="text-lg font-semibold">Splněné</h3>
+            <h3 class="text-lg font-semibold">
+              Splněné <span v-if="tasks">({{ tasks.completed.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
           <div v-if="!tasks || tasks.completed.length === 0" class="py-4 text-muted-foreground">
             Žádné splněné úkoly.
           </div>
-          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <TaskLi v-for="task in tasks.completed" :key="task.id" :task />
           </div>
         </AccordionContent>

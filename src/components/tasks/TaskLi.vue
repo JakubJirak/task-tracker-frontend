@@ -54,12 +54,12 @@ const handleCheckboxChange = (value: boolean) => {
 
 <template>
   <Card
-    class="mb-0 transition-all duration-300"
+    class="mb-0 transition-all duration-300 pt-4 pb-5"
     :class="{
       'opacity-60': task.is_completed,
     }"
   >
-    <CardContent class="flex flex-col gap-3">
+    <CardContent class="flex flex-col gap-3 px-5">
       <div class="flex gap-3 items-center flex-wrap">
         <Checkbox :checked="task.is_completed" @update:checked="handleCheckboxChange" />
         <CardTitle
@@ -72,7 +72,7 @@ const handleCheckboxChange = (value: boolean) => {
         </CardTitle>
         <div
           v-if="task.tag"
-          class="rounded-full px-3 py-1.5 text-sm font-medium border"
+          class="rounded-full px-2.5 py-1 text-[13px] font-medium border"
           :style="{
             borderColor: task.tag.color,
           }"
@@ -80,7 +80,7 @@ const handleCheckboxChange = (value: boolean) => {
           {{ task.tag.name }}
         </div>
       </div>
-      <div v-if="task.due_date" class="flex items-center gap-2">
+      <div v-if="task.due_date" class="flex items-center gap-2 -mt-1 mb-1">
         <Calendar class="size-4.5 text-muted-foreground" />
         <p
           class="text-[15px] transition-all duration-300"

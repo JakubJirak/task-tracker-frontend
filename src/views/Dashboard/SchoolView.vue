@@ -54,11 +54,13 @@ const schools = schoolsData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <Calendar1 class="size-5" />
-            <h3 class="text-lg font-semibold">Dnes</h3>
+            <h3 class="text-lg font-semibold">
+              Dnes <span v-if="schools">({{ schools.today.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <SchoolLi v-for="school in schools.today" :key="school.id" :school />
           </div>
         </AccordionContent>
@@ -68,11 +70,13 @@ const schools = schoolsData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarArrowDown class="size-5" />
-            <h3 class="text-lg font-semibold">Tento týden</h3>
+            <h3 class="text-lg font-semibold">
+              Tento týden <span v-if="schools">({{ schools.thisWeek.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <SchoolLi v-for="school in schools.thisWeek" :key="school.id" :school />
           </div>
         </AccordionContent>
@@ -82,11 +86,13 @@ const schools = schoolsData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarArrowUp class="size-5" />
-            <h3 class="text-lg font-semibold">Příští týden</h3>
+            <h3 class="text-lg font-semibold">
+              Příští týden <span v-if="schools">({{ schools.nextWeek.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <SchoolLi v-for="school in schools.nextWeek" :key="school.id" :school />
           </div>
         </AccordionContent>
@@ -96,11 +102,13 @@ const schools = schoolsData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarClock class="size-5" />
-            <h3 class="text-lg font-semibold">Pozdější</h3>
+            <h3 class="text-lg font-semibold">
+              Pozdější <span v-if="schools">({{ schools.later.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <SchoolLi v-for="school in schools.later" :key="school.id" :school />
           </div>
         </AccordionContent>
@@ -110,11 +118,13 @@ const schools = schoolsData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarCheck2 class="size-5" />
-            <h3 class="text-lg font-semibold">Předešlé události</h3>
+            <h3 class="text-lg font-semibold">
+              Předešlé události <span v-if="schools">({{ schools.before.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <SchoolLi v-for="school in schools.before" :key="school.id" :school />
           </div>
         </AccordionContent>

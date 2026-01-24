@@ -54,11 +54,13 @@ const reminders = remindersData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <Calendar1 class="size-5" />
-            <h3 class="text-lg font-semibold">Dnes</h3>
+            <h3 class="text-lg font-semibold">
+              Dnes <span v-if="reminders">({{ reminders.today.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ReminderLi v-for="reminder in reminders.today" :key="reminder.id" :reminder />
           </div>
         </AccordionContent>
@@ -68,11 +70,13 @@ const reminders = remindersData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarArrowDown class="size-5" />
-            <h3 class="text-lg font-semibold">Tento týden</h3>
+            <h3 class="text-lg font-semibold">
+              Tento týden <span v-if="reminders">({{ reminders.thisWeek.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ReminderLi v-for="reminder in reminders.thisWeek" :key="reminder.id" :reminder />
           </div>
         </AccordionContent>
@@ -82,11 +86,13 @@ const reminders = remindersData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarArrowUp class="size-5" />
-            <h3 class="text-lg font-semibold">Příští týden</h3>
+            <h3 class="text-lg font-semibold">
+              Příští týden <span v-if="reminders">({{ reminders.nextWeek.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ReminderLi v-for="reminder in reminders.nextWeek" :key="reminder.id" :reminder />
           </div>
         </AccordionContent>
@@ -96,11 +102,13 @@ const reminders = remindersData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarClock class="size-5" />
-            <h3 class="text-lg font-semibold">Pozdější</h3>
+            <h3 class="text-lg font-semibold">
+              Pozdější <span v-if="reminders">({{ reminders.later.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ReminderLi v-for="reminder in reminders.later" :key="reminder.id" :reminder />
           </div>
         </AccordionContent>
@@ -110,11 +118,13 @@ const reminders = remindersData as unknown as {
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
             <CalendarCheck2 class="size-5" />
-            <h3 class="text-lg font-semibold">Předešlé události</h3>
+            <h3 class="text-lg font-semibold">
+              Předešlé události <span v-if="reminders">({{ reminders.before.length }}x)</span>
+            </h3>
           </div>
         </AccordionTrigger>
         <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ReminderLi v-for="reminder in reminders.before" :key="reminder.id" :reminder />
           </div>
         </AccordionContent>
