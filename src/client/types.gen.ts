@@ -335,9 +335,17 @@ export type EventsIndexResponses = {
   /**
    * Array of `EventResource`
    */
-  200: {
-    data: Array<EventResource>
-  }
+  200:
+    | {
+        data: Array<EventResource>
+      }
+    | {
+        before: Array<EventResource>
+        today: Array<EventResource>
+        thisWeek: Array<EventResource>
+        nextWeek: Array<EventResource>
+        later: Array<EventResource>
+      }
 }
 
 export type EventsIndexResponse = EventsIndexResponses[keyof EventsIndexResponses]
@@ -1338,6 +1346,9 @@ export type TagsDestroyErrors = {
      * Error overview.
      */
     message: string
+  }
+  422: {
+    message: 'Tag nelze smazat, protože je používán.'
   }
 }
 
