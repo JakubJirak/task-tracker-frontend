@@ -6,6 +6,10 @@ import TaskLi from '@/components/tasks/TaskLi.vue'
 import { Separator } from '@/components/ui/separator'
 import { useQuery } from '@tanstack/vue-query'
 import { Book, BookCheck, CalendarX2, ListCheck } from 'lucide-vue-next'
+import Accordion from '@/components/ui/accordion/Accordion.vue'
+import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
+import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
+import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
 
 const { data: tasksData } = useQuery({
   ...tasksIndexOptions(),
@@ -36,7 +40,66 @@ const tasks = tasksData as unknown as {
 
     <Separator class="my-6" />
 
-    <div v-if="tasks" class="space-y-10">
+    <Accordion type="multiple" collapsible :default-value="['nesplnene', 'date']">
+      <AccordionItem class="my-3" value="nesplnene">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <Book class="size-5" />
+            <h3 class="text-lg font-semibold">Nesplněné</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div
+            v-if="!tasks || tasks.nonCompletedNoDate.length === 0"
+            class="py-4 text-muted-foreground"
+          >
+            Žádné nesplněné úkoly bez data.
+          </div>
+          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <TaskLi v-for="task in tasks.nonCompletedNoDate" :key="task.id" :task />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem class="my-3" value="date">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <CalendarX2 class="size-5" />
+            <h3 class="text-lg font-semibold">Nesplněné s datem</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div
+            v-if="!tasks || tasks.nonCompletedWithDate.length === 0"
+            class="py-4 text-muted-foreground"
+          >
+            Žádné nesplněné úkoly s datem.
+          </div>
+          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <TaskLi v-for="task in tasks.nonCompletedWithDate" :key="task.id" :task />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem class="my-3" value="splnene">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <BookCheck class="size-5" />
+            <h3 class="text-lg font-semibold">Splněné</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="!tasks || tasks.completed.length === 0" class="py-4 text-muted-foreground">
+            Žádné splněné úkoly.
+          </div>
+          <div v-else-if="tasks" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <TaskLi v-for="task in tasks.completed" :key="task.id" :task />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+
+    <!-- <div v-if="tasks" class="space-y-10">
       <div v-if="tasks.nonCompletedNoDate.length > 0" class="flex flex-col gap-3">
         <div class="flex gap-2 items-center">
           <Book class="size-5" />
@@ -66,6 +129,6 @@ const tasks = tasksData as unknown as {
           <TaskLi v-for="task in tasks.completed" :key="task.id" :task />
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
