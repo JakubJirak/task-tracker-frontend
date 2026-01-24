@@ -1,14 +1,34 @@
 <script setup lang="ts">
-import { GraduationCap } from 'lucide-vue-next'
+import {
+  Calendar1,
+  CalendarArrowDown,
+  CalendarArrowUp,
+  CalendarCheck2,
+  CalendarClock,
+  GraduationCap,
+} from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import AddSchoolDialog from '@/components/school/AddSchoolDialog.vue'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
 import SchoolLi from '@/components/school/SchoolLi.vue'
+import Accordion from '@/components/ui/accordion/Accordion.vue'
+import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
+import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
+import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
+import type { EventResource } from '@/client/types.gen'
 
-const { data: schools } = useQuery({
+const { data: schoolsData } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'school' } }),
 })
+
+const schools = schoolsData as unknown as {
+  before: Array<EventResource>
+  today: Array<EventResource>
+  thisWeek: Array<EventResource>
+  nextWeek: Array<EventResource>
+  later: Array<EventResource>
+}
 </script>
 
 <template>
@@ -29,8 +49,80 @@ const { data: schools } = useQuery({
 
     <Separator class="my-6" />
 
-    <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+    <Accordion type="multiple" collapsible :default-value="['today', 'thisWeek', 'nextWeek']">
+      <AccordionItem v-if="!schools || schools.today.length > 0" value="today">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <Calendar1 class="size-5" />
+            <h3 class="text-lg font-semibold">Dnes</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <SchoolLi v-for="school in schools.today" :key="school.id" :school />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem v-if="!schools || schools.thisWeek.length > 0" value="thisWeek">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <CalendarArrowDown class="size-5" />
+            <h3 class="text-lg font-semibold">Tento týden</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <SchoolLi v-for="school in schools.thisWeek" :key="school.id" :school />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem v-if="!schools || schools.nextWeek.length > 0" value="nextWeek">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <CalendarArrowUp class="size-5" />
+            <h3 class="text-lg font-semibold">Příští týden</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <SchoolLi v-for="school in schools.nextWeek" :key="school.id" :school />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem v-if="!schools || schools.later.length > 0" value="later">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <CalendarClock class="size-5" />
+            <h3 class="text-lg font-semibold">Pozdější</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <SchoolLi v-for="school in schools.later" :key="school.id" :school />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem v-if="!schools || schools.before.length > 0" value="before">
+        <AccordionTrigger>
+          <div class="flex gap-2 items-center">
+            <CalendarCheck2 class="size-5" />
+            <h3 class="text-lg font-semibold">Předešlé události</h3>
+          </div>
+        </AccordionTrigger>
+        <AccordionContent class="pb-8">
+          <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
+            <SchoolLi v-for="school in schools.before" :key="school.id" :school />
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+
+    <!-- <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
       <SchoolLi v-for="school in schools.data" :key="school.id" :school="school" />
-    </div>
+    </div> -->
   </div>
 </template>

@@ -28,7 +28,7 @@ const deleteMut = useMutation({
     queryClient.invalidateQueries({ queryKey: tagsIndexQueryKey() })
   },
 })
-// TODO: delete only orphaned tags
+
 const deleteTag = () => {
   deleteMut.mutate({
     path: { tag: tag.id },
