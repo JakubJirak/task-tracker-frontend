@@ -48,6 +48,7 @@ const date = computed({
         layout="month-and-year"
         locale="cs-CZ"
         initial-focus
+        :is-date-disabled="(date) => date.compare(today(getLocalTimeZone())) < 0"
         @update:model-value="close"
       />
     </PopoverContent>
