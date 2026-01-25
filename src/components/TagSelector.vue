@@ -10,30 +10,31 @@ import { cn } from '@/lib/utils'
 
 const props = defineProps<{
   modelValue: number | null
+  tagsType: 'reminder' | 'school' | 'project' | 'task' | undefined
 }>()
 
 const emit = defineEmits<{
   'update:modelValue': [value: number | null]
 }>()
 
-const { data: tags, isLoading } = useQuery({
+const { data: tagsData, isLoading } = useQuery({
   ...tagsIndexOptions({
-    query: { tags_type: 'school' },
+    query: { tags_type: props.tagsType },
   }),
 })
 
-const schoolTags = computed(() => {
-  if (!tags.value) return []
+const tags = computed(() => {
+  if (!tagsData.value) return []
   // When filtered by tags_type, the response is { data: Array<TagResource> }
-  if ('data' in tags.value && Array.isArray(tags.value.data)) {
-    return tags.value.data as TagResource[]
+  if ('data' in tagsData.value && Array.isArray(tagsData.value.data)) {
+    return tagsData.value.data as TagResource[]
   }
   return []
 })
 
 const selectedTag = computed(() => {
   if (props.modelValue === null) return null
-  return schoolTags.value.find((tag) => tag.id === props.modelValue)
+  return tags.value.find((tag) => tag.id === props.modelValue)
 })
 
 const selectTag = (tagId: number) => {
@@ -65,7 +66,7 @@ const clearTag = () => {
     <PopoverContent class="p-0" align="start">
       <div class="max-h-75 overflow-y-auto p-1 space-y-1">
         <div v-if="isLoading" class="p-2 text-sm text-muted-foreground">Načítání...</div>
-        <div v-else-if="schoolTags.length === 0" class="p-2 text-sm text-muted-foreground">
+        <div v-else-if="tags.length === 0" class="p-2 text-sm text-muted-foreground">
           Žádné tagy k dispozici
         </div>
         <template v-else>
@@ -82,7 +83,7 @@ const clearTag = () => {
             <span class="text-muted-foreground">Žádný tag</span>
           </button>
           <button
-            v-for="tag in schoolTags"
+            v-for="tag in tags"
             :key="tag.id"
             @click="
               () => {

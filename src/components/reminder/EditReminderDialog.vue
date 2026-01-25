@@ -20,7 +20,7 @@ import DatePicker from '@/components/DatePicker.vue'
 import type { DateValue } from '@internationalized/date'
 import { parseAbsolute, toCalendarDate } from '@internationalized/date'
 import type { EventResource } from '@/client/types.gen'
-import ReminderTagSelector from './ReminderTagSelector.vue'
+import TagSelector from '../TagSelector.vue'
 
 const editReminderSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -145,7 +145,8 @@ const form = useForm({
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
                 <FieldLabel :for="field.name">Štítek</FieldLabel>
-                <ReminderTagSelector
+                <TagSelector
+                  tags-type="reminder"
                   :model-value="field.state.value"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
@@ -169,7 +170,7 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat událost' }}
+                    {{ isSubmitting ? '...' : 'Upravit událost' }}
                   </Button>
                 </div>
               </template>

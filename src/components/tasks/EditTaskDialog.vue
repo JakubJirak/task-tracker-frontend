@@ -171,7 +171,7 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat událost' }}
+                    {{ isSubmitting ? '...' : 'Upravit úkol' }}
                   </Button>
                 </div>
               </template>

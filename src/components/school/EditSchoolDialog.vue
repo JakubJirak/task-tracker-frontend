@@ -17,10 +17,10 @@ import { z } from 'zod'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { eventsIndexQueryKey, eventsUpdateMutation } from '@/client/@tanstack/vue-query.gen'
 import DatePicker from '@/components/DatePicker.vue'
-import SchoolTagSelector from '@/components/school/SchoolTagSelector.vue'
 import type { DateValue } from '@internationalized/date'
 import { parseAbsolute, toCalendarDate } from '@internationalized/date'
 import type { EventResource } from '@/client/types.gen'
+import TagSelector from '../TagSelector.vue'
 
 const editSchoolSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -73,7 +73,6 @@ const form = useForm({
     form.reset()
   },
 })
-
 </script>
 
 <template>
@@ -146,7 +145,8 @@ const form = useForm({
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
                 <FieldLabel :for="field.name">Štítek</FieldLabel>
-                <SchoolTagSelector
+                <TagSelector
+                  tags-type="school"
                   :model-value="field.state.value"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
@@ -170,7 +170,7 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat událost' }}
+                    {{ isSubmitting ? '...' : 'Upravit událost' }}
                   </Button>
                 </div>
               </template>

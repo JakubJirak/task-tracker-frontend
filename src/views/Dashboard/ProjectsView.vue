@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Folder } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
+import AddProjectDialog from '@/components/projects/AddProjectDialog.vue'
 </script>
 
 <template>
@@ -16,7 +17,7 @@ import { Separator } from '@/components/ui/separator'
         </p>
       </div>
 
-      <p>add dialog</p>
+      <AddProjectDialog />
     </div>
 
     <Separator class="my-6" />

@@ -1,6 +1,7 @@
+<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
-import { computed } from 'vue'
+// import { computed } from 'vue'
 
 const props = defineProps<{
   checked?: boolean
