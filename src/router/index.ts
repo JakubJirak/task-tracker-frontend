@@ -33,7 +33,12 @@ const router = createRouter({
         {
           path: 'projects',
           name: 'projects',
-          component: () => import('../views/Dashboard/ProjectsView.vue'),
+          component: () => import('../views/Dashboard/Projects/ProjectsView.vue'),
+        },
+        {
+          path: 'projects/:id',
+          name: 'each-project',
+          component: () => import('../views/Dashboard/Projects/EachProjectView.vue'),
         },
         {
           path: 'calendar',

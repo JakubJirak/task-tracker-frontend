@@ -2,6 +2,13 @@
 import { Folder } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import AddProjectDialog from '@/components/projects/AddProjectDialog.vue'
+import { useQuery } from '@tanstack/vue-query'
+import { projectsIndexOptions } from '@/client/@tanstack/vue-query.gen'
+import ProjectLi from '@/components/projects/ProjectLi.vue'
+
+const { data: projects } = useQuery({
+  ...projectsIndexOptions(),
+})
 </script>
 
 <template>
@@ -22,8 +29,8 @@ import AddProjectDialog from '@/components/projects/AddProjectDialog.vue'
 
     <Separator class="my-6" />
 
-    <div class="space-y-8 lg:space-y-10">
-      <p>udalosti</p>
+    <div v-if="projects" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+      <ProjectLi v-for="project in projects.data" :key="project.id" :project />
     </div>
   </div>
 </template>
