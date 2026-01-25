@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 
 const props = defineProps<{
   modelValue: number | null
-  tagsType: 'reminder' | 'school' | 'project' | 'task' | undefined
+  tagsType: 'reminder' | 'school' | 'project' | 'task'
 }>()
 
 const emit = defineEmits<{

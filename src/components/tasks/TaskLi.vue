@@ -39,7 +39,6 @@ const df = new DateFormatter('cs-CZ', {
 })
 
 const handleCheckboxChange = (value: boolean) => {
-  console.log('Task ID:', task.id, 'New completion state:', value)
   if (value) {
     completeMut.mutate({
       path: { task: task.id },

@@ -20,7 +20,7 @@ import DatePicker from '@/components/DatePicker.vue'
 import type { DateValue } from '@internationalized/date'
 import { parseAbsolute, toCalendarDate } from '@internationalized/date'
 import type { TaskResource } from '@/client/types.gen'
-import TagSelector from './TagSelector.vue'
+import TagSelector from '../TagSelector.vue'
 
 const editTaskSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -148,6 +148,7 @@ const form = useForm({
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
                 <FieldLabel :for="field.name">Štítek</FieldLabel>
                 <TagSelector
+                  tags-type="task"
                   :model-value="field.state.value"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"

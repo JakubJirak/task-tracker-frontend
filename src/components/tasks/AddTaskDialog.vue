@@ -20,8 +20,8 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Plus } from 'lucide-vue-next'
 import { tasksIndexQueryKey, tasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import DatePicker from '@/components/DatePicker.vue'
-import TagSelector from '@/components/tasks/TagSelector.vue'
 import type { DateValue } from '@internationalized/date'
+import TagSelector from '../TagSelector.vue'
 
 const addSchoolSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -142,6 +142,7 @@ const form = useForm({
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
                 <FieldLabel :for="field.name">Štítek</FieldLabel>
                 <TagSelector
+                  tags-type="task"
                   :model-value="field.state.value"
                   @update:model-value="field.handleChange($event)"
                   @blur="field.handleBlur"
