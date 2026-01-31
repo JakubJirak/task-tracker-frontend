@@ -83,7 +83,7 @@ const form = useForm({
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
           <DialogTitle>Upravit událost</DialogTitle>
-          <DialogDescription> Zde můžete upravid existující školní událost. </DialogDescription>
+          <DialogDescription> Zde můžete upravid existující úkol. </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="title">
@@ -146,7 +146,7 @@ const form = useForm({
           <form.Field name="tagId">
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
-                <FieldLabel :for="field.name">Štítek</FieldLabel>
+                <FieldLabel :for="field.name">Tag</FieldLabel>
                 <TagSelector
                   tags-type="task"
                   :model-value="field.state.value"

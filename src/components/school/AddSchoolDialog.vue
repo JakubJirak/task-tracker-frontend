@@ -141,7 +141,7 @@ const form = useForm({
           <form.Field name="tagId">
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
-                <FieldLabel :for="field.name">Štítek</FieldLabel>
+                <FieldLabel :for="field.name">Tag</FieldLabel>
                 <TagSelector
                   tags-type="school"
                   :model-value="field.state.value"

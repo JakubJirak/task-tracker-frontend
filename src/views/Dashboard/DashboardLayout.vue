@@ -51,6 +51,16 @@ const breadcrumbs = computed(() => {
     ]
   }
 
+  if (path.startsWith('/dashboard/projects/')) {
+    const pageName = path.split('/').pop() || ''
+    const displayName = routeNames[pageName] || pageName.charAt(0).toUpperCase() + pageName.slice(1)
+    return [
+      { name: 'Domů', link: '/dashboard', isLast: false },
+      { name: 'Projekty', link: '/dashboard/projects', isLast: false },
+      { name: displayName, link: null, isLast: true },
+    ]
+  }
+
   // For /dashboard/... routes (projects, calendar, reminders, school)
   const pageName = path.split('/').pop() || ''
   const displayName = routeNames[pageName] || pageName.charAt(0).toUpperCase() + pageName.slice(1)
