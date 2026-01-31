@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { ProjectTaskResource } from '@/client'
-import Card from '../ui/card/Card.vue'
-import CardContent from '../ui/card/CardContent.vue'
-import CardTitle from '../ui/card/CardTitle.vue'
-import { Checkbox } from '../ui/checkbox'
+import Card from '../../ui/card/Card.vue'
+import CardContent from '../../ui/card/CardContent.vue'
+import CardTitle from '../../ui/card/CardTitle.vue'
+import { Checkbox } from '../../ui/checkbox'
 
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import {
@@ -12,6 +12,7 @@ import {
   projectsTasksReopenMutation,
 } from '@/client/@tanstack/vue-query.gen'
 import { useRoute } from 'vue-router'
+import TaskLiDropdown from './TaskLiDropdown.vue'
 
 const queryClient = useQueryClient()
 const route = useRoute()
@@ -82,7 +83,7 @@ const handleCheckboxChange = (value: boolean) => {
         >
           {{ task.description }}
         </p>
-        <!-- <TaskLiDropdown :task /> -->
+        <TaskLiDropdown :task />
       </div>
     </CardContent>
   </Card>

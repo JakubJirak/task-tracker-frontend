@@ -18,7 +18,7 @@ import { z } from 'zod'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Plus } from 'lucide-vue-next'
-import { projectsIndexQueryKey, projectsTasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
+import { projectsShowQueryKey, projectsTasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import { useRoute } from 'vue-router'
 
 const addSchoolSchema = z.object({
@@ -34,7 +34,9 @@ const queryClient = useQueryClient()
 const addTaskMut = useMutation({
   ...projectsTasksStoreMutation(),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: projectsIndexQueryKey() })
+    queryClient.invalidateQueries({
+      queryKey: projectsShowQueryKey({ path: { project: projectId } }),
+    })
   },
 })
 
@@ -67,8 +69,8 @@ const form = useForm({
   <Dialog v-model:open="isOpen">
     <form @submit.prevent="form.handleSubmit">
       <DialogTrigger as-child>
-        <Button size="xl" class="flex items-center">
-          <Plus class="size-5 mr-0.5" /> Přidat úkol
+        <Button size="lg" class="flex items-center">
+          <Plus class="size-4.5 mr-0.5" /> Přidat úkol
         </Button>
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
