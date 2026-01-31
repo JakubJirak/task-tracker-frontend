@@ -5,9 +5,9 @@ import { useRoute } from 'vue-router'
 import { Folder } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import Button from '@/components/ui/button/Button.vue'
-import AddTaskDialog from '@/components/projects/AddTaskDialog.vue'
+import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
 import AddSubprojectDialog from '@/components/projects/AddSubprojectDialog.vue'
-import ProjectTask from '@/components/projects/ProjectTask.vue'
+import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
 
 const route = useRoute()
 const projectId = route.params.id

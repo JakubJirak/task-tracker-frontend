@@ -69,7 +69,7 @@ const form = useForm({
   <Dialog v-model:open="isOpen">
     <form @submit.prevent="form.handleSubmit">
       <DialogTrigger as-child>
-        <Button size="xl" class="flex items-center">
+        <Button size="lg" class="flex items-center">
           <Plus class="size-5 mr-0.5" /> Přidat podprojekt
         </Button>
       </DialogTrigger>
