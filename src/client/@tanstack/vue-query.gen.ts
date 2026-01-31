@@ -20,8 +20,10 @@ import {
   projectsIndex,
   projectsShow,
   projectsStore,
+  projectsTasksComplete,
   projectsTasksDestroy,
   projectsTasksIndex,
+  projectsTasksReopen,
   projectsTasksShow,
   projectsTasksStore,
   projectsTasksUpdate,
@@ -85,12 +87,18 @@ import type {
   ProjectsStoreData,
   ProjectsStoreError,
   ProjectsStoreResponse,
+  ProjectsTasksCompleteData,
+  ProjectsTasksCompleteError,
+  ProjectsTasksCompleteResponse,
   ProjectsTasksDestroyData,
   ProjectsTasksDestroyError,
   ProjectsTasksDestroyResponse,
   ProjectsTasksIndexData,
   ProjectsTasksIndexError,
   ProjectsTasksIndexResponse,
+  ProjectsTasksReopenData,
+  ProjectsTasksReopenError,
+  ProjectsTasksReopenResponse,
   ProjectsTasksShowData,
   ProjectsTasksShowError,
   ProjectsTasksShowResponse,
@@ -676,6 +684,54 @@ export const projectsTasksUpdateMutation = (
   > = {
     mutationFn: async (fnOptions) => {
       const { data } = await projectsTasksUpdate({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const projectsTasksCompleteMutation = (
+  options?: Partial<Options<ProjectsTasksCompleteData>>,
+): UseMutationOptions<
+  ProjectsTasksCompleteResponse,
+  AxiosError<ProjectsTasksCompleteError>,
+  Options<ProjectsTasksCompleteData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    ProjectsTasksCompleteResponse,
+    AxiosError<ProjectsTasksCompleteError>,
+    Options<ProjectsTasksCompleteData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await projectsTasksComplete({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const projectsTasksReopenMutation = (
+  options?: Partial<Options<ProjectsTasksReopenData>>,
+): UseMutationOptions<
+  ProjectsTasksReopenResponse,
+  AxiosError<ProjectsTasksReopenError>,
+  Options<ProjectsTasksReopenData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    ProjectsTasksReopenResponse,
+    AxiosError<ProjectsTasksReopenError>,
+    Options<ProjectsTasksReopenData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await projectsTasksReopen({
         ...options,
         ...fnOptions,
         throwOnError: true,

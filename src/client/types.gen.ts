@@ -58,6 +58,7 @@ export type ProjectResource = {
   description: string | null
   is_completed: boolean
   completed_at: number | null
+  completion_percentage?: number
   parent_id: number | null
   created_at: string
   updated_at: string
@@ -67,6 +68,7 @@ export type ProjectResource = {
    */
   tasks?: Array<ProjectTaskResource>
   tag?: TagResource
+  subprojects?: Array<ProjectResource>
 }
 
 /**
@@ -657,6 +659,15 @@ export type ProjectsIndexErrors = {
      */
     message: string
   }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
 }
 
 export type ProjectsIndexError = ProjectsIndexErrors[keyof ProjectsIndexErrors]
@@ -953,7 +964,10 @@ export type ProjectsTasksIndexResponse =
 export type ProjectsTasksStoreData = {
   body: ProjectTaskRequest
   path: {
-    project: string
+    /**
+     * The project ID
+     */
+    project: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks'
@@ -961,9 +975,27 @@ export type ProjectsTasksStoreData = {
 
 export type ProjectsTasksStoreErrors = {
   /**
+   * An error
+   */
+  400: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
    * Unauthenticated
    */
   401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
     /**
      * Error overview.
      */
@@ -1158,6 +1190,129 @@ export type ProjectsTasksUpdateResponses = {
 
 export type ProjectsTasksUpdateResponse =
   ProjectsTasksUpdateResponses[keyof ProjectsTasksUpdateResponses]
+
+export type ProjectsTasksCompleteData = {
+  body?: never
+  path: {
+    /**
+     * The project ID
+     */
+    project: number
+    task: string
+  }
+  query?: never
+  url: '/v1/projects/{project}/tasks/{task}/complete'
+}
+
+export type ProjectsTasksCompleteErrors = {
+  /**
+   * An error
+   */
+  400: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type ProjectsTasksCompleteError =
+  ProjectsTasksCompleteErrors[keyof ProjectsTasksCompleteErrors]
+
+export type ProjectsTasksCompleteResponses = {
+  200: Array<unknown>
+}
+
+export type ProjectsTasksCompleteResponse =
+  ProjectsTasksCompleteResponses[keyof ProjectsTasksCompleteResponses]
+
+export type ProjectsTasksReopenData = {
+  body?: never
+  path: {
+    /**
+     * The project ID
+     */
+    project: number
+    task: string
+  }
+  query?: never
+  url: '/v1/projects/{project}/tasks/{task}/reopen'
+}
+
+export type ProjectsTasksReopenErrors = {
+  /**
+   * An error
+   */
+  400: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type ProjectsTasksReopenError = ProjectsTasksReopenErrors[keyof ProjectsTasksReopenErrors]
+
+export type ProjectsTasksReopenResponses = {
+  200: Array<unknown>
+}
+
+export type ProjectsTasksReopenResponse =
+  ProjectsTasksReopenResponses[keyof ProjectsTasksReopenResponses]
 
 export type RegisterData = {
   body?: never

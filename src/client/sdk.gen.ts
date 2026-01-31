@@ -45,12 +45,18 @@ import type {
   ProjectsStoreData,
   ProjectsStoreErrors,
   ProjectsStoreResponses,
+  ProjectsTasksCompleteData,
+  ProjectsTasksCompleteErrors,
+  ProjectsTasksCompleteResponses,
   ProjectsTasksDestroyData,
   ProjectsTasksDestroyErrors,
   ProjectsTasksDestroyResponses,
   ProjectsTasksIndexData,
   ProjectsTasksIndexErrors,
   ProjectsTasksIndexResponses,
+  ProjectsTasksReopenData,
+  ProjectsTasksReopenErrors,
+  ProjectsTasksReopenResponses,
   ProjectsTasksShowData,
   ProjectsTasksShowErrors,
   ProjectsTasksShowResponses,
@@ -383,6 +389,32 @@ export const projectsTasksUpdate = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  })
+
+export const projectsTasksComplete = <ThrowOnError extends boolean = false>(
+  options: Options<ProjectsTasksCompleteData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<
+    ProjectsTasksCompleteResponses,
+    ProjectsTasksCompleteErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/v1/projects/{project}/tasks/{task}/complete',
+    ...options,
+  })
+
+export const projectsTasksReopen = <ThrowOnError extends boolean = false>(
+  options: Options<ProjectsTasksReopenData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<
+    ProjectsTasksReopenResponses,
+    ProjectsTasksReopenErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/v1/projects/{project}/tasks/{task}/reopen',
+    ...options,
   })
 
 /**

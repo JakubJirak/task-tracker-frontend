@@ -121,6 +121,9 @@ export const ProjectResourceSchema = {
     completed_at: {
       type: ['integer', 'null'],
     },
+    completion_percentage: {
+      type: 'number',
+    },
     parent_id: {
       type: ['integer', 'null'],
     },
@@ -139,6 +142,12 @@ export const ProjectResourceSchema = {
     },
     tag: {
       $ref: '#/components/schemas/TagResource',
+    },
+    subprojects: {
+      type: 'array',
+      items: {
+        $ref: '#/components/schemas/ProjectResource',
+      },
     },
   },
   required: [
