@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/vue-query'
 import { projectsIndexOptions } from '@/client/@tanstack/vue-query.gen'
 import ProjectLi from '@/components/projects/ProjectLi.vue'
 
-const { data: projects } = useQuery({
+const { data: projects, isLoading } = useQuery({
   ...projectsIndexOptions(),
 })
 </script>
@@ -29,7 +29,7 @@ const { data: projects } = useQuery({
 
     <Separator class="my-6" />
 
-    <div v-if="projects" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div v-if="projects && !isLoading" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
       <ProjectLi v-for="project in projects.data" :key="project.id" :project />
     </div>
   </div>

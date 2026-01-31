@@ -18,7 +18,7 @@ import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
 import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
 import type { EventResource } from '@/client/types.gen'
 
-const { data: schoolsData } = useQuery({
+const { data: schoolsData, isLoading } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'school' } }),
 })
 
@@ -49,7 +49,12 @@ const schools = schoolsData as unknown as {
 
     <Separator class="my-6" />
 
-    <Accordion type="multiple" collapsible :default-value="['today', 'thisWeek', 'nextWeek']">
+    <Accordion
+      v-if="!isLoading"
+      type="multiple"
+      collapsible
+      :default-value="['today', 'thisWeek', 'nextWeek']"
+    >
       <AccordionItem v-if="!schools || schools.today.length > 0" value="today">
         <AccordionTrigger>
           <div class="flex gap-2 items-center">

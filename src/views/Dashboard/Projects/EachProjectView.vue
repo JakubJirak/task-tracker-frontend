@@ -2,20 +2,28 @@
 import { projectsShowOptions } from '@/client/@tanstack/vue-query.gen'
 import { useQuery } from '@tanstack/vue-query'
 import { useRoute } from 'vue-router'
+import { computed } from 'vue'
 import { Folder } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import Button from '@/components/ui/button/Button.vue'
 import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
 import AddSubprojectDialog from '@/components/projects/AddSubprojectDialog.vue'
 import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
+import SubprojectLi from '@/components/projects/SubprojectLi.vue'
 
 const route = useRoute()
-const projectId = route.params.id
+const projectId = computed(() => Number(route.params.id))
 
-const { data: project, error } = useQuery({
-  ...projectsShowOptions({ path: { project: Number(projectId) } }),
-  retry: false,
-})
+const {
+  data: project,
+  error,
+  isLoading,
+} = useQuery(
+  computed(() => ({
+    ...projectsShowOptions({ path: { project: projectId.value } }),
+    retry: false,
+  })),
+)
 </script>
 
 <template>
@@ -44,21 +52,25 @@ const { data: project, error } = useQuery({
         </Button>
       </div>
 
-      <div v-if="project" class="">
+      <div v-if="project && !isLoading" class="">
         <p>{{ project.data.description }}</p>
         <p>Splneno: {{ project.data.completion_percentage }}%</p>
         <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
-        <div v-if="project.data.tasks" class="my-4 space-y-3">
+
+        <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-4 space-y-3">
           <p>Ukoly:</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             <ProjectTask v-for="task in project.data.tasks" :key="task.id" :task="task" />
           </div>
         </div>
 
-        <div v-if="project.data.tasks" class="my-4">
+        <div
+          v-if="project.data.subprojects && project.data.subprojects?.length > 0"
+          class="my-4 space-y-3"
+        >
           <p>Podprojekty:</p>
-          <div v-for="subproject in project.data.subprojects" :key="subproject.id" class="">
-            {{ subproject.title }} - {{ subproject.is_completed ? 'Splnen' : 'Nesplnen' }}
+          <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+            <SubprojectLi v-for="sub in project.data.subprojects" :key="sub.id" :project="sub" />
           </div>
         </div>
       </div>

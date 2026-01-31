@@ -7,7 +7,7 @@ import Separator from '@/components/ui/separator/Separator.vue'
 import { useQuery } from '@tanstack/vue-query'
 import { Tag } from 'lucide-vue-next'
 
-const { data: tags } = useQuery({
+const { data: tags, isLoading } = useQuery({
   ...tagsIndexOptions(),
 })
 
@@ -41,7 +41,7 @@ const hasCategorizedTags = (
 
     <Separator class="my-6" />
 
-    <div v-if="tags && hasCategorizedTags(tags)" class="space-y-8 lg:space-y-10">
+    <div v-if="tags && hasCategorizedTags(tags) && !isLoading" class="space-y-8 lg:space-y-10">
       <TagCategory title="Projekty" :tags="tags.project" />
       <TagCategory title="Úkoly" :tags="tags.task" />
       <TagCategory title="Události" :tags="tags.reminder" />

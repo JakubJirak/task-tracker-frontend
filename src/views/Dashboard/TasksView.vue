@@ -11,7 +11,7 @@ import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
 import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
 import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
 
-const { data: tasksData } = useQuery({
+const { data: tasksData, isLoading } = useQuery({
   ...tasksIndexOptions(),
 })
 
@@ -40,7 +40,7 @@ const tasks = tasksData as unknown as {
 
     <Separator class="my-6" />
 
-    <Accordion type="multiple" collapsible :default-value="['nesplnene', 'date']">
+    <Accordion v-if="!isLoading" type="multiple" collapsible :default-value="['nesplnene', 'date']">
       <AccordionItem class="my-3" value="nesplnene">
         <AccordionTrigger>
           <div class="flex gap-2 items-center">
