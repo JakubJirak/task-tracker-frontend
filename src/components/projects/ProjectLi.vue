@@ -40,9 +40,9 @@ const { project } = defineProps<{
         </div>
         <div class="flex items-end gap-2 mt-1">
           <p
-            class="flex-1 transition-all duration-300"
+            class="flex-1 transition-all duration-300 text-muted-foreground"
             :class="{
-              'text-muted-foreground/70': project.is_completed,
+              'text-gray-600': project.is_completed,
             }"
           >
             {{ project.description }}

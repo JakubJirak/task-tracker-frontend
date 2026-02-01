@@ -71,7 +71,7 @@ const form = useForm({
     <form @submit.prevent="form.handleSubmit">
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Upravit událost</DialogTitle>
+          <DialogTitle>Upravit úkol</DialogTitle>
           <DialogDescription> Zde můžete upravid existující úkol. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

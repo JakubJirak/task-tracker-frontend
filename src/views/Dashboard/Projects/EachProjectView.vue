@@ -7,9 +7,9 @@ import { Folder } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
 import Button from '@/components/ui/button/Button.vue'
 import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
-import AddSubprojectDialog from '@/components/projects/AddSubprojectDialog.vue'
+import AddSubprojectDialog from '@/components/projects/sub/AddSubprojectDialog.vue'
 import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
-import SubprojectLi from '@/components/projects/SubprojectLi.vue'
+import SubprojectLi from '@/components/projects/sub/SubprojectLi.vue'
 
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
@@ -33,6 +33,15 @@ const {
         <div class="flex gap-3 items-center">
           <Folder class="size-6.5" />
           <h3 class="text-[26px] font-semibold">{{ project.data.title }}</h3>
+          <div
+            v-if="project.data.tag"
+            class="rounded-full px-2.5 ml-2 py-1 text-[13px] font-medium border"
+            :style="{
+              borderColor: project.data.tag.color,
+            }"
+          >
+            {{ project.data.tag.name }}
+          </div>
         </div>
       </div>
 
@@ -53,9 +62,12 @@ const {
       </div>
 
       <div v-if="project && !isLoading" class="">
-        <p>{{ project.data.description }}</p>
-        <p>Splneno: {{ project.data.completion_percentage }}%</p>
+        <div class="">
+          <p class="text-muted-foreground">{{ project.data.description }}</p>
+        </div>
+
         <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
+        <p>Splneno: {{ project.data.completion_percentage }}%</p>
 
         <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-4 space-y-3">
           <p>Ukoly:</p>
@@ -74,7 +86,6 @@ const {
           </div>
         </div>
       </div>
-      <pre v-if="project">{{ project }}</pre>
     </div>
   </div>
 </template>

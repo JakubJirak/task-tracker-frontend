@@ -43,7 +43,7 @@ const reopenMut = useMutation({
 const handleCheckboxChange = (value: boolean) => {
   if (value) {
     completeMut.mutate({
-      path: { project: projectId, task: task.id as unknown as string }, // TODO: fix project id
+      path: { project: projectId, task: task.id as unknown as string },
     })
     console.log(projectId)
     console.log(task.project_id)
@@ -76,9 +76,9 @@ const handleCheckboxChange = (value: boolean) => {
       </div>
       <div class="flex items-end gap-2 mt-1">
         <p
-          class="flex-1 transition-all duration-300"
+          class="flex-1 transition-all duration-300 text-muted-foreground"
           :class="{
-            'text-muted-foreground/70': task.is_completed,
+            'text-gray-600': task.is_completed,
           }"
         >
           {{ task.description }}
