@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { ProjectResource } from '@/client'
-import Card from '../ui/card/Card.vue'
-import CardContent from '../ui/card/CardContent.vue'
-import CardTitle from '../ui/card/CardTitle.vue'
+import Card from '../../ui/card/Card.vue'
+import CardContent from '../../ui/card/CardContent.vue'
+import CardTitle from '../../ui/card/CardTitle.vue'
+import SubprojectLiDropdown from './SubprojectLiDropdown.vue'
 
 const { project } = defineProps<{
   project: ProjectResource
@@ -39,14 +40,14 @@ const { project } = defineProps<{
         </div>
         <div class="flex items-end gap-2 mt-1">
           <p
-            class="flex-1 transition-all duration-300"
+            class="flex-1 transition-all duration-300 text-muted-foreground"
             :class="{
-              'text-muted-foreground/70': project.is_completed,
+              'text-gray-600': project.is_completed,
             }"
           >
             {{ project.description }}
           </p>
-          <!-- <ProjectLiDropdown :project /> -->
+          <SubprojectLiDropdown :project />
         </div>
       </CardContent>
     </Card>

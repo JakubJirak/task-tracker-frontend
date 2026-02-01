@@ -8,75 +8,77 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog'
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useForm } from '@tanstack/vue-form'
 import { Textarea } from '@/components/ui/textarea'
 import { z } from 'zod'
-import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
-import { Plus } from 'lucide-vue-next'
-import { projectsIndexQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
-import TagSelector from '../TagSelector.vue'
+import { projectsShowQueryKey, projectsUpdateMutation } from '@/client/@tanstack/vue-query.gen'
+import type { ProjectResource } from '@/client/types.gen'
+import TagSelector from '../../TagSelector.vue'
 import { useRoute } from 'vue-router'
 
-const addProjectSchema = z.object({
+const editProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
   description: z.string().min(1, 'Popis je povinný').max(255, 'Popis může mít maximálně 256 znaků'),
   tagId: z.number().nullable(),
 })
 
+const { project, isOpen } = defineProps<{
+  isOpen: boolean
+  project: ProjectResource
+}>()
+
+const emit = defineEmits<{
+  'update:isOpen': [value: boolean]
+}>()
+
 const queryClient = useQueryClient()
 const route = useRoute()
 const projectId = Number(route.params.id)
 
-const addProjectMut = useMutation({
-  ...projectsStoreMutation(),
+const editProjectMut = useMutation({
+  ...projectsUpdateMutation(),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: projectsIndexQueryKey() })
+    queryClient.invalidateQueries({
+      queryKey: projectsShowQueryKey({ path: { project: projectId } }),
+    })
   },
 })
 
-const isOpen = ref(false)
-
 const form = useForm({
   defaultValues: {
-    title: '',
-    description: '',
-    tagId: null as number | null,
+    title: project.title || '',
+    description: project.description || '',
+    tagId: project.tag?.id || null,
   },
   validators: {
-    onSubmit: addProjectSchema,
+    onSubmit: editProjectSchema,
   },
   onSubmit: async ({ value }) => {
-    addProjectMut.mutate({
+    editProjectMut.mutate({
+      path: { project: project.id },
       body: {
         title: value.title,
         description: value.description,
         tag_id: value.tagId,
-        parent_id: projectId,
       },
     })
-    isOpen.value = false
+    emit('update:isOpen', false)
     form.reset()
   },
 })
 </script>
 
 <template>
-  <Dialog v-model:open="isOpen">
+  <Dialog :open="isOpen" @update:open="emit('update:isOpen', $event)">
     <form @submit.prevent="form.handleSubmit">
-      <DialogTrigger as-child>
-        <Button size="lg" class="flex items-center">
-          <Plus class="size-5 mr-0.5" /> Přidat podprojekt
-        </Button>
-      </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Přidat podprojekt</DialogTitle>
-          <DialogDescription> Zde můžete přidat nový podprojekt. </DialogDescription>
+          <DialogTitle>Upravit podprojekt</DialogTitle>
+          <DialogDescription> Zde můžete upravid existující podprojekt. </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="title">
@@ -122,7 +124,7 @@ const form = useForm({
           <form.Field name="tagId">
             <template #default="{ field }">
               <Field :data-invalid="!field.state.meta.isValid && field.state.meta.isTouched">
-                <FieldLabel :for="field.name">Tag</FieldLabel>
+                <FieldLabel :for="field.name">Štítek</FieldLabel>
                 <TagSelector
                   tags-type="project"
                   :model-value="field.state.value"
@@ -148,7 +150,7 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat podprojekt' }}
+                    {{ isSubmitting ? '...' : 'Upravit podprojekt' }}
                   </Button>
                 </div>
               </template>
