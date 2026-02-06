@@ -48,32 +48,32 @@ const allTasks = computed(() => {
 
     <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
       <TabsList
-        class="grid grid-cols-4 mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none"
+        class="flex mt-8 h-auto bg-transparent p-0 pb-px border-b border-border rounded-none"
       >
         <TabsTrigger
           value="all"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
         >
           <List class="size-4" />
           <span>Všechny</span>
         </TabsTrigger>
         <TabsTrigger
           value="without-date"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
         >
           <Book class="size-4" />
           <span>Bez data</span>
         </TabsTrigger>
         <TabsTrigger
           value="with-date"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
         >
           <CalendarX2 class="size-4" />
           <span>S datem</span>
         </TabsTrigger>
         <TabsTrigger
           value="completed"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
         >
           <BookCheck class="size-4" />
           <span>Splněné</span>
