@@ -46,7 +46,7 @@ const allTasks = computed(() => {
       <AddTaskDialog />
     </div>
 
-    <Tabs v-if="!isLoading" default-value="all" class="w-full">
+    <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
       <TabsList
         class="grid grid-cols-4 mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none"
       >

@@ -74,7 +74,7 @@ const thisWeekReminders = computed(() => {
       <AddReminderDialog />
     </div>
 
-    <Tabs v-if="!isLoading" default-value="all" class="w-full">
+    <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
       <TabsList class="flex mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none">
         <TabsTrigger
           value="all"
