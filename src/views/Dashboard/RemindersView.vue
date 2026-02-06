@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AddReminderDialog from '@/components/reminder/AddReminderDialog.vue'
+import RemindersTabContent from '@/components/reminder/RemindersTabContent.vue'
 import {
   Calendar1,
   CalendarArrowDown,
@@ -7,16 +8,13 @@ import {
   CalendarCheck2,
   CalendarClock,
   Bell,
+  CalendarRange,
 } from 'lucide-vue-next'
-import { Separator } from '@/components/ui/separator'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
-import ReminderLi from '@/components/reminder/ReminderLi.vue'
-import Accordion from '@/components/ui/accordion/Accordion.vue'
-import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
-import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
-import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
 import type { EventResource } from '@/client/types.gen'
+import { computed } from 'vue'
 
 const { data: remindersData, isLoading } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'reminder' } }),
@@ -29,6 +27,35 @@ const reminders = remindersData as unknown as {
   nextWeek: Array<EventResource>
   later: Array<EventResource>
 }
+
+const allReminderGroups = computed(() => {
+  if (!remindersData || !remindersData.value) return []
+  const data = remindersData.value as {
+    before: Array<EventResource>
+    today: Array<EventResource>
+    thisWeek: Array<EventResource>
+    nextWeek: Array<EventResource>
+    later: Array<EventResource>
+  }
+  return [
+    { title: 'Dnes', icon: Calendar1, reminders: data.today || [] },
+    { title: 'Tento týden', icon: CalendarArrowDown, reminders: data.thisWeek || [] },
+    { title: 'Příští týden', icon: CalendarArrowUp, reminders: data.nextWeek || [] },
+    { title: 'Pozdější', icon: CalendarClock, reminders: data.later || [] },
+  ]
+})
+
+const thisWeekReminders = computed(() => {
+  if (!remindersData || !remindersData.value) return []
+  const data = remindersData.value as {
+    before: Array<EventResource>
+    today: Array<EventResource>
+    thisWeek: Array<EventResource>
+    nextWeek: Array<EventResource>
+    later: Array<EventResource>
+  }
+  return [...(data.today || []), ...(data.thisWeek || [])]
+})
 </script>
 
 <template>
@@ -47,93 +74,76 @@ const reminders = remindersData as unknown as {
       <AddReminderDialog />
     </div>
 
-    <Separator class="my-6" />
+    <Tabs v-if="!isLoading" default-value="all" class="w-full">
+      <TabsList class="flex mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none">
+        <TabsTrigger
+          value="all"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarRange class="size-4" />
+          <span>Všechny</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="this-week"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarArrowDown class="size-4" />
+          <span>Tento týden</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="next-week"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarArrowUp class="size-4" />
+          <span>Příští týden</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="later"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-px data-[state=active]:text-primary"
+        >
+          <CalendarClock class="size-4" />
+          <span>Pozdější</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="before"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarCheck2 class="size-4" />
+          <span>Předešlé</span>
+        </TabsTrigger>
+      </TabsList>
 
-    <Accordion
-      v-if="!isLoading"
-      type="multiple"
-      collapsible
-      :default-value="['today', 'thisWeek', 'nextWeek']"
-    >
-      <AccordionItem v-if="!reminders || reminders.today.length > 0" value="today">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <Calendar1 class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Dnes <span v-if="reminders">({{ reminders.today.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ReminderLi v-for="reminder in reminders.today" :key="reminder.id" :reminder />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="all" class="mt-6">
+        <RemindersTabContent :groups="allReminderGroups" empty-message="Žádné události." />
+      </TabsContent>
 
-      <AccordionItem v-if="!reminders || reminders.thisWeek.length > 0" value="thisWeek">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarArrowDown class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Tento týden <span v-if="reminders">({{ reminders.thisWeek.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ReminderLi v-for="reminder in reminders.thisWeek" :key="reminder.id" :reminder />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="this-week" class="mt-6">
+        <RemindersTabContent
+          :reminders="thisWeekReminders"
+          empty-message="Žádné události tento týden."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!reminders || reminders.nextWeek.length > 0" value="nextWeek">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarArrowUp class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Příští týden <span v-if="reminders">({{ reminders.nextWeek.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ReminderLi v-for="reminder in reminders.nextWeek" :key="reminder.id" :reminder />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="next-week" class="mt-6">
+        <RemindersTabContent
+          :reminders="reminders?.nextWeek || []"
+          empty-message="Žádné události příští týden."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!reminders || reminders.later.length > 0" value="later">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarClock class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Pozdější <span v-if="reminders">({{ reminders.later.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ReminderLi v-for="reminder in reminders.later" :key="reminder.id" :reminder />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="later" class="mt-6">
+        <RemindersTabContent
+          :reminders="reminders?.later || []"
+          empty-message="Žádné pozdější události."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!reminders || reminders.before.length > 0" value="before">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarCheck2 class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Předešlé události <span v-if="reminders">({{ reminders.before.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="reminders" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ReminderLi v-for="reminder in reminders.before" :key="reminder.id" :reminder />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+      <TabsContent value="before" class="mt-6">
+        <RemindersTabContent
+          :reminders="reminders?.before || []"
+          empty-message="Žádné předešlé události."
+        />
+      </TabsContent>
+    </Tabs>
   </div>
 </template>
