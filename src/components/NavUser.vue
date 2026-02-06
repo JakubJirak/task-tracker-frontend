@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/sidebar'
 import router from '@/router'
 import axiosClient from '@/axios'
+import { useQuery } from '@tanstack/vue-query'
+import { getUserOptions } from '@/client/@tanstack/vue-query.gen'
 
 const { user } = defineProps<{
   user: {
@@ -34,6 +36,10 @@ const logout = async () => {
   router.push({ name: 'login' })
 }
 
+const { data: u } = useQuery({
+  ...getUserOptions(),
+})
+
 const { isMobile } = useSidebar()
 </script>
 
@@ -47,12 +53,12 @@ const { isMobile } = useSidebar()
             class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           >
             <Avatar class="h-8 w-8 rounded-lg">
-              <AvatarImage :src="user.avatar" :alt="user.name" />
+              <AvatarImage :src="user.avatar" :alt="u?.data.name" />
               <AvatarFallback class="rounded-lg"> TT </AvatarFallback>
             </Avatar>
             <div class="grid flex-1 text-left text-sm leading-tight">
-              <span class="truncate font-medium">{{ user.name }}</span>
-              <span class="truncate text-xs">{{ user.email }}</span>
+              <span class="truncate font-medium">{{ u?.data.name }}</span>
+              <span class="truncate text-xs">{{ u?.data.email }}</span>
             </div>
             <ChevronsUpDown class="ml-auto size-4" />
           </SidebarMenuButton>
@@ -70,8 +76,8 @@ const { isMobile } = useSidebar()
                 <AvatarFallback class="rounded-lg"> CN </AvatarFallback>
               </Avatar>
               <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="truncate font-semibold">{{ user.name }}</span>
-                <span class="truncate text-xs">{{ user.email }}</span>
+                <span class="truncate font-semibold">{{ u?.data.name }}</span>
+                <span class="truncate text-xs">{{ u?.data.email }}</span>
               </div>
             </div>
           </DropdownMenuLabel>
