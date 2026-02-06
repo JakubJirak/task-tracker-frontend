@@ -2,14 +2,11 @@
 import { tasksIndexOptions } from '@/client/@tanstack/vue-query.gen'
 import type { TaskResource } from '@/client'
 import AddTaskDialog from '@/components/tasks/AddTaskDialog.vue'
-import TaskLi from '@/components/tasks/TaskLi.vue'
-import { Separator } from '@/components/ui/separator'
+import TasksTabContent from '@/components/tasks/TasksTabContent.vue'
 import { useQuery } from '@tanstack/vue-query'
-import { Book, BookCheck, CalendarX2, ListCheck } from 'lucide-vue-next'
-import Accordion from '@/components/ui/accordion/Accordion.vue'
-import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
-import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
-import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
+import { Book, BookCheck, CalendarX2, ListCheck, List } from 'lucide-vue-next'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { computed } from 'vue'
 
 const { data: tasksData, isLoading } = useQuery({
   ...tasksIndexOptions(),
@@ -20,6 +17,17 @@ const tasks = tasksData as unknown as {
   nonCompletedNoDate: Array<TaskResource>
   nonCompletedWithDate: Array<TaskResource>
 }
+
+const allTasks = computed(() => {
+  if (!tasksData || !tasksData.value) return []
+  const data = tasksData.value as {
+    completed: Array<TaskResource>
+    nonCompletedNoDate: Array<TaskResource>
+    nonCompletedWithDate: Array<TaskResource>
+  }
+  if (!data.nonCompletedNoDate || !data.nonCompletedWithDate) return []
+  return [...data.nonCompletedNoDate, ...data.nonCompletedWithDate]
+})
 </script>
 
 <template>
@@ -38,103 +46,61 @@ const tasks = tasksData as unknown as {
       <AddTaskDialog />
     </div>
 
-    <Separator class="my-6" />
+    <Tabs v-if="!isLoading" default-value="all" class="w-full">
+      <TabsList
+        class="grid grid-cols-4 mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none"
+      >
+        <TabsTrigger
+          value="all"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+        >
+          <List class="size-4" />
+          <span>Všechny</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="without-date"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+        >
+          <Book class="size-4" />
+          <span>Bez data</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="with-date"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+        >
+          <CalendarX2 class="size-4" />
+          <span>S datem</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="completed"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-3 -mb-1 data-[state=active]:text-primary"
+        >
+          <BookCheck class="size-4" />
+          <span>Splněné</span>
+        </TabsTrigger>
+      </TabsList>
 
-    <Accordion v-if="!isLoading" type="multiple" collapsible :default-value="['nesplnene', 'date']">
-      <AccordionItem class="my-3" value="nesplnene">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <Book class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Nesplněné <span v-if="tasks">({{ tasks.nonCompletedNoDate.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div
-            v-if="!tasks || tasks.nonCompletedNoDate.length === 0"
-            class="py-4 text-muted-foreground"
-          >
-            Žádné nesplněné úkoly bez data.
-          </div>
-          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <TaskLi v-for="task in tasks.nonCompletedNoDate" :key="task.id" :task />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="all" class="mt-6">
+        <TasksTabContent :tasks="allTasks" empty-message="Žádné úkoly." />
+      </TabsContent>
 
-      <AccordionItem class="my-3" value="date">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarX2 class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Nesplněné s datem <span v-if="tasks">({{ tasks.nonCompletedWithDate.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div
-            v-if="!tasks || tasks.nonCompletedWithDate.length === 0"
-            class="py-4 text-muted-foreground"
-          >
-            Žádné nesplněné úkoly s datem.
-          </div>
-          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <TaskLi v-for="task in tasks.nonCompletedWithDate" :key="task.id" :task />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="without-date" class="mt-6">
+        <TasksTabContent
+          :tasks="tasks?.nonCompletedNoDate || []"
+          empty-message="Žádné nesplněné úkoly bez data."
+        />
+      </TabsContent>
 
-      <AccordionItem class="my-3" value="splnene">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <BookCheck class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Splněné <span v-if="tasks">({{ tasks.completed.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="!tasks || tasks.completed.length === 0" class="py-4 text-muted-foreground">
-            Žádné splněné úkoly.
-          </div>
-          <div v-else-if="tasks" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <TaskLi v-for="task in tasks.completed" :key="task.id" :task />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+      <TabsContent value="with-date" class="mt-6">
+        <TasksTabContent
+          :tasks="tasks?.nonCompletedWithDate || []"
+          empty-message="Žádné nesplněné úkoly s datem."
+        />
+      </TabsContent>
 
-    <!-- <div v-if="tasks" class="space-y-10">
-      <div v-if="tasks.nonCompletedNoDate.length > 0" class="flex flex-col gap-3">
-        <div class="flex gap-2 items-center">
-          <Book class="size-5" />
-          <h3 class="text-lg font-semibold">Nesplněné</h3>
-        </div>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
-          <TaskLi v-for="task in tasks.nonCompletedNoDate" :key="task.id" :task />
-        </div>
-      </div>
-
-      <div v-if="tasks.nonCompletedWithDate.length > 0" class="flex flex-col gap-3">
-        <div class="flex gap-2 items-center">
-          <CalendarX2 class="size-5" />
-          <h3 class="text-lg font-semibold">Nesplněné s datem</h3>
-        </div>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
-          <TaskLi v-for="task in tasks.nonCompletedWithDate" :key="task.id" :task />
-        </div>
-      </div>
-
-      <div v-if="tasks.completed.length > 0" class="flex flex-col gap-3">
-        <div class="flex gap-2 items-center">
-          <BookCheck class="size-5" />
-          <h3 class="text-lg font-semibold">Splněné</h3>
-        </div>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
-          <TaskLi v-for="task in tasks.completed" :key="task.id" :task />
-        </div>
-      </div>
-    </div> -->
+      <TabsContent value="completed" class="mt-6">
+        <TasksTabContent :tasks="tasks?.completed || []" empty-message="Žádné splněné úkoly." />
+      </TabsContent>
+    </Tabs>
   </div>
 </template>
