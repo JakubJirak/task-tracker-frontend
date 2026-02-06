@@ -5,7 +5,7 @@ import AddTagDialog from '@/components/tags/AddTagDialog.vue'
 import TagCategory from '@/components/tags/TagCategory.vue'
 import Separator from '@/components/ui/separator/Separator.vue'
 import { useQuery } from '@tanstack/vue-query'
-import { Tag } from 'lucide-vue-next'
+import { Bell, Folder, GraduationCap, ListCheck, Tag } from 'lucide-vue-next'
 
 const { data: tags, isLoading } = useQuery({
   ...tagsIndexOptions(),
@@ -42,10 +42,10 @@ const hasCategorizedTags = (
     <Separator class="my-6" />
 
     <div v-if="tags && hasCategorizedTags(tags) && !isLoading" class="space-y-8 lg:space-y-10">
-      <TagCategory title="Projekty" :tags="tags.project" />
-      <TagCategory title="Úkoly" :tags="tags.task" />
-      <TagCategory title="Události" :tags="tags.reminder" />
-      <TagCategory title="Škola" :tags="tags.school" />
+      <TagCategory title="Projekty" :icon="Folder" :tags="tags.project" />
+      <TagCategory title="Úkoly" :icon="ListCheck" :tags="tags.task" />
+      <TagCategory title="Události" :icon="Bell" :tags="tags.reminder" />
+      <TagCategory title="Škola" :icon="GraduationCap" :tags="tags.school" />
     </div>
   </div>
 </template>
