@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AddSchoolDialog from '@/components/school/AddSchoolDialog.vue'
+import SchoolTabContent from '@/components/school/SchoolTabContent.vue'
 import {
   Calendar1,
   CalendarArrowDown,
@@ -6,17 +8,13 @@ import {
   CalendarCheck2,
   CalendarClock,
   GraduationCap,
+  CalendarRange,
 } from 'lucide-vue-next'
-import { Separator } from '@/components/ui/separator'
-import AddSchoolDialog from '@/components/school/AddSchoolDialog.vue'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useQuery } from '@tanstack/vue-query'
 import { eventsIndexOptions } from '@/client/@tanstack/vue-query.gen'
-import SchoolLi from '@/components/school/SchoolLi.vue'
-import Accordion from '@/components/ui/accordion/Accordion.vue'
-import AccordionItem from '@/components/ui/accordion/AccordionItem.vue'
-import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue'
-import AccordionContent from '@/components/ui/accordion/AccordionContent.vue'
 import type { EventResource } from '@/client/types.gen'
+import { computed } from 'vue'
 
 const { data: schoolsData, isLoading } = useQuery({
   ...eventsIndexOptions({ query: { event_type: 'school' } }),
@@ -29,6 +27,35 @@ const schools = schoolsData as unknown as {
   nextWeek: Array<EventResource>
   later: Array<EventResource>
 }
+
+const allSchoolGroups = computed(() => {
+  if (!schoolsData || !schoolsData.value) return []
+  const data = schoolsData.value as {
+    before: Array<EventResource>
+    today: Array<EventResource>
+    thisWeek: Array<EventResource>
+    nextWeek: Array<EventResource>
+    later: Array<EventResource>
+  }
+  return [
+    { title: 'Dnes', icon: Calendar1, schools: data.today || [] },
+    { title: 'Tento týden', icon: CalendarArrowDown, schools: data.thisWeek || [] },
+    { title: 'Příští týden', icon: CalendarArrowUp, schools: data.nextWeek || [] },
+    { title: 'Pozdější', icon: CalendarClock, schools: data.later || [] },
+  ]
+})
+
+const thisWeekSchools = computed(() => {
+  if (!schoolsData || !schoolsData.value) return []
+  const data = schoolsData.value as {
+    before: Array<EventResource>
+    today: Array<EventResource>
+    thisWeek: Array<EventResource>
+    nextWeek: Array<EventResource>
+    later: Array<EventResource>
+  }
+  return [...(data.today || []), ...(data.thisWeek || [])]
+})
 </script>
 
 <template>
@@ -47,97 +74,76 @@ const schools = schoolsData as unknown as {
       <AddSchoolDialog />
     </div>
 
-    <Separator class="my-6" />
+    <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
+      <TabsList class="flex mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none">
+        <TabsTrigger
+          value="all"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarRange class="size-4" />
+          <span>Všechny</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="this-week"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarArrowDown class="size-4" />
+          <span>Tento týden</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="next-week"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarArrowUp class="size-4" />
+          <span>Příští týden</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="later"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-px data-[state=active]:text-primary"
+        >
+          <CalendarClock class="size-4" />
+          <span>Pozdější</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="before"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <CalendarCheck2 class="size-4" />
+          <span>Předešlé</span>
+        </TabsTrigger>
+      </TabsList>
 
-    <Accordion
-      v-if="!isLoading"
-      type="multiple"
-      collapsible
-      :default-value="['today', 'thisWeek', 'nextWeek']"
-    >
-      <AccordionItem v-if="!schools || schools.today.length > 0" value="today">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <Calendar1 class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Dnes <span v-if="schools">({{ schools.today.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SchoolLi v-for="school in schools.today" :key="school.id" :school />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="all" class="mt-6">
+        <SchoolTabContent :groups="allSchoolGroups" empty-message="Žádné školní události." />
+      </TabsContent>
 
-      <AccordionItem v-if="!schools || schools.thisWeek.length > 0" value="thisWeek">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarArrowDown class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Tento týden <span v-if="schools">({{ schools.thisWeek.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SchoolLi v-for="school in schools.thisWeek" :key="school.id" :school />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="this-week" class="mt-6">
+        <SchoolTabContent
+          :schools="thisWeekSchools"
+          empty-message="Žádné školní události tento týden."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!schools || schools.nextWeek.length > 0" value="nextWeek">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarArrowUp class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Příští týden <span v-if="schools">({{ schools.nextWeek.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SchoolLi v-for="school in schools.nextWeek" :key="school.id" :school />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="next-week" class="mt-6">
+        <SchoolTabContent
+          :schools="schools?.nextWeek || []"
+          empty-message="Žádné školní události příští týden."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!schools || schools.later.length > 0" value="later">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarClock class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Pozdější <span v-if="schools">({{ schools.later.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SchoolLi v-for="school in schools.later" :key="school.id" :school />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
+      <TabsContent value="later" class="mt-6">
+        <SchoolTabContent
+          :schools="schools?.later || []"
+          empty-message="Žádné pozdější školní události."
+        />
+      </TabsContent>
 
-      <AccordionItem v-if="!schools || schools.before.length > 0" value="before">
-        <AccordionTrigger>
-          <div class="flex gap-2 items-center">
-            <CalendarCheck2 class="size-5" />
-            <h3 class="text-lg font-semibold">
-              Předešlé události <span v-if="schools">({{ schools.before.length }}x)</span>
-            </h3>
-          </div>
-        </AccordionTrigger>
-        <AccordionContent class="pb-8">
-          <div v-if="schools" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SchoolLi v-for="school in schools.before" :key="school.id" :school />
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
-
-    <!-- <div v-if="schools" class="grid grid-cols-[repeat(auto-fit,minmax(400px,1fr))] gap-6">
-      <SchoolLi v-for="school in schools.data" :key="school.id" :school="school" />
-    </div> -->
+      <TabsContent value="before" class="mt-6">
+        <SchoolTabContent
+          :schools="schools?.before || []"
+          empty-message="Žádné předešlé školní události."
+        />
+      </TabsContent>
+    </Tabs>
   </div>
 </template>
