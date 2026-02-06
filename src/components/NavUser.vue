@@ -17,6 +17,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar'
+import router from '@/router'
+import axiosClient from '@/axios'
 
 const { user } = defineProps<{
   user: {
@@ -25,6 +27,12 @@ const { user } = defineProps<{
     avatar: string
   }
 }>()
+
+const logout = async () => {
+  await axiosClient.get('http://localhost:8000/sanctum/csrf-cookie')
+  await axiosClient.post('http://localhost:8000/api/logout')
+  router.push({ name: 'login' })
+}
 
 const { isMobile } = useSidebar()
 </script>
@@ -77,7 +85,7 @@ const { isMobile } = useSidebar()
             </RouterLink>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem @click="logout">
             <LogOut />
             Odhlásit se
           </DropdownMenuItem>
