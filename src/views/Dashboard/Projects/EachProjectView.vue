@@ -3,13 +3,13 @@ import { projectsShowOptions } from '@/client/@tanstack/vue-query.gen'
 import { useQuery } from '@tanstack/vue-query'
 import { useRoute } from 'vue-router'
 import { computed } from 'vue'
-import { Folder } from 'lucide-vue-next'
-import { Separator } from '@/components/ui/separator'
+import { Folder, Layers, ListCheck } from 'lucide-vue-next'
 import Button from '@/components/ui/button/Button.vue'
 import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
 import AddSubprojectDialog from '@/components/projects/sub/AddSubprojectDialog.vue'
 import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
 import SubprojectLi from '@/components/projects/sub/SubprojectLi.vue'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
@@ -51,40 +51,133 @@ const {
       </div>
     </div>
 
-    <Separator class="my-6" />
-
-    <div class="space-y-8 lg:space-y-10">
-      <div v-if="error" class="space-y-4 items-center pt-4 flex flex-col">
-        <p>Projekt s takovým id neexistuje</p>
-        <Button class="inline" as-child>
-          <RouterLink :to="{ name: 'projects' }">Zpět na projekty</RouterLink>
-        </Button>
-      </div>
-
-      <div v-if="project && !isLoading" class="">
-        <div class="">
-          <p class="text-muted-foreground">{{ project.data.description }}</p>
-        </div>
-
-        <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
-        <p>Splneno: {{ project.data.completion_percentage }}%</p>
-
-        <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-4 space-y-3">
-          <p>Ukoly:</p>
-          <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <ProjectTask v-for="task in project.data.tasks" :key="task.id" :task="task" />
-          </div>
-        </div>
-
-        <div
-          v-if="project.data.subprojects && project.data.subprojects?.length > 0"
-          class="my-4 space-y-3"
+    <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
+      <TabsList class="flex mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none">
+        <TabsTrigger
+          value="all"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
         >
-          <p>Podprojekty:</p>
-          <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <SubprojectLi v-for="sub in project.data.subprojects" :key="sub.id" :project="sub" />
+          <Folder class="size-4" />
+          <span>Souhrn</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="subprojects"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <Layers class="size-4" />
+          <span>Podprojekty</span>
+        </TabsTrigger>
+        <TabsTrigger
+          value="tasks"
+          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+        >
+          <ListCheck class="size-4" />
+          <span>Úkoly</span>
+        </TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="all" class="mt-6">
+        <div class="space-y-8 lg:space-y-10">
+          <div v-if="error" class="space-y-4 items-center pt-4 flex flex-col">
+            <p>Projekt s takovým id neexistuje</p>
+            <Button class="inline" as-child>
+              <RouterLink :to="{ name: 'projects' }">Zpět na projekty</RouterLink>
+            </Button>
+          </div>
+
+          <div v-if="project && !isLoading" class="">
+            <div class="">
+              <p class="text-muted-foreground">{{ project.data.description }}</p>
+            </div>
+
+            <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
+            <p>Splneno: {{ project.data.completion_percentage }}%</p>
+
+            <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-6 space-y-3">
+              <div class="flex gap-2 items-center mb-4">
+                <ListCheck class="size-5" />
+                <h3 class="text-lg font-semibold">
+                  Úkoly <span class="text-sm">({{ project.data.tasks.length }}x)</span>
+                </h3>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                <ProjectTask v-for="task in project.data.tasks" :key="task.id" :task="task" />
+              </div>
+            </div>
+
+            <div
+              v-if="project.data.subprojects && project.data.subprojects?.length > 0"
+              class="my-4 space-y-3"
+            >
+              <div class="flex gap-2 items-center mb-4">
+                <Layers class="size-5" />
+                <h3 class="text-lg font-semibold">
+                  Podprojekty <span class="text-sm">({{ project.data.subprojects.length }}x)</span>
+                </h3>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                <SubprojectLi
+                  v-for="sub in project.data.subprojects"
+                  :key="sub.id"
+                  :project="sub"
+                />
+              </div>
+            </div>
           </div>
         </div>
+      </TabsContent>
+
+      <TabsContent value="subprojects" class="mt-6">
+        <div class="space-y-8 lg:space-y-10">
+          <div v-if="error" class="space-y-4 items-center pt-4 flex flex-col">
+            <p>Projekt s takovým id neexistuje</p>
+            <Button class="inline" as-child>
+              <RouterLink :to="{ name: 'projects' }">Zpět na projekty</RouterLink>
+            </Button>
+          </div>
+
+          <div v-if="project && !isLoading" class="">
+            <div
+              v-if="project.data.subprojects && project.data.subprojects?.length > 0"
+              class="space-y-3"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                <SubprojectLi
+                  v-for="sub in project.data.subprojects"
+                  :key="sub.id"
+                  :project="sub"
+                />
+              </div>
+            </div>
+            <div v-else class="text-muted-foreground text-center py-8">Žádné podprojekty.</div>
+          </div>
+        </div>
+      </TabsContent>
+
+      <TabsContent value="tasks" class="mt-6">
+        <div class="space-y-8 lg:space-y-10">
+          <div v-if="error" class="space-y-4 items-center pt-4 flex flex-col">
+            <p>Projekt s takovým id neexistuje</p>
+            <Button class="inline" as-child>
+              <RouterLink :to="{ name: 'projects' }">Zpět na projekty</RouterLink>
+            </Button>
+          </div>
+
+          <div v-if="project && !isLoading" class="">
+            <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="space-y-3">
+              <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                <ProjectTask v-for="task in project.data.tasks" :key="task.id" :task="task" />
+              </div>
+            </div>
+            <div v-else class="text-muted-foreground text-center py-8">Žádné úkoly.</div>
+          </div>
+        </div>
+      </TabsContent>
+    </Tabs>
+
+    <div v-if="isLoading" class="space-y-8 lg:space-y-10">
+      <div class="space-y-4 items-center pt-4 flex flex-col">
+        <p>Načítání...</p>
       </div>
     </div>
   </div>

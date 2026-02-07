@@ -40,7 +40,7 @@ const deleteTag = () => {
   <DropdownMenu>
     <DropdownMenuTrigger>
       <div
-        class="inline-flex items-center bg-input/30 gap-2 border-input border rounded-full pl-3.5 pr-4 py-2 text-sm"
+        class="inline-flex items-center bg-input/30 hover:bg-input/50 gap-2 border-input border rounded-full pl-3.5 pr-4 py-2 text-sm"
       >
         <div class="size-3 rounded-full" :style="{ backgroundColor: tag.color }" />
         <p>{{ tag.name }}</p>
