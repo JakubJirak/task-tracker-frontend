@@ -30,6 +30,13 @@ defineProps<{
 
 const { isMobile } = useSidebar()
 const route = useRoute()
+
+const isActive = (url: string) => {
+  if (url.startsWith('/dashboard/projects')) {
+    return route.path.startsWith('/dashboard/projects')
+  }
+  return route.path === url
+}
 </script>
 
 <template>
@@ -37,7 +44,7 @@ const route = useRoute()
     <SidebarGroupLabel>Domů</SidebarGroupLabel>
     <SidebarMenu>
       <SidebarMenuItem v-for="item in projects" :key="item.name">
-        <SidebarMenuButton as-child :is-active="route.path === item.url">
+        <SidebarMenuButton as-child :is-active="isActive(item.url)">
           <RouterLink :to="item.url">
             <component :is="item.icon" />
             <span>{{ item.name }}</span>
