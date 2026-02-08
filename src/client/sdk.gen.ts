@@ -33,6 +33,9 @@ import type {
   PasswordStoreData,
   PasswordStoreErrors,
   PasswordStoreResponses,
+  ProjectsBreadcrumbData,
+  ProjectsBreadcrumbErrors,
+  ProjectsBreadcrumbResponses,
   ProjectsDestroyData,
   ProjectsDestroyErrors,
   ProjectsDestroyResponses,
@@ -265,6 +268,19 @@ export const passwordEmail = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  })
+
+export const projectsBreadcrumb = <ThrowOnError extends boolean = false>(
+  options: Options<ProjectsBreadcrumbData, ThrowOnError>,
+) =>
+  (options.client ?? client).get<
+    ProjectsBreadcrumbResponses,
+    ProjectsBreadcrumbErrors,
+    ThrowOnError
+  >({
+    responseType: 'json',
+    url: '/v1/projects/{project}/breadcrumb',
+    ...options,
   })
 
 export const projectsIndex = <ThrowOnError extends boolean = false>(

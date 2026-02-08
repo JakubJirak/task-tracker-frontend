@@ -17,7 +17,10 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 import { RouterLink, useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { computed, provide, ref } from 'vue'
+
+const projectBreadcrumbs = ref<Array<{ id: number; title: string }>>([])
+provide('projectBreadcrumbs', projectBreadcrumbs)
 
 const route = useRoute()
 
@@ -33,7 +36,7 @@ const routeNames: Record<string, string> = {
   profile: 'Profil',
 }
 
-const breadcrumbs = computed(() => {
+const breadcrumbs = computed<Array<{ name: string; link: string | null; isLast: boolean }>>(() => {
   const path = route.path
 
   // For /dashboard route (home)
@@ -51,14 +54,26 @@ const breadcrumbs = computed(() => {
     ]
   }
 
-  if (path.startsWith('/dashboard/projects/')) {
-    const pageName = path.split('/').pop() || ''
-    const displayName = routeNames[pageName] || pageName.charAt(0).toUpperCase() + pageName.slice(1)
-    return [
+  // For /dashboard/projects/:id routes - use breadcrumb data from query
+  if (path.startsWith('/dashboard/projects/') && /\/dashboard\/projects\/\d+/.test(path)) {
+    const crumbs: Array<{ name: string; link: string | null; isLast: boolean }> = [
       { name: 'Domů', link: '/dashboard', isLast: false },
       { name: 'Projekty', link: '/dashboard/projects', isLast: false },
-      { name: displayName, link: null, isLast: true },
     ]
+
+    // Add project breadcrumbs from the query
+    if (projectBreadcrumbs.value && projectBreadcrumbs.value.length > 0) {
+      projectBreadcrumbs.value.forEach((breadcrumb, index) => {
+        const isLast = index === projectBreadcrumbs.value.length - 1
+        crumbs.push({
+          name: breadcrumb.title,
+          link: isLast ? null : `/dashboard/projects/${breadcrumb.id}`,
+          isLast,
+        })
+      })
+    }
+
+    return crumbs
   }
 
   // For /dashboard/... routes (projects, calendar, reminders, school)

@@ -642,6 +642,57 @@ export type PasswordEmailResponses = {
 
 export type PasswordEmailResponse = PasswordEmailResponses[keyof PasswordEmailResponses]
 
+export type ProjectsBreadcrumbData = {
+  body?: never
+  path: {
+    /**
+     * The project ID
+     */
+    project: number
+  }
+  query?: never
+  url: '/v1/projects/{project}/breadcrumb'
+}
+
+export type ProjectsBreadcrumbErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type ProjectsBreadcrumbError = ProjectsBreadcrumbErrors[keyof ProjectsBreadcrumbErrors]
+
+export type ProjectsBreadcrumbResponses = {
+  200: Array<string>
+}
+
+export type ProjectsBreadcrumbResponse =
+  ProjectsBreadcrumbResponses[keyof ProjectsBreadcrumbResponses]
+
 export type ProjectsIndexData = {
   body?: never
   path?: never
@@ -993,6 +1044,15 @@ export type ProjectsTasksStoreErrors = {
     message: string
   }
   /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
    * Not found
    */
   404: {
@@ -1039,7 +1099,10 @@ export type ProjectsTasksDestroyData = {
      * The project ID
      */
     project: number
-    task: string
+    /**
+     * The task ID
+     */
+    task: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks/{task}'
@@ -1091,7 +1154,10 @@ export type ProjectsTasksShowData = {
      * The project ID
      */
     project: number
-    task: string
+    /**
+     * The task ID
+     */
+    task: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks/{task}'
@@ -1143,8 +1209,14 @@ export type ProjectsTasksShowResponse = ProjectsTasksShowResponses[keyof Project
 export type ProjectsTasksUpdateData = {
   body: ProjectTaskRequest
   path: {
-    project: string
-    task: string
+    /**
+     * The project ID
+     */
+    project: number
+    /**
+     * The task ID
+     */
+    task: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks/{task}'
@@ -1155,6 +1227,24 @@ export type ProjectsTasksUpdateErrors = {
    * Unauthenticated
    */
   401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
     /**
      * Error overview.
      */
@@ -1198,22 +1288,16 @@ export type ProjectsTasksCompleteData = {
      * The project ID
      */
     project: number
-    task: string
+    /**
+     * The task ID
+     */
+    task: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks/{task}/complete'
 }
 
 export type ProjectsTasksCompleteErrors = {
-  /**
-   * An error
-   */
-  400: {
-    /**
-     * Error overview.
-     */
-    message: string
-  }
   /**
    * Unauthenticated
    */
@@ -1260,22 +1344,16 @@ export type ProjectsTasksReopenData = {
      * The project ID
      */
     project: number
-    task: string
+    /**
+     * The task ID
+     */
+    task: number
   }
   query?: never
   url: '/v1/projects/{project}/tasks/{task}/reopen'
 }
 
 export type ProjectsTasksReopenErrors = {
-  /**
-   * An error
-   */
-  400: {
-    /**
-     * Error overview.
-     */
-    message: string
-  }
   /**
    * Unauthenticated
    */

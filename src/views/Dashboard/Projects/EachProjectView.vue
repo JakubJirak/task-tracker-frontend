@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { projectsShowOptions } from '@/client/@tanstack/vue-query.gen'
+import { projectsBreadcrumbOptions, projectsShowOptions } from '@/client/@tanstack/vue-query.gen'
 import { useQuery } from '@tanstack/vue-query'
 import { useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { computed, inject, watchEffect, type Ref } from 'vue'
 import { Folder, Layers, ListCheck } from 'lucide-vue-next'
 import Button from '@/components/ui/button/Button.vue'
 import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
@@ -15,6 +15,8 @@ import { DateFormatter } from '@internationalized/date'
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
 
+const projectBreadcrumbs = inject<Ref<Array<{ id: number; title: string }>>>('projectBreadcrumbs')
+
 const {
   data: project,
   error,
@@ -25,6 +27,21 @@ const {
     retry: false,
   })),
 )
+
+const { data: bread } = useQuery(
+  computed(() => ({
+    ...projectsBreadcrumbOptions({ path: { project: projectId.value } }),
+  })),
+)
+
+// Update breadcrumbs reactively using computed
+if (projectBreadcrumbs) {
+  watchEffect(() => {
+    if (bread.value) {
+      projectBreadcrumbs.value = bread.value as unknown as Array<{ id: number; title: string }>
+    }
+  })
+}
 
 const df = new DateFormatter('cs-CZ', {
   dateStyle: 'long',

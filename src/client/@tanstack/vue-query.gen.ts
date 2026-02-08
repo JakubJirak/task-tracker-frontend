@@ -16,6 +16,7 @@ import {
   type Options,
   passwordEmail,
   passwordStore,
+  projectsBreadcrumb,
   projectsDestroy,
   projectsIndex,
   projectsShow,
@@ -75,6 +76,9 @@ import type {
   PasswordStoreData,
   PasswordStoreError,
   PasswordStoreResponse,
+  ProjectsBreadcrumbData,
+  ProjectsBreadcrumbError,
+  ProjectsBreadcrumbResponse,
   ProjectsDestroyData,
   ProjectsDestroyError,
   ProjectsDestroyResponse,
@@ -461,6 +465,28 @@ export const passwordEmailMutation = (
   }
   return mutationOptions
 }
+
+export const projectsBreadcrumbQueryKey = (options: Options<ProjectsBreadcrumbData>) =>
+  createQueryKey('projectsBreadcrumb', options)
+
+export const projectsBreadcrumbOptions = (options: Options<ProjectsBreadcrumbData>) =>
+  queryOptions<
+    ProjectsBreadcrumbResponse,
+    AxiosError<ProjectsBreadcrumbError>,
+    ProjectsBreadcrumbResponse,
+    ReturnType<typeof projectsBreadcrumbQueryKey>
+  >({
+    queryFn: async ({ queryKey, signal }) => {
+      const { data } = await projectsBreadcrumb({
+        ...options,
+        ...queryKey[0],
+        signal,
+        throwOnError: true,
+      })
+      return data
+    },
+    queryKey: projectsBreadcrumbQueryKey(options),
+  })
 
 export const projectsIndexQueryKey = (options?: Options<ProjectsIndexData>) =>
   createQueryKey('projectsIndex', options)
