@@ -10,6 +10,7 @@ import AddSubprojectDialog from '@/components/projects/sub/AddSubprojectDialog.v
 import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
 import SubprojectLi from '@/components/projects/sub/SubprojectLi.vue'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { DateFormatter } from '@internationalized/date'
 
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
@@ -24,6 +25,10 @@ const {
     retry: false,
   })),
 )
+
+const df = new DateFormatter('cs-CZ', {
+  dateStyle: 'long',
+})
 </script>
 
 <template>
@@ -92,6 +97,7 @@ const {
 
             <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
             <p>Splneno: {{ project.data.completion_percentage }}%</p>
+            <p>Vytvoreno: {{ df.format(new Date(project.data.created_at as string)) }}</p>
 
             <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-6 space-y-3">
               <div class="flex gap-2 items-center mb-4">
