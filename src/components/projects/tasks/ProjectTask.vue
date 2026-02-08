@@ -43,13 +43,11 @@ const reopenMut = useMutation({
 const handleCheckboxChange = (value: boolean) => {
   if (value) {
     completeMut.mutate({
-      path: { project: projectId, task: task.id as unknown as string },
+      path: { project: projectId, task: task.id },
     })
-    console.log(projectId)
-    console.log(task.project_id)
   } else {
     reopenMut.mutate({
-      path: { project: projectId, task: task.id as unknown as string },
+      path: { project: projectId, task: task.id },
     })
   }
 }
