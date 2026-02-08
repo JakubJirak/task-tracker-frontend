@@ -21,6 +21,7 @@ import type { DateValue } from '@internationalized/date'
 import { parseAbsolute, toCalendarDate } from '@internationalized/date'
 import type { EventResource } from '@/client/types.gen'
 import TagSelector from '../TagSelector.vue'
+import { Bell } from 'lucide-vue-next'
 
 const editReminderSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -80,7 +81,12 @@ const form = useForm({
     <form @submit.prevent="form.handleSubmit">
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Upravit událost</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Bell class="size-5" />
+              <p>Upravit událost</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete upravid existující událost. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

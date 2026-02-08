@@ -18,6 +18,7 @@ import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/Col
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsIndexQueryKey, tagsUpdateMutation } from '@/client/@tanstack/vue-query.gen'
 import type { TagResource } from '@/client'
+import { Tag } from 'lucide-vue-next'
 
 const { isOpen, tag } = defineProps<{
   isOpen: boolean
@@ -70,7 +71,12 @@ const form = useForm({
     <DialogContent class="sm:max-w-120">
       <form @submit.prevent="form.handleSubmit">
         <DialogHeader>
-          <DialogTitle>Uprait tag</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Tag class="size-4.5" />
+              <p>Uprait tag</p>
+            </div>
+          </DialogTitle>
           <DialogDescription class="mb-4"> Zde můžete upravit existující tag. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

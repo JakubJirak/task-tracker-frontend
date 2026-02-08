@@ -17,7 +17,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { z } from 'zod'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
-import { Plus } from 'lucide-vue-next'
+import { Folder, Plus } from 'lucide-vue-next'
 import { projectsIndexQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import TagSelector from '../TagSelector.vue'
 
@@ -71,7 +71,12 @@ const form = useForm({
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Přidat projekt</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Folder class="size-5" />
+              <p>Přidat projekt</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete přidat nový projekt. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

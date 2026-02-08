@@ -17,6 +17,7 @@ import { z } from 'zod'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { projectsShowQueryKey, projectsTasksUpdateMutation } from '@/client/@tanstack/vue-query.gen'
 import type { ProjectTaskResource } from '@/client/types.gen'
+import { ListCheck } from 'lucide-vue-next'
 
 const editTaskSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -71,7 +72,12 @@ const form = useForm({
     <form @submit.prevent="form.handleSubmit">
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Upravit úkol</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <ListCheck class="size-5" />
+              <p>Upravit úkol</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete upravid existující úkol. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

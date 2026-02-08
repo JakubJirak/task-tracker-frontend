@@ -26,7 +26,7 @@ import ColorPicker from './ColorPicker.vue'
 import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/ColorPickerRoot.vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsIndexQueryKey, tagsStoreMutation } from '@/client/@tanstack/vue-query.gen'
-import { Plus } from 'lucide-vue-next'
+import { Plus, Tag } from 'lucide-vue-next'
 
 const addTagSchema = z.object({
   name: z.string().min(1, 'Jmeno je povinné').max(32, 'Jmeno může mít maximálně 32 znaků'),
@@ -78,7 +78,12 @@ const form = useForm({
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Přidat tag</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Tag class="size-4.5" />
+              <p>Přidat tag</p>
+            </div>
+          </DialogTitle>
           <DialogDescription>
             Zde si můžete přidat tagy pro různé události a projekty.
           </DialogDescription>

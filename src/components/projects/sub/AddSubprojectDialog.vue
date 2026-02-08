@@ -17,7 +17,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { z } from 'zod'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
-import { Plus } from 'lucide-vue-next'
+import { Layers, Plus } from 'lucide-vue-next'
 import { projectsShowQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import TagSelector from '../../TagSelector.vue'
 import { useRoute } from 'vue-router'
@@ -77,7 +77,12 @@ const form = useForm({
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Přidat podprojekt</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Layers class="size-5" />
+              <p>Přidat podprojekt</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete přidat nový podprojekt. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

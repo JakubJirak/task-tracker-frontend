@@ -17,7 +17,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { z } from 'zod'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
-import { Plus } from 'lucide-vue-next'
+import { ListCheck, Plus } from 'lucide-vue-next'
 import { projectsShowQueryKey, projectsTasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import { useRoute } from 'vue-router'
 
@@ -75,7 +75,12 @@ const form = useForm({
       </DialogTrigger>
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Přidat úkol</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <ListCheck class="size-5" />
+              <p>Přidat úkol</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete přidat nový úkol. </DialogDescription>
         </DialogHeader>
         <FieldGroup>

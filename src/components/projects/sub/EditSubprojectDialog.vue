@@ -19,6 +19,7 @@ import { projectsShowQueryKey, projectsUpdateMutation } from '@/client/@tanstack
 import type { ProjectResource } from '@/client/types.gen'
 import TagSelector from '../../TagSelector.vue'
 import { useRoute } from 'vue-router'
+import { Layers } from 'lucide-vue-next'
 
 const editProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -77,7 +78,12 @@ const form = useForm({
     <form @submit.prevent="form.handleSubmit">
       <DialogContent class="sm:max-w-120">
         <DialogHeader>
-          <DialogTitle>Upravit podprojekt</DialogTitle>
+          <DialogTitle>
+            <div class="flex items-center gap-2">
+              <Layers class="size-5" />
+              <p>Upravit podprojekt</p>
+            </div>
+          </DialogTitle>
           <DialogDescription> Zde můžete upravid existující podprojekt. </DialogDescription>
         </DialogHeader>
         <FieldGroup>
