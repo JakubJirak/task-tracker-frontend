@@ -115,6 +115,9 @@ const df = new DateFormatter('cs-CZ', {
             <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
             <p>Splneno: {{ project.data.completion_percentage }}%</p>
             <p>Vytvoreno: {{ df.format(new Date(project.data.created_at as string)) }}</p>
+            <p v-if="project.data.completed_at">
+              Splneno: {{ df.format(new Date(project.data.completed_at)) }}
+            </p>
 
             <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-6 space-y-3">
               <div class="flex gap-2 items-center mb-4">
