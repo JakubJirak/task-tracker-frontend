@@ -39,9 +39,12 @@ const { project } = defineProps<{
             {{ project.tag.name }}
           </div>
         </div>
-        <div v-if="project.completion_percentage !== undefined" class="flex items-center gap-4">
+        <div
+          v-if="project.completion_percentage !== undefined"
+          class="flex items-center gap-4 mt-1"
+        >
           <Progress :model-value="project.completion_percentage" />
-          <p>{{ project.completion_percentage }}%</p>
+          <p class="text-muted-foreground text-sm">{{ project.completion_percentage }}%</p>
         </div>
 
         <div class="flex items-end gap-2 mt-1">

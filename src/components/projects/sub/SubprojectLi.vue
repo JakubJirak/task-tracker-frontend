@@ -4,6 +4,7 @@ import Card from '../../ui/card/Card.vue'
 import CardContent from '../../ui/card/CardContent.vue'
 import CardTitle from '../../ui/card/CardTitle.vue'
 import SubprojectLiDropdown from './SubprojectLiDropdown.vue'
+import Progress from '@/components/ui/progress/Progress.vue'
 
 const { project } = defineProps<{
   project: ProjectResource
@@ -38,14 +39,10 @@ const { project } = defineProps<{
             {{ project.tag.name }}
           </div>
         </div>
-        <div class="flex items-end gap-2 mt-1">
-          <p
-            class="flex-1 transition-all duration-300 text-muted-foreground"
-            :class="{
-              'text-gray-600': project.is_completed,
-            }"
-          >
-            {{ project.description }}
+        <div v-if="project.completion_percentage !== undefined" class="flex items-center mt-1">
+          <Progress :model-value="project.completion_percentage" />
+          <p class="text-muted-foreground text-sm ml-3 mr-4">
+            {{ project.completion_percentage }}%
           </p>
           <SubprojectLiDropdown :project />
         </div>
