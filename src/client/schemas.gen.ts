@@ -88,10 +88,6 @@ export const ProjectRequestSchema = {
     is_completed: {
       type: 'boolean',
     },
-    completed_at: {
-      type: ['string', 'null'],
-      format: 'date-time',
-    },
     tag_id: {
       type: ['integer', 'null'],
     },
@@ -122,7 +118,7 @@ export const ProjectResourceSchema = {
       type: ['integer', 'null'],
     },
     completion_percentage: {
-      type: 'number',
+      type: 'integer',
     },
     parent_id: {
       type: ['integer', 'null'],
@@ -156,6 +152,7 @@ export const ProjectResourceSchema = {
     'description',
     'is_completed',
     'completed_at',
+    'completion_percentage',
     'parent_id',
     'created_at',
     'updated_at',

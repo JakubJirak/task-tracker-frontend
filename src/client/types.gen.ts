@@ -44,7 +44,6 @@ export type ProjectRequest = {
   title: string
   description?: string | null
   is_completed?: boolean
-  completed_at?: string | null
   tag_id?: number | null
   parent_id?: number | null
 }
@@ -58,7 +57,7 @@ export type ProjectResource = {
   description: string | null
   is_completed: boolean
   completed_at: number | null
-  completion_percentage?: number
+  completion_percentage: number
   parent_id: number | null
   created_at: string
   updated_at: string
@@ -724,11 +723,9 @@ export type ProjectsIndexErrors = {
 export type ProjectsIndexError = ProjectsIndexErrors[keyof ProjectsIndexErrors]
 
 export type ProjectsIndexResponses = {
-  /**
-   * Array of `ProjectResource`
-   */
   200: {
-    data: Array<ProjectResource>
+    completed: Array<ProjectResource>
+    uncompleted: Array<ProjectResource>
   }
 }
 
