@@ -11,6 +11,7 @@ import ProjectTask from '@/components/projects/tasks/ProjectTask.vue'
 import SubprojectLi from '@/components/projects/sub/SubprojectLi.vue'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { DateFormatter } from '@internationalized/date'
+import EachProjectDropdown from '@/components/projects/each/EachProjectDropdown.vue'
 
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
@@ -70,6 +71,7 @@ const df = new DateFormatter('cs-CZ', {
       <div class="flex gap-3">
         <AddTaskDialog />
         <AddSubprojectDialog />
+        <EachProjectDropdown :project="project.data" />
       </div>
     </div>
 
