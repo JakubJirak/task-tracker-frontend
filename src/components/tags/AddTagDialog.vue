@@ -27,6 +27,7 @@ import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/Col
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsIndexQueryKey, tagsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import { Plus, Tag } from 'lucide-vue-next'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const addTagSchema = z.object({
   name: z.string().min(1, 'Jmeno je povinné').max(32, 'Jmeno může mít maximálně 32 znaků'),
@@ -167,7 +168,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat tag' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přidat tag
+                    </div>
+                    <div v-else class="w-full">Přidat tag</div>
                   </Button>
                 </div>
               </template>

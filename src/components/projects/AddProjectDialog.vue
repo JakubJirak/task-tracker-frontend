@@ -20,6 +20,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Folder, Plus } from 'lucide-vue-next'
 import { projectsIndexQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import TagSelector from '../TagSelector.vue'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const addProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -149,7 +150,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat projekt' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přidat projekt
+                    </div>
+                    <div v-else class="w-full">Přidat projekt</div>
                   </Button>
                 </div>
               </template>

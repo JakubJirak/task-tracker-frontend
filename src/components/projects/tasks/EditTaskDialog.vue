@@ -18,6 +18,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { projectsShowQueryKey, projectsTasksUpdateMutation } from '@/client/@tanstack/vue-query.gen'
 import type { ProjectTaskResource } from '@/client/types.gen'
 import { ListCheck } from 'lucide-vue-next'
+import Spinner from '@/components/ui/spinner/Spinner.vue'
 
 const editTaskSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -54,7 +55,7 @@ const form = useForm({
   },
   onSubmit: async ({ value }) => {
     editTaskMut.mutate({
-      path: { project: task.project_id as unknown as string, task: task.id as unknown as string },
+      path: { project: task.project_id, task: task.id },
       body: {
         title: value.title,
         description: value.description,
@@ -133,7 +134,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Upravit úkol' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Upravit úkol
+                    </div>
+                    <div v-else class="w-full">Upravit úkol</div>
                   </Button>
                 </div>
               </template>

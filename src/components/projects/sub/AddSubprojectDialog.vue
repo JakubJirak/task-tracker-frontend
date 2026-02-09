@@ -21,6 +21,7 @@ import { Layers, Plus } from 'lucide-vue-next'
 import { projectsShowQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import TagSelector from '../../TagSelector.vue'
 import { useRoute } from 'vue-router'
+import Spinner from '@/components/ui/spinner/Spinner.vue'
 
 const addProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -155,7 +156,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat podprojekt' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přidat podprojekt
+                    </div>
+                    <div v-else class="w-full">Přidat podprojekt</div>
                   </Button>
                 </div>
               </template>

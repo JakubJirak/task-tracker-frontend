@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { useForm } from '@tanstack/vue-form'
 import { useRouter } from 'vue-router'
 import z from 'zod'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const nameSchema = z
   .string()
@@ -172,8 +173,13 @@ function handleForm() {
               <FieldGroup>
                 <Field>
                   <Button type="submit" :disabled="!canSubmit || isPristine">
-                    {{ isSubmitting ? '...' : 'Vytvořit účet' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Vytvořit účet
+                    </div>
+                    <div v-else>Vytvořit účet</div>
                   </Button>
+
                   <FieldDescription class="px-6 text-center">
                     Už máte účet?
                     <RouterLink :to="{ name: 'login' }" class="underline">

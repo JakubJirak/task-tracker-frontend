@@ -20,6 +20,7 @@ import type { ProjectResource } from '@/client/types.gen'
 import TagSelector from '../../TagSelector.vue'
 import { useRoute } from 'vue-router'
 import { Layers } from 'lucide-vue-next'
+import Spinner from '@/components/ui/spinner/Spinner.vue'
 
 const editProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -156,7 +157,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Upravit podprojekt' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Upravit podprojekt
+                    </div>
+                    <div v-else class="w-full">Upravit podprojekt</div>
                   </Button>
                 </div>
               </template>

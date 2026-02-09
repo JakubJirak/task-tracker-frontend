@@ -9,6 +9,7 @@ import z from 'zod'
 import { useForm } from '@tanstack/vue-form'
 import axiosClient from '@/axios'
 import { useRouter } from 'vue-router'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const props = defineProps<{
   class?: HTMLAttributes['class']
@@ -118,7 +119,11 @@ function handleForm() {
               <template v-slot="{ canSubmit, isSubmitting, isPristine }">
                 <Field>
                   <Button type="submit" :disabled="!canSubmit || isPristine">
-                    {{ isSubmitting ? '...' : 'Přihlásit se' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přihlásit se
+                    </div>
+                    <div v-else>Přihlásit se</div>
                   </Button>
                   <FieldDescription class="text-center">
                     Namáte účet?

@@ -20,6 +20,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { ListCheck, Plus } from 'lucide-vue-next'
 import { projectsShowQueryKey, projectsTasksStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import { useRoute } from 'vue-router'
+import Spinner from '@/components/ui/spinner/Spinner.vue'
 
 const addSchoolSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -136,7 +137,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat úkol' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přidat úkol
+                    </div>
+                    <div v-else class="w-full">Přidat úkol</div>
                   </Button>
                 </div>
               </template>

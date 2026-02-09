@@ -22,6 +22,7 @@ import { eventsIndexQueryKey, eventsStoreMutation } from '@/client/@tanstack/vue
 import DatePicker from '@/components/DatePicker.vue'
 import type { DateValue } from '@internationalized/date'
 import TagSelector from '../TagSelector.vue'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const addReminderSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -172,7 +173,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Přidat událost' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Přidat událost
+                    </div>
+                    <div v-else class="w-full">Přidat událost</div>
                   </Button>
                 </div>
               </template>

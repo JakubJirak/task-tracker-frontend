@@ -19,6 +19,7 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsIndexQueryKey, tagsUpdateMutation } from '@/client/@tanstack/vue-query.gen'
 import type { TagResource } from '@/client'
 import { Tag } from 'lucide-vue-next'
+import Spinner from '../ui/spinner/Spinner.vue'
 
 const { isOpen, tag } = defineProps<{
   isOpen: boolean
@@ -132,7 +133,11 @@ const form = useForm({
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
-                    {{ isSubmitting ? '...' : 'Upravit tag' }}
+                    <div v-if="isSubmitting" class="flex items-center gap-2">
+                      <Spinner />
+                      Upravit tag
+                    </div>
+                    <div v-else class="w-full">Upravit tag</div>
                   </Button>
                 </div>
               </template>
