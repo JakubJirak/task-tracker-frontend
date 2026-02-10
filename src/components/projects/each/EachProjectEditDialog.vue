@@ -20,6 +20,7 @@ import type { ProjectResource } from '@/client/types.gen'
 import TagSelector from '../../TagSelector.vue'
 import { Folder } from 'lucide-vue-next'
 import Spinner from '../../ui/spinner/Spinner.vue'
+import { watch } from 'vue'
 
 const editProjectSchema = z.object({
   title: z.string().min(1, 'Název je povinný').max(64, 'Název může mít maximálně 64 znaků'),
@@ -69,6 +70,16 @@ const form = useForm({
     form.reset()
   },
 })
+
+// Update form values when project changes
+watch(
+  () => project.id,
+  () => {
+    form.setFieldValue('title', project.title || '')
+    form.setFieldValue('description', project.description || '')
+    form.setFieldValue('tagId', project.tag?.id || null)
+  },
+)
 </script>
 
 <template>
