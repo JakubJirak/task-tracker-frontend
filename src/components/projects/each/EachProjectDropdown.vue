@@ -7,12 +7,18 @@ import {
   DropdownMenuTrigger,
   DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
-import { Trash, Edit, MoreVertical } from 'lucide-vue-next'
+import { Trash, Edit, MoreVertical, CircleCheck, CircleX } from 'lucide-vue-next'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
-import { projectsDestroyMutation, projectsShowQueryKey } from '@/client/@tanstack/vue-query.gen'
+import {
+  projectsCompleteMutation,
+  projectsDestroyMutation,
+  projectsReopenMutation,
+  projectsShowQueryKey,
+} from '@/client/@tanstack/vue-query.gen'
 import { Button } from '@/components/ui/button'
 import EachProjectEditDialog from './EachProjectEditDialog.vue'
+import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import { useRouter } from 'vue-router'
 
 const { project } = defineProps<{
@@ -32,7 +38,38 @@ const deleteProjectMut = useMutation({
   },
 })
 
+const completeProjectMut = useMutation({
+  ...projectsCompleteMutation(),
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: projectsShowQueryKey({ path: { project: project.id } }),
+    })
+  },
+})
+
+const reopenProjectMut = useMutation({
+  ...projectsReopenMutation(),
+  onSuccess: () => {
+    queryClient.invalidateQueries({
+      queryKey: projectsShowQueryKey({ path: { project: project.id } }),
+    })
+  },
+})
+
+const completeProject = () => {
+  completeProjectMut.mutate({
+    path: { project: project.id },
+  })
+}
+
+const reopenProject = () => {
+  reopenProjectMut.mutate({
+    path: { project: project.id },
+  })
+}
+
 const isOpen = ref(false)
+const isDeleteDialogOpen = ref(false)
 
 const deleteSchool = () => {
   deleteProjectMut.mutate({
@@ -53,7 +90,13 @@ const deleteSchool = () => {
         <DropdownMenuItem @click="isOpen = true">
           <div class="flex items-center gap-2"><Edit /> Upravit</div>
         </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive" class="" @click="deleteSchool">
+        <DropdownMenuItem v-if="project.is_completed" @click="reopenProject">
+          <div class="flex items-center gap-2"><CircleX /> Znovu otevřít</div>
+        </DropdownMenuItem>
+        <DropdownMenuItem v-if="!project.is_completed" @click="completeProject">
+          <div class="flex items-center gap-2"><CircleCheck /> Splnit</div>
+        </DropdownMenuItem>
+        <DropdownMenuItem variant="destructive" class="" @click="isDeleteDialogOpen = true">
           <div class="flex items-center gap-2">
             <Trash class="mb-0.5 text-destructive" /> Odstranit
           </div>
@@ -62,4 +105,13 @@ const deleteSchool = () => {
     </DropdownMenuContent>
   </DropdownMenu>
   <EachProjectEditDialog v-model:is-open="isOpen" :project />
+  <ConfirmDialog
+    v-model:open="isDeleteDialogOpen"
+    title="Opravdu chcete odstranit projekt?"
+    description="Tato akce je nevratná. Projekt a všechny jeho úkoly a podprojekty budou trvale odstraněny."
+    cancel-text="Zrušit"
+    confirm-text="Odstranit"
+    variant="destructive"
+    @confirm="deleteSchool"
+  />
 </template>

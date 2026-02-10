@@ -953,6 +953,106 @@ export type ProjectsUpdateResponses = {
 
 export type ProjectsUpdateResponse = ProjectsUpdateResponses[keyof ProjectsUpdateResponses]
 
+export type ProjectsCompleteData = {
+  body?: never
+  path: {
+    /**
+     * The project ID
+     */
+    project: number
+  }
+  query?: never
+  url: '/v1/projects/{project}/complete'
+}
+
+export type ProjectsCompleteErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type ProjectsCompleteError = ProjectsCompleteErrors[keyof ProjectsCompleteErrors]
+
+export type ProjectsCompleteResponses = {
+  200: Array<unknown>
+}
+
+export type ProjectsCompleteResponse = ProjectsCompleteResponses[keyof ProjectsCompleteResponses]
+
+export type ProjectsReopenData = {
+  body?: never
+  path: {
+    /**
+     * The project ID
+     */
+    project: number
+  }
+  query?: never
+  url: '/v1/projects/{project}/reopen'
+}
+
+export type ProjectsReopenErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * Not found
+   */
+  404: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type ProjectsReopenError = ProjectsReopenErrors[keyof ProjectsReopenErrors]
+
+export type ProjectsReopenResponses = {
+  200: Array<unknown>
+}
+
+export type ProjectsReopenResponse = ProjectsReopenResponses[keyof ProjectsReopenResponses]
+
 export type ProjectsTasksIndexData = {
   body?: never
   path: {

@@ -36,12 +36,18 @@ import type {
   ProjectsBreadcrumbData,
   ProjectsBreadcrumbErrors,
   ProjectsBreadcrumbResponses,
+  ProjectsCompleteData,
+  ProjectsCompleteErrors,
+  ProjectsCompleteResponses,
   ProjectsDestroyData,
   ProjectsDestroyErrors,
   ProjectsDestroyResponses,
   ProjectsIndexData,
   ProjectsIndexErrors,
   ProjectsIndexResponses,
+  ProjectsReopenData,
+  ProjectsReopenErrors,
+  ProjectsReopenResponses,
   ProjectsShowData,
   ProjectsShowErrors,
   ProjectsShowResponses,
@@ -334,6 +340,24 @@ export const projectsUpdate = <ThrowOnError extends boolean = false>(
       'Content-Type': 'application/json',
       ...options.headers,
     },
+  })
+
+export const projectsComplete = <ThrowOnError extends boolean = false>(
+  options: Options<ProjectsCompleteData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<ProjectsCompleteResponses, ProjectsCompleteErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/projects/{project}/complete',
+    ...options,
+  })
+
+export const projectsReopen = <ThrowOnError extends boolean = false>(
+  options: Options<ProjectsReopenData, ThrowOnError>,
+) =>
+  (options.client ?? client).post<ProjectsReopenResponses, ProjectsReopenErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/projects/{project}/reopen',
+    ...options,
   })
 
 export const projectsTasksIndex = <ThrowOnError extends boolean = false>(

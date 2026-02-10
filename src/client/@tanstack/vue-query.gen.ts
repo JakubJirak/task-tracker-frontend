@@ -17,8 +17,10 @@ import {
   passwordEmail,
   passwordStore,
   projectsBreadcrumb,
+  projectsComplete,
   projectsDestroy,
   projectsIndex,
+  projectsReopen,
   projectsShow,
   projectsStore,
   projectsTasksComplete,
@@ -79,12 +81,18 @@ import type {
   ProjectsBreadcrumbData,
   ProjectsBreadcrumbError,
   ProjectsBreadcrumbResponse,
+  ProjectsCompleteData,
+  ProjectsCompleteError,
+  ProjectsCompleteResponse,
   ProjectsDestroyData,
   ProjectsDestroyError,
   ProjectsDestroyResponse,
   ProjectsIndexData,
   ProjectsIndexError,
   ProjectsIndexResponse,
+  ProjectsReopenData,
+  ProjectsReopenError,
+  ProjectsReopenResponse,
   ProjectsShowData,
   ProjectsShowError,
   ProjectsShowResponse,
@@ -594,6 +602,54 @@ export const projectsUpdateMutation = (
   > = {
     mutationFn: async (fnOptions) => {
       const { data } = await projectsUpdate({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const projectsCompleteMutation = (
+  options?: Partial<Options<ProjectsCompleteData>>,
+): UseMutationOptions<
+  ProjectsCompleteResponse,
+  AxiosError<ProjectsCompleteError>,
+  Options<ProjectsCompleteData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    ProjectsCompleteResponse,
+    AxiosError<ProjectsCompleteError>,
+    Options<ProjectsCompleteData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await projectsComplete({
+        ...options,
+        ...fnOptions,
+        throwOnError: true,
+      })
+      return data
+    },
+  }
+  return mutationOptions
+}
+
+export const projectsReopenMutation = (
+  options?: Partial<Options<ProjectsReopenData>>,
+): UseMutationOptions<
+  ProjectsReopenResponse,
+  AxiosError<ProjectsReopenError>,
+  Options<ProjectsReopenData>
+> => {
+  const mutationOptions: UseMutationOptions<
+    ProjectsReopenResponse,
+    AxiosError<ProjectsReopenError>,
+    Options<ProjectsReopenData>
+  > = {
+    mutationFn: async (fnOptions) => {
+      const { data } = await projectsReopen({
         ...options,
         ...fnOptions,
         throwOnError: true,
