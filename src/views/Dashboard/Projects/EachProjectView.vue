@@ -3,7 +3,7 @@ import { projectsBreadcrumbOptions, projectsShowOptions } from '@/client/@tansta
 import { useQuery } from '@tanstack/vue-query'
 import { useRoute } from 'vue-router'
 import { computed, inject, watchEffect, type Ref } from 'vue'
-import { Folder, Layers, ListCheck } from 'lucide-vue-next'
+import { CalendarCheck, CalendarPlus, Folder, Layers, ListCheck } from 'lucide-vue-next'
 import Button from '@/components/ui/button/Button.vue'
 import AddTaskDialog from '@/components/projects/tasks/AddTaskDialog.vue'
 import AddSubprojectDialog from '@/components/projects/sub/AddSubprojectDialog.vue'
@@ -12,6 +12,7 @@ import SubprojectLi from '@/components/projects/sub/SubprojectLi.vue'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { DateFormatter } from '@internationalized/date'
 import EachProjectDropdown from '@/components/projects/each/EachProjectDropdown.vue'
+import Progress from '@/components/ui/progress/Progress.vue'
 
 const route = useRoute()
 const projectId = computed(() => Number(route.params.id))
@@ -110,16 +111,31 @@ const df = new DateFormatter('cs-CZ', {
           </div>
 
           <div v-if="project && !isLoading" class="">
-            <div class="">
-              <p class="text-muted-foreground">{{ project.data.description }}</p>
-            </div>
+            <div class="flex gap-4">
+              <div class="w-1/3">
+                <p class="text-muted-foreground">{{ project.data.description }}</p>
+              </div>
 
-            <p>{{ project.data.is_completed ? 'Splnen' : 'Nesplnen' }}</p>
-            <p>Splneno: {{ project.data.completion_percentage }}%</p>
-            <p>Vytvoreno: {{ df.format(new Date(project.data.created_at as string)) }}</p>
-            <p v-if="project.data.completed_at">
-              Splneno: {{ df.format(new Date(project.data.completed_at)) }}
-            </p>
+              <div class="w-1/3 space-y-1">
+                <div class="flex items-center">
+                  <Progress :model-value="project.data.completion_percentage" />
+                  <p class="text-sm text-muted-foreground ml-3">
+                    {{ project.data.completion_percentage }}%
+                  </p>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <CalendarPlus class="size-4 text-muted-foreground" />
+                    <p>Vytvořeno: {{ df.format(new Date(project.data.created_at as string)) }}</p>
+                  </div>
+
+                  <div v-if="project.data.completed_at" class="flex items-center gap-2">
+                    <CalendarCheck class="size-4 text-muted-foreground" />
+                    <p>Splněno: {{ df.format(new Date(project.data.completed_at)) }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
 
             <div v-if="project.data.tasks && project.data.tasks?.length > 0" class="my-6 space-y-3">
               <div class="flex gap-2 items-center mb-4">

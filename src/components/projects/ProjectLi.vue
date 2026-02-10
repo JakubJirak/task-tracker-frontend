@@ -5,10 +5,16 @@ import CardContent from '../ui/card/CardContent.vue'
 import CardTitle from '../ui/card/CardTitle.vue'
 import ProjectLiDropdown from './ProjectLiDropdown.vue'
 import Progress from '../ui/progress/Progress.vue'
+import { DateFormatter } from '@internationalized/date'
+import { CalendarPlus } from 'lucide-vue-next'
 
 const { project } = defineProps<{
   project: ProjectResource
 }>()
+
+const df = new DateFormatter('cs-CZ', {
+  dateStyle: 'long',
+})
 </script>
 
 <template>
@@ -24,7 +30,7 @@ const { project } = defineProps<{
           <CardTitle
             class="flex-1 min-w-0 transition-all duration-300"
             :class="{
-              'text-muted-foreground line-through': project.is_completed,
+              'text-muted-foreground': project.is_completed,
             }"
           >
             {{ project.title }}
@@ -39,24 +45,22 @@ const { project } = defineProps<{
             {{ project.tag.name }}
           </div>
         </div>
-        <div
-          v-if="project.completion_percentage !== undefined"
-          class="flex items-center gap-4 mt-1"
-        >
-          <Progress :model-value="project.completion_percentage" />
-          <p class="text-muted-foreground text-sm">{{ project.completion_percentage }}%</p>
-        </div>
-
-        <div class="flex items-end gap-2 mt-1">
+        <div class="flex items-center gap-2">
+          <CalendarPlus class="size-4 text-muted-foreground" />
           <p
-            class="flex-1 transition-all duration-300 text-muted-foreground"
+            class="flex-1 transition-all duration-300 text-sm text-muted-foreground"
             :class="{
               'text-gray-600': project.is_completed,
             }"
           >
-            {{ project.description }}
+            {{ df.format(new Date(project.created_at as string)) }}
           </p>
-
+        </div>
+        <div v-if="project.completion_percentage !== undefined" class="flex items-center mt-1">
+          <Progress :model-value="project.completion_percentage" />
+          <p class="text-muted-foreground text-sm ml-3 mr-4">
+            {{ project.completion_percentage }}%
+          </p>
           <ProjectLiDropdown :project />
         </div>
       </CardContent>
