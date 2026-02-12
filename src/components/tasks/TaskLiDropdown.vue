@@ -12,6 +12,7 @@ import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tasksDestroyMutation, tasksIndexQueryKey } from '@/client/@tanstack/vue-query.gen'
 import EditTaskDialog from './EditTaskDialog.vue'
+import ConfirmDialog from '../ui/ConfirmDialog.vue'
 
 const { task } = defineProps<{
   task: TaskResource
@@ -27,8 +28,9 @@ const deleteTaskMut = useMutation({
 })
 
 const isOpen = ref(false)
+const isDeleteDialogOpen = ref(false)
 
-const deleteSchool = () => {
+const deleteTask = () => {
   deleteTaskMut.mutate({
     path: { task: task.id },
   })
@@ -45,7 +47,7 @@ const deleteSchool = () => {
         <DropdownMenuItem @click="isOpen = true">
           <div class="flex items-center gap-2"><Edit /> Upravit</div>
         </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive" class="" @click="deleteSchool">
+        <DropdownMenuItem variant="destructive" class="" @click="isDeleteDialogOpen = true">
           <div class="flex items-center gap-2">
             <Trash class="mb-0.5 text-destructive" /> Odstranit
           </div>
@@ -54,4 +56,13 @@ const deleteSchool = () => {
     </DropdownMenuContent>
   </DropdownMenu>
   <EditTaskDialog v-model:is-open="isOpen" :task />
+  <ConfirmDialog
+    v-model:open="isDeleteDialogOpen"
+    title="Opravdu chcete odstranit úkol?"
+    description="Tato akce je nevratná. Úkol bude trvale odstraněn."
+    cancel-text="Zrušit"
+    confirm-text="Odstranit"
+    variant="destructive"
+    @confirm="deleteTask"
+  />
 </template>

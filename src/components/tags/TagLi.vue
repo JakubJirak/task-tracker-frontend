@@ -4,8 +4,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuGroup,
 } from '@/components/ui/dropdown-menu'
@@ -14,6 +12,7 @@ import EditTagDialog from './EditTagDialog.vue'
 import { ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsDestroyMutation, tagsIndexQueryKey } from '@/client/@tanstack/vue-query.gen'
+import ConfirmDialog from '../ui/ConfirmDialog.vue'
 
 const { tag } = defineProps<{
   tag: TagResource
@@ -21,6 +20,7 @@ const { tag } = defineProps<{
 
 const isOpen = ref(false)
 const queryClient = useQueryClient()
+const isDeleteDialogOpen = ref(false)
 
 const deleteMut = useMutation({
   ...tagsDestroyMutation(),
@@ -47,13 +47,11 @@ const deleteTag = () => {
       </div></DropdownMenuTrigger
     >
     <DropdownMenuContent class="w-56" align="start">
-      <DropdownMenuLabel>{{ tag.name }}</DropdownMenuLabel>
-      <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem @click="isOpen = true">
           <div class="flex items-center gap-2"><Edit /> Upravit</div>
         </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive" class="" @click="deleteTag">
+        <DropdownMenuItem variant="destructive" class="" @click="isDeleteDialogOpen = true">
           <div class="flex items-center gap-2">
             <Trash class="mb-0.5 text-destructive" /> Odstranit
           </div>
@@ -62,4 +60,13 @@ const deleteTag = () => {
     </DropdownMenuContent>
   </DropdownMenu>
   <EditTagDialog v-model:is-open="isOpen" :tag="tag" />
+  <ConfirmDialog
+    v-model:open="isDeleteDialogOpen"
+    title="Opravdu chcete odstranit tag?"
+    description="Tato akce je nevratná. Tag bude trvale odstraněn."
+    cancel-text="Zrušit"
+    confirm-text="Odstranit"
+    variant="destructive"
+    @confirm="deleteTag"
+  />
 </template>
