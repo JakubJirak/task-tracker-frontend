@@ -23,8 +23,8 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <!-- Grouped display -->
   <div v-if="props.groups">
-    <div v-for="(group, index) in groups" :key="index" class="mb-8 last:mb-0">
-      <div v-if="group.schools && group.schools.length > 0">
+    <template v-for="(group, index) in groups" :key="index">
+      <div v-if="group.schools && group.schools.length > 0" class="mb-8 last:mb-0">
         <div class="flex gap-2 items-center mb-4">
           <component v-if="group.icon" :is="group.icon" class="size-5" />
           <h3 class="text-lg font-semibold">
@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<Props>(), {
           <SchoolLi v-for="school in group.schools" :key="school.id" :school />
         </div>
       </div>
-    </div>
+    </template>
   </div>
 
   <!-- Flat display -->
