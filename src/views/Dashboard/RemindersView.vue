@@ -65,9 +65,9 @@ const thisWeekReminders = computed(() => {
           <Bell class="size-6.5" />
           <h3 class="text-[26px] font-semibold">Události</h3>
         </div>
-        <p class="text-muted-foreground text-[15px]">
+        <!-- <p class="text-muted-foreground text-[15px]">
           Filtrujte události podle tagů, pomocí ... událost upravte nebo odstraňte.
-        </p>
+        </p> -->
       </div>
 
       <AddReminderDialog />

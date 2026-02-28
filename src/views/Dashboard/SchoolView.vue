@@ -66,9 +66,9 @@ const thisWeekSchools = computed(() => {
           <GraduationCap class="size-8" />
           <h3 class="text-[26px] font-semibold">Škola</h3>
         </div>
-        <p class="text-muted-foreground text-[15px]">
+        <!-- <p class="text-muted-foreground text-[15px]">
           Filtrujte události podle tagů, pomocí ... událost upravte nebo odstraňte.
-        </p>
+        </p> -->
       </div>
 
       <AddSchoolDialog />

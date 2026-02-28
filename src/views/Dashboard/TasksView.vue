@@ -38,9 +38,9 @@ const allTasks = computed(() => {
           <ListCheck class="size-6.5" />
           <h2 class="text-[26px] font-semibold">Úkoly</h2>
         </div>
-        <p class="text-muted-foreground text-[15px]">
+        <!-- <p class="text-muted-foreground text-[15px]">
           Klikněte na tag pro možnosti úpravy nebo smazání.
-        </p>
+        </p> -->
       </div>
 
       <AddTaskDialog />

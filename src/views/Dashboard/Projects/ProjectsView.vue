@@ -25,9 +25,7 @@ const projects = projectsData as unknown as {
           <Folder class="size-6.5" />
           <h3 class="text-[26px] font-semibold">Projekty</h3>
         </div>
-        <p class="text-muted-foreground text-[15px]">
-          Klikněte na tag pro možnosti úpravy nebo smazání.
-        </p>
+        <!-- <p class="text-muted-foreground text-[15px]">Pomocí ... projekt upravte nebo odstraňte.</p> -->
       </div>
 
       <AddProjectDialog />
