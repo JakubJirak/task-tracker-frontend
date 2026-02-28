@@ -31,7 +31,6 @@ const reminders = remindersData as unknown as {
 const allReminderGroups = computed(() => {
   if (!remindersData || !remindersData.value) return []
   const data = remindersData.value as {
-    before: Array<EventResource>
     today: Array<EventResource>
     thisWeek: Array<EventResource>
     nextWeek: Array<EventResource>

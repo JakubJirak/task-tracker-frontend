@@ -23,7 +23,13 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
   <!-- Grouped display -->
   <div v-if="props.groups">
-    <template v-for="(group, index) in groups" :key="index">
+    <div
+      v-if="groups!.every((g) => !g.reminders || g.reminders.length === 0)"
+      class="py-8 text-center text-muted-foreground"
+    >
+      {{ emptyMessage }}
+    </div>
+    <template v-else v-for="(group, index) in groups" :key="index">
       <div v-if="group.reminders && group.reminders.length > 0" class="mb-8 last:mb-0">
         <div class="flex gap-2 items-center mb-4">
           <component v-if="group.icon" :is="group.icon" class="size-5" />
