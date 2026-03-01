@@ -9,6 +9,8 @@ import { useRouter } from 'vue-router'
 import z from 'zod'
 import Spinner from '../ui/spinner/Spinner.vue'
 
+const url = import.meta.env.VITE_PUBLIC_API_URL
+
 const nameSchema = z
   .string()
   .min(1, 'Jmeno je povinné')
@@ -47,8 +49,8 @@ const form = useForm({
     onSubmit: formSchema,
   },
   onSubmit: async (values) => {
-    await axiosClient.get('http://localhost:8000/sanctum/csrf-cookie')
-    await axiosClient.post('http://localhost:8000/api/register', {
+    await axiosClient.get(`${url}/sanctum/csrf-cookie`)
+    await axiosClient.post(`${url}/api/register`, {
       name: values.value.name,
       email: values.value.email,
       password: values.value.password,

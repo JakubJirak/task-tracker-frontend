@@ -15,6 +15,7 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
 }>()
 
+const url = import.meta.env.VITE_PUBLIC_API_URL
 const router = useRouter()
 
 // Individual field schemas
@@ -41,8 +42,8 @@ const form = useForm({
     onSubmit: formSchema,
   },
   onSubmit: async (values) => {
-    await axiosClient.get('http://localhost:8000/sanctum/csrf-cookie')
-    await axiosClient.post('http://localhost:8000/api/login', {
+    await axiosClient.get(`${url}/sanctum/csrf-cookie`)
+    await axiosClient.post(`${url}/api/login`, {
       email: values.value.email,
       password: values.value.password,
     })
