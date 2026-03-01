@@ -23,7 +23,6 @@ import {
 } from '@/components/ui/select'
 import { ref } from 'vue'
 import ColorPicker from './ColorPicker.vue'
-import type { ModelValue } from 'node_modules/@vuelor/picker/dist/components/ColorPickerRoot.vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { tagsIndexQueryKey, tagsStoreMutation } from '@/client/@tanstack/vue-query.gen'
 import { Plus, Tag } from 'lucide-vue-next'
@@ -116,7 +115,7 @@ const form = useForm({
                 <FieldLabel :for="field.name"> Barva </FieldLabel>
                 <ColorPicker
                   :model-value="field.state.value"
-                  @update:model-value="(val: ModelValue) => field.handleChange(val as string)"
+                  @update:model-value="(val) => field.handleChange(val?.toString() ?? '')"
                   @blur="field.handleBlur"
                 />
                 <div

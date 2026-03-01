@@ -35,7 +35,7 @@ const isOpen = ref(false)
 
 const deleteSchool = () => {
   deleteTaskMut.mutate({
-    path: { project: task.project_id, task: task.id as unknown as string },
+    path: { project: task.project_id, task: task.id },
   })
 }
 </script>
