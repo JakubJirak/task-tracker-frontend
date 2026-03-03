@@ -15,6 +15,7 @@ axiosClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       router.push({ name: 'register' })
     }
+    return Promise.reject(error)
   },
 )
 
