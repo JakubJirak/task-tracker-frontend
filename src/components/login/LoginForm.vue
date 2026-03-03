@@ -15,7 +15,7 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
 }>()
 
-const url = import.meta.env.VITE_PUBLIC_API_URL
+const url = import.meta.env.VITE_PUBLIC_SERVER_URL
 const router = useRouter()
 
 // Individual field schemas

@@ -9,7 +9,7 @@ import { useRouter } from 'vue-router'
 import z from 'zod'
 import Spinner from '../ui/spinner/Spinner.vue'
 
-const url = import.meta.env.VITE_PUBLIC_API_URL
+const url = import.meta.env.VITE_PUBLIC_SERVER_URL
 
 const nameSchema = z
   .string()
@@ -20,9 +20,9 @@ const emailSchema = z
   .max(255, 'Email musí být maximálně 255 znaků dlouhý')
 const passwordSchema = z
   .string()
-  .min(8, 'Heslo musí být alespoň 8 znaků dlouhé')
+  .min(0, 'Heslo musí být alespoň 4 znaků dlouhé')
   .max(128, 'Heslo musí být maximálně 128 znaků dlouhé')
-const confirmPasswordSchema = z.string().min(1, 'Potvrzení hesla je povinné')
+const confirmPasswordSchema = z.string().min(0, 'Potvrzení hesla je povinné')
 
 const router = useRouter()
 
