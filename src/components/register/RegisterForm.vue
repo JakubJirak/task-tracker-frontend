@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import axiosClient from '@/axios'
+import axios from 'axios'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useForm } from '@tanstack/vue-form'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import z from 'zod'
 import Spinner from '../ui/spinner/Spinner.vue'
@@ -25,6 +27,7 @@ const passwordSchema = z
 const confirmPasswordSchema = z.string().min(1, 'Potvrzení hesla je povinné')
 
 const router = useRouter()
+const serverErrors = ref<Record<string, string[]>>({})
 
 const formSchema = z
   .object({
@@ -49,15 +52,22 @@ const form = useForm({
     onSubmit: formSchema,
   },
   onSubmit: async (values) => {
-    await axiosClient.get(`${url}/sanctum/csrf-cookie`)
-    await axiosClient.post(`${url}/api/register`, {
-      name: values.value.name,
-      email: values.value.email,
-      password: values.value.password,
-      password_confirmation: values.value.confirmPassword,
-    })
-    router.push({ name: 'login' })
-    form.reset()
+    serverErrors.value = {}
+    try {
+      await axiosClient.get(`${url}/sanctum/csrf-cookie`)
+      await axiosClient.post(`${url}/api/register`, {
+        name: values.value.name,
+        email: values.value.email,
+        password: values.value.password,
+        password_confirmation: values.value.confirmPassword,
+      })
+      router.push({ name: 'login' })
+      form.reset()
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.data?.errors) {
+        serverErrors.value = error.response.data.errors as Record<string, string[]>
+      }
+    }
   },
 })
 
@@ -93,6 +103,7 @@ function handleForm() {
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
                 />
+                <FieldError v-if="serverErrors['name']?.length" :errors="serverErrors['name']" />
               </Field>
             </template>
           </form.Field>
@@ -116,6 +127,7 @@ function handleForm() {
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
                 />
+                <FieldError v-if="serverErrors['email']?.length" :errors="serverErrors['email']" />
               </Field>
             </template>
           </form.Field>
@@ -138,6 +150,10 @@ function handleForm() {
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
+                />
+                <FieldError
+                  v-if="serverErrors['password']?.length"
+                  :errors="serverErrors['password']"
                 />
               </Field>
             </template>
@@ -166,6 +182,10 @@ function handleForm() {
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
+                />
+                <FieldError
+                  v-if="serverErrors['password_confirmation']?.length"
+                  :errors="serverErrors['password_confirmation']"
                 />
               </Field>
             </template>

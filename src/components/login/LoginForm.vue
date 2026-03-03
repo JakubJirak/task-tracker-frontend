@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
+import { ref } from 'vue'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -7,6 +8,7 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/c
 import { Input } from '@/components/ui/input'
 import z from 'zod'
 import { useForm } from '@tanstack/vue-form'
+import axios from 'axios'
 import axiosClient from '@/axios'
 import { useRouter } from 'vue-router'
 import Spinner from '../ui/spinner/Spinner.vue'
@@ -17,6 +19,7 @@ const props = defineProps<{
 
 const url = import.meta.env.VITE_PUBLIC_SERVER_URL
 const router = useRouter()
+const serverErrors = ref<Record<string, string[]>>({})
 
 // Individual field schemas
 const emailSchema = z
@@ -42,13 +45,20 @@ const form = useForm({
     onSubmit: formSchema,
   },
   onSubmit: async (values) => {
-    await axiosClient.get(`${url}/sanctum/csrf-cookie`)
-    await axiosClient.post(`${url}/api/login`, {
-      email: values.value.email,
-      password: values.value.password,
-    })
-    router.push({ name: 'dashboard' })
-    form.reset()
+    serverErrors.value = {}
+    try {
+      await axiosClient.get(`${url}/sanctum/csrf-cookie`)
+      await axiosClient.post(`${url}/api/login`, {
+        email: values.value.email,
+        password: values.value.password,
+      })
+      router.push({ name: 'dashboard' })
+      form.reset()
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error) && error.response?.data?.errors) {
+        serverErrors.value = error.response.data.errors as Record<string, string[]>
+      }
+    }
   },
 })
 
@@ -87,6 +97,10 @@ function handleForm() {
                     v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                     :errors="field.state.meta.errors"
                   />
+                  <FieldError
+                    v-if="serverErrors['email']?.length"
+                    :errors="serverErrors['email']"
+                  />
                 </Field>
               </template>
             </form.Field>
@@ -111,6 +125,10 @@ function handleForm() {
                   <FieldError
                     v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                     :errors="field.state.meta.errors"
+                  />
+                  <FieldError
+                    v-if="serverErrors['password']?.length"
+                    :errors="serverErrors['password']"
                   />
                 </Field>
               </template>
