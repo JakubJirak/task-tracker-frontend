@@ -21,6 +21,8 @@ import type {
   GetUserData,
   GetUserErrors,
   GetUserResponses,
+  HealthData,
+  HealthResponses,
   LoginData,
   LoginErrors,
   LoginResponses,
@@ -148,6 +150,15 @@ export const getUser = <ThrowOnError extends boolean = false>(
   (options?.client ?? client).get<GetUserResponses, GetUserErrors, ThrowOnError>({
     responseType: 'json',
     url: '/user',
+    ...options,
+  })
+
+export const health = <ThrowOnError extends boolean = false>(
+  options?: Options<HealthData, ThrowOnError>,
+) =>
+  (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/health',
     ...options,
   })
 
