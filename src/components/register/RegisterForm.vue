@@ -20,9 +20,9 @@ const emailSchema = z
   .max(255, 'Email musí být maximálně 255 znaků dlouhý')
 const passwordSchema = z
   .string()
-  .min(0, 'Heslo musí být alespoň 4 znaků dlouhé')
+  .min(12, 'Heslo musí být alespoň 12 znaků dlouhé')
   .max(128, 'Heslo musí být maximálně 128 znaků dlouhé')
-const confirmPasswordSchema = z.string().min(0, 'Potvrzení hesla je povinné')
+const confirmPasswordSchema = z.string().min(1, 'Potvrzení hesla je povinné')
 
 const router = useRouter()
 
@@ -134,7 +134,7 @@ function handleForm() {
                   @blur="field.handleBlur"
                   @input="field.handleChange($event.target.value)"
                 />
-                <FieldDescription>Musí být alespoň 8 znaků dlouhé.</FieldDescription>
+                <FieldDescription>Musí být alespoň 12 znaků dlouhé.</FieldDescription>
                 <FieldError
                   v-if="!field.state.meta.isValid && field.state.meta.isTouched"
                   :errors="field.state.meta.errors"
