@@ -30,9 +30,11 @@ const { user } = defineProps<{
   }
 }>()
 
+const url = import.meta.env.VITE_PUBLIC_SERVER_URL
+
 const logout = async () => {
-  await axiosClient.get('http://localhost:8000/sanctum/csrf-cookie')
-  await axiosClient.post('http://localhost:8000/api/logout')
+  await axiosClient.get(`${url}/sanctum/csrf-cookie`)
+  await axiosClient.post(`${url}/api/logout`)
   router.push({ name: 'login' })
 }
 
