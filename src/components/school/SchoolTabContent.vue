@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<Props>(), {
             {{ group.title }} <span class="text-sm">({{ group.schools.length }}x)</span>
           </h3>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
           <SchoolLi v-for="school in group.schools" :key="school.id" :school />
         </div>
       </div>
@@ -49,7 +49,7 @@ const props = withDefaults(defineProps<Props>(), {
     <div v-if="!schools || schools.length === 0" class="py-8 text-center text-muted-foreground">
       {{ emptyMessage }}
     </div>
-    <div v-else class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+    <div v-else class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-6">
       <SchoolLi v-for="school in schools" :key="school.id" :school />
     </div>
   </div>

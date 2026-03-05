@@ -75,7 +75,7 @@ const form = useForm({
           <Plus class="size-5 mr-0.5" /> Přidat úkol
         </Button>
       </DialogTrigger>
-      <DialogContent class="sm:max-w-120">
+      <DialogContent class="sm:max-w-120 p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
@@ -83,7 +83,7 @@ const form = useForm({
               <p>Přidat úkol</p>
             </div>
           </DialogTitle>
-          <DialogDescription> Zde můžete přidat nový úkol. </DialogDescription>
+          <DialogDescription class="text-left"> Zde můžete přidat nový úkol. </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="title">
@@ -160,7 +160,7 @@ const form = useForm({
               </Field>
             </template>
           </form.Field>
-          <DialogFooter>
+          <DialogFooter class="">
             <form.Subscribe>
               <template v-slot="{ canSubmit, isSubmitting, isPristine }">
                 <div class="flex flex-row gap-4">
@@ -171,6 +171,7 @@ const form = useForm({
                     type="submit"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
+                    class="ml-auto md:ml-0"
                   >
                     <div v-if="isSubmitting" class="flex items-center gap-2">
                       <Spinner />

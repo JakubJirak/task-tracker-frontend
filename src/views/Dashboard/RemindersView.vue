@@ -58,12 +58,12 @@ const thisWeekReminders = computed(() => {
 </script>
 
 <template>
-  <div class="px-8 py-2">
-    <div class="flex">
+  <div class="px-2 md:px-8 py-2">
+    <div class="flex items-center px-2 md:px-0">
       <div class="flex-1">
-        <div class="flex gap-3 items-center mb-2">
-          <Bell class="size-6.5" />
-          <h3 class="text-[26px] font-semibold">Události</h3>
+        <div class="flex gap-2 md:gap-3 items-center">
+          <Bell class="size-5.5 mb-0.5 md:size-6.5" />
+          <h3 class="text-lg md:text-[26px] font-semibold">Události</h3>
         </div>
         <!-- <p class="text-muted-foreground text-[15px]">
           Filtrujte události podle tagů, pomocí ... událost upravte nebo odstraňte.
@@ -73,71 +73,74 @@ const thisWeekReminders = computed(() => {
       <AddReminderDialog />
     </div>
 
-    <Tabs v-if="!isLoading" default-value="all" class="w-full pb-8">
-      <TabsList class="flex mt-8 h-auto bg-transparent p-0 border-b border-border rounded-none">
+    <Tabs v-if="!isLoading" default-value="all" class="w-full -mt-2 md:mt-0 pb-8">
+      <TabsList
+        class="max-md:w-full flex mt-8 h-auto bg-transparent p-0 pb-px border-b border-border rounded-none"
+      >
         <TabsTrigger
           value="all"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+          class="max-md:w-1/5 justify-center flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary text-sm md:text-base px-1 md:px-4"
         >
-          <CalendarRange class="size-4" />
+          <CalendarRange class="hidden sm:block size-4" />
           <span>Všechny</span>
         </TabsTrigger>
         <TabsTrigger
           value="this-week"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+          class="max-md:w-1/5 justify-center flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary text-sm md:text-base px-1 md:px-4"
         >
-          <CalendarArrowDown class="size-4" />
-          <span>Tento týden</span>
+          <CalendarArrowDown class="hidden sm:block size-4" />
+          <span class="sm:hidden">Tento týd.</span>
+          <span class="hidden sm:block">Tento týden</span>
         </TabsTrigger>
         <TabsTrigger
           value="next-week"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+          class="max-md:w-1/5 justify-center flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary text-sm md:text-base px-1 md:px-4"
         >
-          <CalendarArrowUp class="size-4" />
-          <span>Příští týden</span>
+          <CalendarArrowUp class="hidden sm:block size-4" />
+          <span class="sm:hidden">Příští týd.</span>
         </TabsTrigger>
         <TabsTrigger
           value="later"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-px data-[state=active]:text-primary"
+          class="max-md:w-1/5 justify-center flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary text-sm md:text-base px-1 md:px-4"
         >
-          <CalendarClock class="size-4" />
+          <CalendarClock class="hidden sm:block size-4" />
           <span>Pozdější</span>
         </TabsTrigger>
         <TabsTrigger
           value="before"
-          class="flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary"
+          class="max-md:w-1/5 justify-center flex gap-2 items-center rounded-none border-b-2 border-transparent data-[state=active]:border-primary bg-transparent data-[state=active]:bg-transparent data-[state=active]:shadow-none pb-2.5 -mb-0.5 data-[state=active]:text-primary text-sm md:text-base px-1 md:px-4"
         >
-          <CalendarCheck2 class="size-4" />
+          <CalendarCheck2 class="hidden sm:block size-4" />
           <span>Předešlé</span>
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="all" class="mt-6">
+      <TabsContent value="all" class="mt-1 md:mt-6">
         <RemindersTabContent :groups="allReminderGroups" empty-message="Žádné události." />
       </TabsContent>
 
-      <TabsContent value="this-week" class="mt-6">
+      <TabsContent value="this-week" class="mt-1 md:mt-6">
         <RemindersTabContent
           :reminders="thisWeekReminders"
           empty-message="Žádné události tento týden."
         />
       </TabsContent>
 
-      <TabsContent value="next-week" class="mt-6">
+      <TabsContent value="next-week" class="mt-1 md:mt-6">
         <RemindersTabContent
           :reminders="reminders?.nextWeek || []"
           empty-message="Žádné události příští týden."
         />
       </TabsContent>
 
-      <TabsContent value="later" class="mt-6">
+      <TabsContent value="later" class="mt-1 md:mt-6">
         <RemindersTabContent
           :reminders="reminders?.later || []"
           empty-message="Žádné pozdější události."
         />
       </TabsContent>
 
-      <TabsContent value="before" class="mt-6">
+      <TabsContent value="before" class="mt-1 md:mt-6">
         <RemindersTabContent
           :reminders="reminders?.before || []"
           empty-message="Žádné předešlé události."
