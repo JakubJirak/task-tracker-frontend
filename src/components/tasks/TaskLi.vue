@@ -53,7 +53,7 @@ const handleCheckboxChange = (value: boolean) => {
 
 <template>
   <Card
-    class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-4 md:pb-5"
+    class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5"
     :class="{
       'opacity-60': task.is_completed,
     }"

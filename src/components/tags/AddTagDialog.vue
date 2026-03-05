@@ -72,11 +72,11 @@ const form = useForm({
   <Dialog v-model:open="isOpen">
     <form @submit.prevent="form.handleSubmit">
       <DialogTrigger as-child>
-        <Button size="xl" class="flex items-center">
+        <Button size="lg" class="flex items-center">
           <Plus class="size-5 mr-0.5" /> Přidat tag
         </Button>
       </DialogTrigger>
-      <DialogContent class="sm:max-w-120">
+      <DialogContent class="sm:max-w-120 p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
@@ -84,7 +84,7 @@ const form = useForm({
               <p>Přidat tag</p>
             </div>
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription class="text-left">
             Zde si můžete přidat tagy pro různé události a projekty.
           </DialogDescription>
         </DialogHeader>

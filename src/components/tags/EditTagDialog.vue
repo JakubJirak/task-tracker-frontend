@@ -68,16 +68,18 @@ const form = useForm({
 
 <template>
   <Dialog :open="isOpen" @update:open="emit('update:isOpen', $event)">
-    <DialogContent class="sm:max-w-120">
+    <DialogContent class="sm:max-w-120 p-4 sm:p-6">
       <form @submit.prevent="form.handleSubmit">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
               <Tag class="size-4.5" />
-              <p>Uprait tag</p>
+              <p>Upravit tag</p>
             </div>
           </DialogTitle>
-          <DialogDescription class="mb-4"> Zde můžete upravit existující tag. </DialogDescription>
+          <DialogDescription class="text-left">
+            Zde můžete upravit existující tag.
+          </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="name">

@@ -17,7 +17,7 @@ const df = new DateFormatter('cs-CZ', {
 </script>
 
 <template>
-  <Card class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-4 md:pb-5">
+  <Card class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5">
     <CardContent class="flex flex-col gap-3 px-4 md:px-5">
       <div class="flex gap-3 items-center flex-wrap">
         <CardTitle class="flex-1 min-w-0">
