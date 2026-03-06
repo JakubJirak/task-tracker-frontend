@@ -72,7 +72,7 @@ const form = useForm({
 <template>
   <Dialog :open="isOpen" @update:open="emit('update:isOpen', $event)">
     <form @submit.prevent="form.handleSubmit">
-      <DialogContent class="sm:max-w-120">
+      <DialogContent class="sm:max-w-120 p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
@@ -80,7 +80,9 @@ const form = useForm({
               <p>Upravit projekt</p>
             </div>
           </DialogTitle>
-          <DialogDescription> Zde můžete upravid existující projekt. </DialogDescription>
+          <DialogDescription class="text-left">
+            Zde můžete upravid existující projekt.
+          </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="title">
@@ -151,6 +153,7 @@ const form = useForm({
                     type="submit"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
+                    class="ml-auto md:ml-0"
                   >
                     <div v-if="isSubmitting" class="flex items-center gap-2">
                       <Spinner />

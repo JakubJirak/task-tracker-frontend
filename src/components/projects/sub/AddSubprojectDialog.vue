@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input'
 import { useForm } from '@tanstack/vue-form'
 import { Textarea } from '@/components/ui/textarea'
 import { z } from 'zod'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { Layers, Plus } from 'lucide-vue-next'
 import { projectsShowQueryKey, projectsStoreMutation } from '@/client/@tanstack/vue-query.gen'
@@ -28,6 +28,9 @@ const addProjectSchema = z.object({
   description: z.string().min(1, 'Popis je povinný').max(255, 'Popis může mít maximálně 256 znaků'),
   tagId: z.number().nullable(),
 })
+
+const props = withDefaults(defineProps<{ open?: boolean }>(), { open: undefined })
+const emit = defineEmits<{ 'update:open': [boolean] }>()
 
 const queryClient = useQueryClient()
 const route = useRoute()
@@ -42,7 +45,14 @@ const addProjectMut = useMutation({
   },
 })
 
-const isOpen = ref(false)
+const internalOpen = ref(false)
+const isOpen = computed({
+  get: () => (props.open !== undefined ? props.open : internalOpen.value),
+  set: (val: boolean) => {
+    if (props.open !== undefined) emit('update:open', val)
+    else internalOpen.value = val
+  },
+})
 
 const form = useForm({
   defaultValues: {
@@ -71,12 +81,14 @@ const form = useForm({
 <template>
   <Dialog v-model:open="isOpen">
     <form @submit.prevent="form.handleSubmit">
-      <DialogTrigger as-child>
-        <Button size="lg" class="flex items-center">
-          <Plus class="size-5 mr-0.5" /> Přidat podprojekt
-        </Button>
+      <DialogTrigger v-if="props.open === undefined" as-child>
+        <slot name="trigger">
+          <Button size="lg" class="flex items-center">
+            <Plus class="size-5 mr-0.5" /> Přidat podprojekt
+          </Button>
+        </slot>
       </DialogTrigger>
-      <DialogContent class="sm:max-w-120">
+      <DialogContent class="sm:max-w-120 p-4 sm:p-6">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
@@ -84,7 +96,9 @@ const form = useForm({
               <p>Přidat podprojekt</p>
             </div>
           </DialogTitle>
-          <DialogDescription> Zde můžete přidat nový podprojekt. </DialogDescription>
+          <DialogDescription class="text-left">
+            Zde můžete přidat nový podprojekt.
+          </DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <form.Field name="title">
@@ -155,6 +169,7 @@ const form = useForm({
                     type="submit"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
+                    class="ml-auto md:ml-0"
                   >
                     <div v-if="isSubmitting" class="flex items-center gap-2">
                       <Spinner />

@@ -55,12 +55,12 @@ const handleCheckboxChange = (value: boolean) => {
 
 <template>
   <Card
-    class="mb-0 transition-all duration-300 pt-4 pb-5"
+    class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5"
     :class="{
       'opacity-60': task.is_completed,
     }"
   >
-    <CardContent class="flex flex-col gap-3 px-5">
+    <CardContent class="flex flex-col gap-3 px-3 md:px-5">
       <div class="flex gap-3 items-center flex-wrap">
         <Checkbox :checked="task.is_completed" @update:checked="handleCheckboxChange" />
         <CardTitle

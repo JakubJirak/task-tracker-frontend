@@ -14,12 +14,12 @@ const { project } = defineProps<{
 <template>
   <RouterLink :to="{ name: 'each-project', params: { id: project.id } }">
     <Card
-      class="mb-0 transition-all duration-300 pt-4 pb-5"
+      class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5"
       :class="{
         'opacity-60': project.is_completed,
       }"
     >
-      <CardContent class="flex flex-col gap-3 px-5">
+      <CardContent class="flex flex-col gap-3 px-3 md:px-5">
         <div class="flex gap-3 items-center flex-wrap">
           <CardTitle
             class="flex-1 min-w-0 transition-all duration-300"
@@ -31,7 +31,7 @@ const { project } = defineProps<{
           </CardTitle>
           <div
             v-if="project.tag"
-            class="rounded-full px-2.5 py-1 text-[13px] font-medium border"
+            class="rounded-full px-2.5 py-1 text-[11px] md:text-[13px] font-medium border"
             :style="{
               borderColor: project.tag.color,
             }"
