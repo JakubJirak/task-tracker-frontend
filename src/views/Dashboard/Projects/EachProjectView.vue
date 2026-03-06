@@ -48,6 +48,17 @@ if (projectBreadcrumbs) {
 const df = new DateFormatter('cs-CZ', {
   dateStyle: 'long',
 })
+
+const formatDate = (value: string | number | null | undefined) => {
+  if (value === null || value === undefined) return ''
+
+  const numericValue = typeof value === 'number' ? value : Number(value)
+  const date = Number.isFinite(numericValue)
+    ? new Date(numericValue < 1_000_000_000_000 ? numericValue * 1000 : numericValue)
+    : new Date(value)
+
+  return Number.isNaN(date.getTime()) ? '' : df.format(date)
+}
 </script>
 
 <template>
@@ -126,12 +137,12 @@ const df = new DateFormatter('cs-CZ', {
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
                     <CalendarPlus class="size-4 text-muted-foreground" />
-                    <p>Vytvořeno: {{ df.format(new Date(project.data.created_at as string)) }}</p>
+                    <p>Vytvořeno: {{ formatDate(project.data.created_at) }}</p>
                   </div>
 
                   <div v-if="project.data.completed_at" class="flex items-center gap-2">
                     <CalendarCheck class="size-4 text-muted-foreground" />
-                    <p>Splněno: {{ df.format(new Date(project.data.completed_at)) }}</p>
+                    <p>Splněno: {{ formatDate(project.data.completed_at) }}</p>
                   </div>
                 </div>
               </div>

@@ -99,6 +99,7 @@ const thisWeekSchools = computed(() => {
         >
           <CalendarArrowUp class="hidden sm:block size-4" />
           <span class="sm:hidden">Příští týd.</span>
+          <span class="hidden sm:block">Příští týden</span>
         </TabsTrigger>
         <TabsTrigger
           value="later"
