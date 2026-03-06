@@ -18,7 +18,7 @@ const projects = projectsData as unknown as {
 </script>
 
 <template>
-  <div class="px-2 md:px-8 py-2">
+  <div class="px-2 md:px-8 pb-2">
     <div class="flex items-center px-2 md:px-0">
       <div class="flex-1">
         <div class="flex gap-2 md:gap-3 items-center">
@@ -31,7 +31,7 @@ const projects = projectsData as unknown as {
       <AddProjectDialog />
     </div>
 
-    <Tabs v-if="!isLoading" default-value="uncompleted" class="w-full -mt-3 md:mt-0 pb-8">
+    <Tabs v-if="!isLoading" default-value="uncompleted" class="w-full -mt-4 md:mt-0 pb-8">
       <TabsList
         class="flex mt-8 h-auto bg-transparent p-0 pb-px border-b border-border rounded-none"
       >

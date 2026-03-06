@@ -15,7 +15,7 @@ const df = new DateFormatter('cs-CZ', {
 </script>
 
 <template>
-  <div class="px-2 md:px-8 py-2">
+  <div class="px-2 md:px-8 pb-2">
     <div class="flex gap-2 px-2 md:px-0 md:gap-3 items-center">
       <User class="size-5.5 mb-0.5 md:size-7.5" />
       <h3 class="text-lg md:text-[26px] font-semibold">Profil</h3>

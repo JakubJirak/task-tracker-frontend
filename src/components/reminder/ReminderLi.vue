@@ -20,7 +20,7 @@ const df = new DateFormatter('cs-CZ', {
   <Card class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5">
     <CardContent class="flex flex-col gap-3 px-4 md:px-5">
       <div class="flex gap-3 items-center flex-wrap">
-        <CardTitle class="flex-1 min-w-0">
+        <CardTitle class="flex-1 min-w-0 mb-1 md:mb-0">
           {{ reminder.title }}
         </CardTitle>
         <div
@@ -39,7 +39,7 @@ const df = new DateFormatter('cs-CZ', {
           {{ df.format(new Date(reminder.due_date)) }}
         </p>
       </div>
-      <div class="flex items-end gap-2">
+      <div class="flex items-end gap-2 -mt-1 md:mt-0">
         <p class="flex-1">{{ reminder.description }}</p>
         <ReminderLiDropdown :reminder />
       </div>

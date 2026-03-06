@@ -164,6 +164,7 @@ watch(
                     type="submit"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
+                    class="ml-auto md:ml-0"
                   >
                     <div v-if="isSubmitting" class="flex items-center gap-2">
                       <Spinner />

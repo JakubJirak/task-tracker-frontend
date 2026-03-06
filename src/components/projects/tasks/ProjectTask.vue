@@ -64,7 +64,7 @@ const handleCheckboxChange = (value: boolean) => {
       <div class="flex gap-3 items-center flex-wrap">
         <Checkbox :checked="task.is_completed" @update:checked="handleCheckboxChange" />
         <CardTitle
-          class="flex-1 min-w-0 transition-all duration-300"
+          class="flex-1 min-w-0 transition-all duration-300 mb-1 md:mb-0"
           :class="{
             'text-muted-foreground line-through': task.is_completed,
           }"
@@ -72,7 +72,7 @@ const handleCheckboxChange = (value: boolean) => {
           {{ task.title }}
         </CardTitle>
       </div>
-      <div class="flex items-end gap-2 mt-1">
+      <div class="flex items-end gap-2 -mt-1 md:mt-0">
         <p
           class="flex-1 transition-all duration-300 text-muted-foreground"
           :class="{

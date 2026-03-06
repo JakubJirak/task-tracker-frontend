@@ -4,7 +4,7 @@ import { ChartColumn } from 'lucide-vue-next'
 </script>
 
 <template>
-  <div class="px-8 py-2">
+  <div class="px-8 pb-2">
     <div class="flex gap-3 items-center mb-2">
       <ChartColumn class="size-8" />
       <h3 class="text-[26px] font-semibold">Statistiky</h3>

@@ -20,7 +20,7 @@ const df = new DateFormatter('cs-CZ', {
   <Card class="mb-0 transition-all duration-300 pt-3 md:pt-4 pb-3 md:pb-5">
     <CardContent class="flex flex-col gap-3 px-4 md:px-5">
       <div class="flex gap-3 items-center flex-wrap">
-        <CardTitle class="flex-1 min-w-0">
+        <CardTitle class="flex-1 min-w-0 mb-1 md:mb-0">
           {{ school.title }}
         </CardTitle>
         <div
@@ -33,13 +33,13 @@ const df = new DateFormatter('cs-CZ', {
           {{ school.tag.name }}
         </div>
       </div>
-      <div class="flex items-center gap-2 -mt-2 mb-1">
+      <div class="flex items-center gap-2 -mt-2">
         <Calendar class="size-4 md:size-4.5 mb-0.5 md:mb-0 text-muted-foreground" />
         <p class="text-[14px] md:text-[15px] text-muted-foreground transition-all duration-300">
           {{ df.format(new Date(school.due_date)) }}
         </p>
       </div>
-      <div class="flex items-end gap-2">
+      <div class="flex items-end gap-2 -mt-1 md:mt-0">
         <p class="flex-1">{{ school.description }}</p>
         <SchoolLiDropdown :school />
       </div>

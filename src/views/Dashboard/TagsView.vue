@@ -24,7 +24,7 @@ const hasCategorizedTags = (
 </script>
 
 <template>
-  <div class="px-3 md:px-8 py-2">
+  <div class="px-2 md:px-8 pb-2">
     <div class="flex items-center px-1 md:px-0">
       <div class="flex-1">
         <div class="flex gap-2 md:gap-3 items-center">
