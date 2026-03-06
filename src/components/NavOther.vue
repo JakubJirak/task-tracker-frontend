@@ -7,6 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/components/ui/sidebar'
 import { RouterLink, useRoute } from 'vue-router'
 
@@ -19,6 +20,7 @@ defineProps<{
 }>()
 
 const route = useRoute()
+const { setOpenMobile } = useSidebar()
 </script>
 
 <template>
@@ -26,7 +28,11 @@ const route = useRoute()
     <SidebarGroupLabel>Ostatní</SidebarGroupLabel>
     <SidebarMenu>
       <SidebarMenuItem v-for="item in projects" :key="item.name">
-        <SidebarMenuButton as-child :is-active="route.path === item.url">
+        <SidebarMenuButton
+          as-child
+          :is-active="route.path === item.url"
+          @click="setOpenMobile(false)"
+        >
           <RouterLink :to="item.url">
             <component :is="item.icon" />
             <span>{{ item.name }}</span>
