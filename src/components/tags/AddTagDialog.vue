@@ -76,7 +76,7 @@ const form = useForm({
           <Plus class="size-5 mr-0.5" /> Přidat tag
         </Button>
       </DialogTrigger>
-      <DialogContent class="sm:max-w-120 p-4 sm:p-6">
+      <DialogContent class="sm:max-w-120 p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             <div class="flex items-center gap-2">
@@ -84,7 +84,7 @@ const form = useForm({
               <p>Přidat tag</p>
             </div>
           </DialogTitle>
-          <DialogDescription class="text-left">
+          <DialogDescription class="text-left hidden md:block">
             Zde si můžete přidat tagy pro různé události a projekty.
           </DialogDescription>
         </DialogHeader>
@@ -164,6 +164,7 @@ const form = useForm({
                   </DialogClose>
                   <Button
                     type="submit"
+                    class="ml-auto md:ml-0"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >

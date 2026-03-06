@@ -68,16 +68,16 @@ const form = useForm({
 
 <template>
   <Dialog :open="isOpen" @update:open="emit('update:isOpen', $event)">
-    <DialogContent class="sm:max-w-120 p-4 sm:p-6">
+    <DialogContent class="sm:max-w-120 p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
       <form @submit.prevent="form.handleSubmit">
         <DialogHeader>
           <DialogTitle>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 mb-3 md:mb-0">
               <Tag class="size-4.5" />
               <p>Upravit tag</p>
             </div>
           </DialogTitle>
-          <DialogDescription class="text-left">
+          <DialogDescription class="text-left hidden md:block">
             Zde můžete upravit existující tag.
           </DialogDescription>
         </DialogHeader>
@@ -131,6 +131,7 @@ const form = useForm({
                   </DialogClose>
                   <Button
                     type="submit"
+                    class="ml-auto md:ml-0"
                     @click="form.handleSubmit"
                     :disabled="!canSubmit || isPristine"
                   >
