@@ -15,15 +15,15 @@ const df = new DateFormatter('cs-CZ', {
 </script>
 
 <template>
-  <div class="px-8 py-2">
-    <div class="flex gap-3 items-center mb-2">
-      <User class="size-8" />
-      <h3 class="text-[26px] font-semibold">Profil</h3>
+  <div class="px-2 md:px-8 py-2">
+    <div class="flex gap-2 px-2 md:px-0 md:gap-3 items-center">
+      <User class="size-5.5 mb-0.5 md:size-7.5" />
+      <h3 class="text-lg md:text-[26px] font-semibold">Profil</h3>
     </div>
 
-    <Separator class="my-6" />
+    <Separator class="my-3 md:my-6" />
 
-    <div class="mt-10 space-y-4">
+    <div class="mt-6 md:mt-10 space-y-4">
       <div class="flex items-center gap-2">
         <User class="size-5.5 text-muted-foreground" />
         <p class="">Jméno:</p>
