@@ -13,8 +13,8 @@ const { title, tags } = defineProps<{
 <template>
   <div>
     <div class="flex gap-2 items-center mb-3">
-      <component :is="icon" class="size-4.5 md:size-5" />
-      <h2 class="text-base md:text-lg font-medium">{{ title }}</h2>
+      <component :is="icon" class="size-5" />
+      <h2 class="text-lg font-medium">{{ title }}</h2>
     </div>
 
     <div class="flex gap-2 md:gap-4 flex-wrap">
