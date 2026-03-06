@@ -122,12 +122,12 @@ const formatDate = (value: string | number | null | undefined) => {
           </div>
 
           <div v-if="project && !isLoading" class="">
-            <div class="flex gap-4">
-              <div class="w-1/3">
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div class="">
                 <p class="text-muted-foreground">{{ project.data.description }}</p>
               </div>
 
-              <div class="w-1/3 space-y-1">
+              <div class="space-y-1">
                 <div class="flex items-center">
                   <Progress :model-value="project.data.completion_percentage" />
                   <p class="text-sm text-muted-foreground ml-3">

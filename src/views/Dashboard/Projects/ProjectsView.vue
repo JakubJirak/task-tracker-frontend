@@ -18,12 +18,12 @@ const projects = projectsData as unknown as {
 </script>
 
 <template>
-  <div class="px-8 py-2">
-    <div class="flex">
+  <div class="px-2 md:px-8 py-2">
+    <div class="flex items-center px-2 md:px-0">
       <div class="flex-1">
-        <div class="flex gap-3 items-center mb-2">
-          <Folder class="size-6.5" />
-          <h3 class="text-[26px] font-semibold">Projekty</h3>
+        <div class="flex gap-2 md:gap-3 items-center">
+          <Folder class="size-5.5 mb-0.5 md:size-6.5" />
+          <h3 class="text-lg md:text-[26px] font-semibold">Projekty</h3>
         </div>
         <!-- <p class="text-muted-foreground text-[15px]">Pomocí ... projekt upravte nebo odstraňte.</p> -->
       </div>
@@ -31,7 +31,7 @@ const projects = projectsData as unknown as {
       <AddProjectDialog />
     </div>
 
-    <Tabs v-if="!isLoading" default-value="uncompleted" class="w-full pb-8">
+    <Tabs v-if="!isLoading" default-value="uncompleted" class="w-full -mt-3 md:mt-0 pb-8">
       <TabsList
         class="flex mt-8 h-auto bg-transparent p-0 pb-px border-b border-border rounded-none"
       >
@@ -51,14 +51,14 @@ const projects = projectsData as unknown as {
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="uncompleted" class="mt-6">
+      <TabsContent value="uncompleted" class="mt-1 md:mt-6">
         <ProjectsTabContent
           :projects="projects?.uncompleted || []"
           empty-message="Žádné nesplněné projekty."
         />
       </TabsContent>
 
-      <TabsContent value="completed" class="mt-6">
+      <TabsContent value="completed" class="mt-1 md:mt-6">
         <ProjectsTabContent
           :projects="projects?.completed || []"
           empty-message="Žádné splněné projekty."
