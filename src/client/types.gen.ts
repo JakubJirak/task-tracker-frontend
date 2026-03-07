@@ -271,6 +271,53 @@ export type LogoutResponses = {
 
 export type LogoutResponse = LogoutResponses[keyof LogoutResponses]
 
+export type DashboardData = {
+  body?: never
+  path?: never
+  query?: never
+  url: '/v1/dashboard'
+}
+
+export type DashboardErrors = {
+  /**
+   * Unauthenticated
+   */
+  401: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+  /**
+   * An error
+   */
+  403: {
+    /**
+     * Error overview.
+     */
+    message: string
+  }
+}
+
+export type DashboardError = DashboardErrors[keyof DashboardErrors]
+
+export type DashboardResponses = {
+  200: {
+    today: {
+      tasks: Array<TaskResource>
+      reminders: Array<EventResource>
+      school: Array<EventResource>
+    }
+    this_week: {
+      tasks: Array<TaskResource>
+      reminders: Array<EventResource>
+      school: Array<EventResource>
+    }
+  }
+}
+
+export type DashboardResponse = DashboardResponses[keyof DashboardResponses]
+
 export type VerificationSendData = {
   body?: never
   path?: never

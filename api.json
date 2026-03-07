@@ -99,6 +99,96 @@
         }
       }
     },
+    "/v1/dashboard": {
+      "get": {
+        "operationId": "dashboard",
+        "tags": ["Dashboard"],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "today": {
+                      "type": "object",
+                      "properties": {
+                        "tasks": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TaskResource"
+                          }
+                        },
+                        "reminders": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EventResource"
+                          }
+                        },
+                        "school": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EventResource"
+                          }
+                        }
+                      },
+                      "required": ["tasks", "reminders", "school"]
+                    },
+                    "this_week": {
+                      "type": "object",
+                      "properties": {
+                        "tasks": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TaskResource"
+                          }
+                        },
+                        "reminders": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EventResource"
+                          }
+                        },
+                        "school": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EventResource"
+                          }
+                        }
+                      },
+                      "required": ["tasks", "reminders", "school"]
+                    }
+                  },
+                  "required": ["today", "this_week"]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "Error overview.",
+                      "example": ""
+                    }
+                  },
+                  "required": ["message"]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationException"
+          }
+        }
+      }
+    },
     "/email/verification-notification": {
       "post": {
         "operationId": "verification.send",

@@ -5,6 +5,7 @@ import type { AxiosError } from 'axios'
 
 import { client } from '../client.gen'
 import {
+  dashboard,
   eventsDestroy,
   eventsIndex,
   eventsShow,
@@ -49,6 +50,9 @@ import {
   verificationVerify,
 } from '../sdk.gen'
 import type {
+  DashboardData,
+  DashboardError,
+  DashboardResponse,
   EventsDestroyData,
   EventsDestroyError,
   EventsDestroyResponse,
@@ -300,6 +304,28 @@ export const logoutMutation = (
   }
   return mutationOptions
 }
+
+export const dashboardQueryKey = (options?: Options<DashboardData>) =>
+  createQueryKey('dashboard', options)
+
+export const dashboardOptions = (options?: Options<DashboardData>) =>
+  queryOptions<
+    DashboardResponse,
+    AxiosError<DashboardError>,
+    DashboardResponse,
+    ReturnType<typeof dashboardQueryKey>
+  >({
+    queryFn: async ({ queryKey, signal }) => {
+      const { data } = await dashboard({
+        ...options,
+        ...queryKey[0],
+        signal,
+        throwOnError: true,
+      })
+      return data
+    },
+    queryKey: dashboardQueryKey(options),
+  })
 
 /**
  * Send a new email verification notification

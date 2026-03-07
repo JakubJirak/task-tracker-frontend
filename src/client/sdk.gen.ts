@@ -3,6 +3,9 @@
 import type { Client, Options as Options2, TDataShape } from './client'
 import { client } from './client.gen'
 import type {
+  DashboardData,
+  DashboardErrors,
+  DashboardResponses,
   EventsDestroyData,
   EventsDestroyErrors,
   EventsDestroyResponses,
@@ -185,6 +188,15 @@ export const logout = <ThrowOnError extends boolean = false>(
 ) =>
   (options?.client ?? client).post<LogoutResponses, LogoutErrors, ThrowOnError>({
     url: '/logout',
+    ...options,
+  })
+
+export const dashboard = <ThrowOnError extends boolean = false>(
+  options?: Options<DashboardData, ThrowOnError>,
+) =>
+  (options?.client ?? client).get<DashboardResponses, DashboardErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/dashboard',
     ...options,
   })
 
