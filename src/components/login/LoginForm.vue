@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import z from 'zod'
 import { useForm } from '@tanstack/vue-form'
 import axios from 'axios'
-import axiosClient from '@/axios'
+import axiosClient, { initializeCsrf } from '@/axios'
 import { useRouter } from 'vue-router'
 import Spinner from '../ui/spinner/Spinner.vue'
 
@@ -17,7 +17,6 @@ const props = defineProps<{
   class?: HTMLAttributes['class']
 }>()
 
-const url = import.meta.env.VITE_PUBLIC_SERVER_URL
 const router = useRouter()
 const serverErrors = ref<Record<string, string[]>>({})
 
@@ -47,8 +46,8 @@ const form = useForm({
   onSubmit: async (values) => {
     serverErrors.value = {}
     try {
-      await axiosClient.get(`${url}/sanctum/csrf-cookie`)
-      await axiosClient.post(`${url}/api/login`, {
+      await initializeCsrf()
+      await axiosClient.post('/login', {
         email: values.value.email,
         password: values.value.password,
       })

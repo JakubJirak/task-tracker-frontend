@@ -18,7 +18,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import router from '@/router'
-import axiosClient from '@/axios'
+import axiosClient, { initializeCsrf } from '@/axios'
 import { useQuery } from '@tanstack/vue-query'
 import { getUserOptions } from '@/client/@tanstack/vue-query.gen'
 
@@ -30,11 +30,9 @@ const { user } = defineProps<{
   }
 }>()
 
-const url = import.meta.env.VITE_PUBLIC_SERVER_URL
-
 const logout = async () => {
-  await axiosClient.get(`${url}/sanctum/csrf-cookie`)
-  await axiosClient.post(`${url}/api/logout`)
+  await initializeCsrf()
+  await axiosClient.post('/logout')
   router.push({ name: 'login' })
 }
 

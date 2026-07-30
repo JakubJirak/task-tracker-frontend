@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import axiosClient from '@/axios'
+import axiosClient, { initializeCsrf } from '@/axios'
 import axios from 'axios'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -10,8 +10,6 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import z from 'zod'
 import Spinner from '../ui/spinner/Spinner.vue'
-
-const url = import.meta.env.VITE_PUBLIC_SERVER_URL
 
 const nameSchema = z
   .string()
@@ -54,8 +52,8 @@ const form = useForm({
   onSubmit: async (values) => {
     serverErrors.value = {}
     try {
-      await axiosClient.get(`${url}/sanctum/csrf-cookie`)
-      await axiosClient.post(`${url}/api/register`, {
+      await initializeCsrf()
+      await axiosClient.post('/register', {
         name: values.value.name,
         email: values.value.email,
         password: values.value.password,

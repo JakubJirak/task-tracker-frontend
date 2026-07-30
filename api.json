@@ -6,7 +6,7 @@
   },
   "servers": [
     {
-      "url": "https://api.tasktracker.jirak.dev/api"
+      "url": "/api"
     }
   ],
   "paths": {

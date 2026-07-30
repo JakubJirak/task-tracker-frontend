@@ -7,6 +7,9 @@ const axiosClient = axios.create({
   withXSRFToken: true,
 })
 
+export const initializeCsrf = () =>
+  axiosClient.get(`${import.meta.env.VITE_PUBLIC_SERVER_URL}/sanctum/csrf-cookie`)
+
 axiosClient.interceptors.response.use(
   (response) => {
     return response
