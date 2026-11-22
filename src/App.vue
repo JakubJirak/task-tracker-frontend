@@ -4,9 +4,10 @@ import './assets/main.css'
 import axios from 'axios'
 import { client } from './client/client.gen'
 import router from './router'
+import { API_BASE_URL } from './lib/api-config'
 
 const cusomAxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_PUBLIC_API_URL,
+  baseURL: API_BASE_URL,
   withCredentials: true,
   withXSRFToken: true,
   headers: {
@@ -28,6 +29,7 @@ cusomAxiosInstance.interceptors.response.use(
 )
 
 client.setConfig({
+  baseURL: API_BASE_URL,
   axios: cusomAxiosInstance,
 })
 </script>

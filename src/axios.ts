@@ -1,14 +1,15 @@
 import axios from 'axios'
 import router from './router'
+import { API_BASE_URL, SERVER_URL } from './lib/api-config'
 
 const axiosClient = axios.create({
-  baseURL: import.meta.env.VITE_PUBLIC_API_URL,
+  baseURL: API_BASE_URL,
   withCredentials: true,
   withXSRFToken: true,
 })
 
 export const initializeCsrf = () =>
-  axiosClient.get(`${import.meta.env.VITE_PUBLIC_SERVER_URL}/sanctum/csrf-cookie`)
+  axiosClient.get(`${SERVER_URL}/sanctum/csrf-cookie`)
 
 axiosClient.interceptors.response.use(
   (response) => {
