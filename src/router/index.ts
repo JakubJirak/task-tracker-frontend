@@ -5,6 +5,16 @@ import DashboardLayout from '@/views/Dashboard/DashboardLayout.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior(to, from, savedPosition) {
+    // Only the landing page manages scrolling; the dashboard keeps its behaviour.
+    if (to.name !== 'home' && from.name !== 'home') return
+    if (savedPosition) return savedPosition
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior = to.name === from.name && !reducedMotion ? 'smooth' : 'auto'
+    // 64px offset = height of the sticky navbar
+    return to.hash ? { el: to.hash, top: 64, behavior } : { top: 0, behavior }
+  },
   routes: [
     {
       path: '/',
