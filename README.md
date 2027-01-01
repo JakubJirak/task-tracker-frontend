@@ -1,48 +1,59 @@
-# task-tracker-frontend
+# Task Tracker – web
 
-This template should help get you started developing with Vue 3 in Vite.
+Osobní task tracker, který umí sledovat i celé projekty: úkoly, události, školní termíny,
+projekty s podprojekty a vlastní barevné tagy. Tohle je webové rozhraní ve Vue 3, TypeScriptu
+a Tailwindu. Běží na [tasktracker.jirak.dev](https://tasktracker.jirak.dev).
 
-## Recommended IDE Setup
+![Dashboard s úkoly, událostmi a školou](src/assets/landing/dashboard.webp)
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+| Část | Repozitář |
+| --- | --- |
+| Web | tento repozitář |
+| API (Laravel) | [task-tracker-backend](https://github.com/JakubJirak/task-tracker-backend) |
+| Mobilní aplikace (Expo) | [task-tracker-mobile](https://github.com/JakubJirak/task-tracker-mobile) |
 
-## Recommended Browser Setup
+## Vlastní deploy
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Potřebujete server s Dockerem a doménu, která na něj míří. Web i API běží na stejné doméně.
 
-## Type Support for `.vue` Imports in TS
+1. Nejdřív spusťte API podle
+   [návodu v backendu](https://github.com/JakubJirak/task-tracker-backend#vlastní-deploy).
+   Poběží na `127.0.0.1:8080`.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+2. Sestavte a spusťte web:
 
-## Customize configuration
+   ```sh
+   git clone https://github.com/JakubJirak/task-tracker-frontend.git
+   cd task-tracker-frontend
+   docker build -t task-tracker-frontend .
+   docker run -d --name task-tracker-frontend --restart unless-stopped \
+     -p 127.0.0.1:8081:80 task-tracker-frontend
+   ```
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+3. Před obojí dejte reverzní proxy s HTTPS. Cesty `/api` a `/sanctum` patří backendu, zbytek
+   webu. Třeba v [Caddy](https://caddyserver.com), které si certifikát vyřídí samo:
 
-## Project Setup
+   ```caddyfile
+   tasks.example.com {
+     @api path /api/* /sanctum/*
+     reverse_proxy @api 127.0.0.1:8080
+     reverse_proxy 127.0.0.1:8081
+   }
+   ```
+
+4. Otevřete svoji doménu a zaregistrujte se.
+
+Návod pro Dokploy je v [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Lokální vývoj
+
+Potřebujete [Bun](https://bun.sh) a [backend spuštěný lokálně](https://github.com/JakubJirak/task-tracker-backend#lokální-vývoj).
 
 ```sh
 bun install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+cp .env.example .env
 bun dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-bun run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-bun lint
-```
+Web poběží na `http://localhost:5173`. Další příkazy: `bun run type-check`, `bun lint`,
+`bun run build`. Klient v `src/client` se generuje z `api.json` příkazem `bun run openapi-ts`.
