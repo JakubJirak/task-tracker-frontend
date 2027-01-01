@@ -37,7 +37,9 @@ const df = new DateFormatter('cs-CZ', {
       <div class="flex items-center gap-2.5">
         <UserRoundPlus class="size-5.5 text-muted-foreground" />
         <p class="">Účet vytvořen:</p>
-        <p class="font-semibold">{{ df.format(new Date(user?.data.created_at as string)) }}</p>
+        <p v-if="user" class="font-semibold">
+          {{ df.format(new Date(user.data.created_at as string)) }}
+        </p>
       </div>
     </div>
   </div>
